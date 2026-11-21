@@ -1,0 +1,254 @@
+{
+ "ب": {
+  "base": "#FF6B9D",
+  "deep": "#B64E7C",
+  "deepOnCream": 4.55,
+  "tile": "#ED6495",
+  "whiteOnTile": 3.06,
+  "tint": "#FFE4ED",
+  "wash": "#FFF5F8"
+ },
+ "ت": {
+  "base": "#239B56",
+  "deep": "#1E8E4E",
+  "deepOnCream": 3.95,
+  "tile": "#239B56",
+  "whiteOnTile": 3.56,
+  "tint": "#D7EDE1",
+  "wash": "#F0F8F3"
+ },
+ "ث": {
+  "base": "#A50E2D",
+  "deep": "#A50E2D",
+  "deepOnCream": 7.37,
+  "tile": "#A50E2D",
+  "whiteOnTile": 7.78,
+  "tint": "#EFD4D9",
+  "wash": "#F9EEF0"
+ },
+ "ج": {
+  "base": "#FF9F43",
+  "deep": "#9F633D",
+  "deepOnCream": 4.6,
+  "tile": "#D18240",
+  "whiteOnTile": 3.01,
+  "tint": "#FFEEDD",
+  "wash": "#FFF8F2"
+ },
+ "ح": {
+  "base": "#9B5DE5",
+  "deep": "#8E55D3",
+  "deepOnCream": 4.53,
+  "tile": "#9B5DE5",
+  "whiteOnTile": 4.13,
+  "tint": "#EDE2FA",
+  "wash": "#F8F4FD"
+ },
+ "خ": {
+  "base": "#FF6B6B",
+  "deep": "#BA505B",
+  "deepOnCream": 4.53,
+  "tile": "#F16668",
+  "whiteOnTile": 3.07,
+  "tint": "#FFE4E4",
+  "wash": "#FFF5F5"
+ },
+ "س": {
+  "base": "#26C6DA",
+  "deep": "#217A95",
+  "deepOnCream": 4.64,
+  "tile": "#24A2B9",
+  "whiteOnTile": 3.02,
+  "tint": "#D8F5F8",
+  "wash": "#F0FBFC"
+ },
+ "ش": {
+  "base": "#78C800",
+  "deep": "#527E15",
+  "deepOnCream": 4.57,
+  "tile": "#65A30B",
+  "whiteOnTile": 3.09,
+  "tint": "#E7F5D1",
+  "wash": "#F6FBED"
+ },
+ "ص": {
+  "base": "#F7B731",
+  "deep": "#916A33",
+  "deepOnCream": 4.61,
+  "tile": "#BE8C32",
+  "whiteOnTile": 3.01,
+  "tint": "#FEF2DA",
+  "wash": "#FEFAF1"
+ },
+ "ض": {
+  "base": "#EB3B5A",
+  "deep": "#D23656",
+  "deepOnCream": 4.52,
+  "tile": "#EB3B5A",
+  "whiteOnTile": 3.96,
+  "tint": "#FBDCE1",
+  "wash": "#FEF1F3"
+ },
+ "ط": {
+  "base": "#45AAF2",
+  "deep": "#3676B2",
+  "deepOnCream": 4.53,
+  "tile": "#419BDF",
+  "whiteOnTile": 3.01,
+  "tint": "#DEF0FD",
+  "wash": "#F2F9FE"
+ },
+ "ظ": {
+  "base": "#20BF6B",
+  "deep": "#1E8058",
+  "deepOnCream": 4.64,
+  "tile": "#1FAA65",
+  "whiteOnTile": 3,
+  "tint": "#D7F3E4",
+  "wash": "#EFFBF5"
+ },
+ "ع": {
+  "base": "#A55EEA",
+  "deep": "#9253D1",
+  "deepOnCream": 4.54,
+  "tile": "#A55EEA",
+  "whiteOnTile": 3.9,
+  "tint": "#EFE2FB",
+  "wash": "#F9F4FE"
+ },
+ "غ": {
+  "base": "#FD9644",
+  "deep": "#A2603E",
+  "deepOnCream": 4.65,
+  "tile": "#D47E41",
+  "whiteOnTile": 3.06,
+  "tint": "#FFECDD",
+  "wash": "#FFF8F2"
+ },
+ "ف": {
+  "base": "#2BCBBA",
+  "deep": "#247C82",
+  "deepOnCream": 4.65,
+  "tile": "#27A29D",
+  "whiteOnTile": 3.12,
+  "tint": "#D9F6F3",
+  "wash": "#F0FBFA"
+ },
+ "ق": {
+  "base": "#FC5C65",
+  "deep": "#C14859",
+  "deepOnCream": 4.58,
+  "tile": "#FC5C65",
+  "whiteOnTile": 3.06,
+  "tint": "#FEE2E3",
+  "wash": "#FFF4F4"
+ },
+ "ك": {
+  "base": "#F368E0",
+  "deep": "#AE4CA9",
+  "deepOnCream": 4.51,
+  "tile": "#E261D2",
+  "whiteOnTile": 3.05,
+  "tint": "#FDE4F9",
+  "wash": "#FEF4FD"
+ },
+ "ل": {
+  "base": "#FECA57",
+  "deep": "#8C6D46",
+  "deepOnCream": 4.53,
+  "tile": "#B58E4C",
+  "whiteOnTile": 3.03,
+  "tint": "#FFF5E1",
+  "wash": "#FFFBF3"
+ },
+ "م": {
+  "base": "#48DBFB",
+  "deep": "#327A9C",
+  "deepOnCream": 4.52,
+  "tile": "#3A9EC0",
+  "whiteOnTile": 3.07,
+  "tint": "#DEF9FE",
+  "wash": "#F2FCFF"
+ },
+ "ن": {
+  "base": "#1DD1A1",
+  "deep": "#1C8074",
+  "deepOnCream": 4.53,
+  "tile": "#1CA789",
+  "whiteOnTile": 3.03,
+  "tint": "#D6F7EE",
+  "wash": "#EFFCF8"
+ },
+ "ه": {
+  "base": "#FF9FF3",
+  "deep": "#965D9C",
+  "deepOnCream": 4.58,
+  "tile": "#C37AC2",
+  "whiteOnTile": 3.05,
+  "tint": "#FFEEFD",
+  "wash": "#FFF8FE"
+ },
+ "ي": {
+  "base": "#54A0FF",
+  "deep": "#4172BE",
+  "deepOnCream": 4.55,
+  "tile": "#4F94EF",
+  "whiteOnTile": 3.08,
+  "tint": "#E0EEFF",
+  "wash": "#F3F8FF"
+ },
+ "ا": {
+  "base": "#5F27CD",
+  "deep": "#5F27CD",
+  "deepOnCream": 7.48,
+  "tile": "#5F27CD",
+  "whiteOnTile": 7.9,
+  "tint": "#E2D8F6",
+  "wash": "#F4F0FC"
+ },
+ "د": {
+  "base": "#FF6348",
+  "deep": "#BF4C43",
+  "deepOnCream": 4.59,
+  "tile": "#FA6148",
+  "whiteOnTile": 3.06,
+  "tint": "#FFE3DE",
+  "wash": "#FFF4F2"
+ },
+ "ذ": {
+  "base": "#10AC84",
+  "deep": "#13806E",
+  "deepOnCream": 4.58,
+  "tile": "#10A681",
+  "whiteOnTile": 3.09,
+  "tint": "#D4F0E9",
+  "wash": "#EEF9F6"
+ },
+ "ر": {
+  "base": "#00D2D3",
+  "deep": "#0B7D8D",
+  "deepOnCream": 4.59,
+  "tile": "#06A3AD",
+  "whiteOnTile": 3.07,
+  "tint": "#D1F7F7",
+  "wash": "#EDFCFC"
+ },
+ "ز": {
+  "base": "#EE5A6F",
+  "deep": "#BF4A62",
+  "deepOnCream": 4.55,
+  "tile": "#EE5A6F",
+  "whiteOnTile": 3.32,
+  "tint": "#FCE1E5",
+  "wash": "#FEF3F5"
+ },
+ "و": {
+  "base": "#576574",
+  "deep": "#576574",
+  "deepOnCream": 5.65,
+  "tile": "#576574",
+  "whiteOnTile": 5.97,
+  "tint": "#E1E3E6",
+  "wash": "#F3F4F5"
+ }
+}

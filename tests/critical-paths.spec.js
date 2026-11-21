@@ -912,8 +912,12 @@ const gameState = (page) => page.evaluate(() => {
     restartVisible: !!rl && rl.style.display !== 'none',
   };
 });
-async function openWithChild(page, children) {
-  await openApp(page, { seed: { [`horofiChildren_${UID}`]: children || [child({ progress: [] })], [`horofiActiveChild_${UID}`]: 'c1' } });
+async function openWithChild(page, children, { journeys = false } = {}) {
+  // الرحلات مفعّلة افتراضياً منذ 19.11؛ اختبارات الدرس العادي تبدأ بها موقوفة. البذرة تُعاد في كل صفحة
+  // تُفتح (وصفحة الرحلة منها)، فاختبارا الرحلة 31/32 يطلبانها بلا بذرة الإيقاف ويوقفانها يدوياً
+  const seed = { [`horofiChildren_${UID}`]: children || [child({ progress: [] })], [`horofiActiveChild_${UID}`]: 'c1' };
+  if (!journeys) seed.horofi_journeys = '0';
+  await openApp(page, { seed });
   await signInAs(page, { uid: UID, email: 'a@x.y' }, 'home');
   await page.evaluate(() => { soundEnabled = false; });
 }
@@ -1063,20 +1067,21 @@ test('30) عدّاد النجوم في اللعبة يعرض نقاط الطفل
 });
 
 /* ─────────────────────────────────────────────────────────────
-   31) رحلة الحرف (تجريبية خلف مفتاح ?journeys=1)
+   31) رحلة الحرف (مفعّلة افتراضياً؛ ?journeys=0 يوقفها للتطوير)
    الخطأ الذي يمنعه: أن يغيّر المفتاح الدرس العادي، أو أن تتخطّى الرحلة جزءاً، أو أن تكرّر
    كلمات الدرس، أو أن يعلق الدرس بعد الرحلة. */
-test('31) رحلة الحرف: بلا مفتاح الدرس 15 جولة بلا رحلة؛ بالمفتاح 10 جولات والرحلة بعد 5 وبعد 10 وبعد الكتابة بلا تكرار كلمات الدرس', async ({ page }) => {
-  // (أ) بلا مفتاح: لا شيء يتغيّر
-  await openWithChild(page);
+test('31) رحلة الحرف: موقوفة الدرس 15 جولة بلا رحلة؛ افتراضياً 10 جولات والرحلة بعد 5 وبعد 10 وبعد الكتابة بلا تكرار كلمات الدرس', async ({ page }) => {
+  // (أ) موقوفة (horofi_journeys=0): الدرس القديم كما هو
+  await openWithChild(page, null, { journeys: true });
+  await page.evaluate(() => localStorage.setItem('horofi_journeys', '0'));
   await openLevel(page, 'beginner');
   expect((await gameState(page)).words.length).toBe(15);
   for (let i = 0; i < 5; i++) { await answerRound(page, true); await nextBtn(page); }
   expect(await page.evaluate(() => !!document.getElementById('journeyOverlay'))).toBe(false);
   expect((await gameState(page)).RI).toBe(5);
 
-  // (ب) بالمفتاح: 10 جولات، كلمتان لكل موضع بالترتيب نفسه
-  await page.evaluate(() => localStorage.setItem('horofi_journeys', '1'));
+  // (ب) افتراضياً (بلا قيمة محفوظة): 10 جولات، كلمتان لكل موضع بالترتيب نفسه
+  await page.evaluate(() => localStorage.removeItem('horofi_journeys'));
   await back(page);
   await openLevel(page, 'beginner', true);
   const s0 = await gameState(page);
@@ -1138,14 +1143,15 @@ test('31) رحلة الحرف: بلا مفتاح الدرس 15 جولة بلا �
   expect(await page.evaluate(() => document.querySelector('.screen.active').id)).toBe('done');
 });
 
-test('32) رحلة الألف (غير متصل): بلا مفتاح 15 جولة؛ بالمفتاح 10 جولات بلا كلمات الرحلة، والرحلة بعد 5 وبعد 10 بسؤال الكلمتين، والقسم الخاص بلا رحلة', async ({ page }) => {
-  await openWithChild(page);
+test('32) رحلة الألف (غير متصل): موقوفة 15 جولة؛ افتراضياً 10 جولات بلا كلمات الرحلة، والرحلة بعد 5 وبعد 10 بسؤال الكلمتين، والقسم الخاص بلا رحلة', async ({ page }) => {
+  await openWithChild(page, null, { journeys: true });
   const openAlif = (fresh) => page.evaluate((fr) => startSpecialIdentifyLetter(NONCONNECTING_LETTERS.find((l) => l.char === 'ا'), fr), !!fresh);
+  await page.evaluate(() => localStorage.setItem('horofi_journeys', '0'));
   await openAlif();
   expect((await gameState(page)).words.length).toBe(15);
   await back(page);
 
-  await page.evaluate(() => localStorage.setItem('horofi_journeys', '1'));
+  await page.evaluate(() => localStorage.removeItem('horofi_journeys'));
   await openAlif(true);
   const s0 = await gameState(page);
   expect(s0.words.length).toBe(10);
