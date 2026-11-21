@@ -775,9 +775,29 @@ body{background:var(--kraft)}
 @keyframes pulseMove{from{opacity:.75}to{opacity:1}}
 .fall{stroke-dasharray:14 10;animation:fallMove 1.2s linear infinite}
 @keyframes fallMove{to{stroke-dashoffset:-24}}
-/* شخصية ثابتة في زاوية التمرين: تتنفّس وتقفز قفزة صغيرة بين حين وآخر */
-#gameMascot{position:fixed;bottom:8px;left:10px;width:62px;height:auto;z-index:1;pointer-events:none;transform-origin:50% 100%;animation:mascotIdle 7s ease-in-out infinite;filter:drop-shadow(2px 3px 0 rgba(26,16,53,.18))}
-@keyframes mascotIdle{0%,100%{transform:scale(1,1)}10%{transform:scale(1.02,1.04)}20%{transform:scale(1,1)}60%{transform:scale(1,1)}66%{transform:translateY(0) scale(1.06,.9)}74%{transform:translateY(-16px) scale(.96,1.06) rotate(-5deg)}84%{transform:translateY(0) scale(1.05,.92)}92%{transform:scale(1,1)}}
+/* الشريط السفلي: طبقات تنزلق بسرعات مختلفة كأنك في سيارة. الدولاب يتدحرج بدورة تساوي مسافة طبقته (390/(2π·40) ≈ 1.55 لفة) */
+.lay{animation:layScroll var(--d,20s) linear infinite}
+@keyframes layScroll{to{transform:translateX(-390px)}}
+.lay.l0{--d:110s}.lay.l1{--d:70s}.lay.l2{--d:32s}.lay.l3{--d:18s}.lay.l4{--d:11s}
+.rollwheel{transform-origin:50% 50%;animation:wheelRoll 32s linear infinite}
+@keyframes wheelRoll{to{transform:rotate(-559deg)}}
+/* الشخصية: أكبر، تمشي في مكانها فوق الشريط المتحرك، وتعبر الشاشة بين الجولات */
+#gameMascotWrap{position:fixed;bottom:4px;left:6px;z-index:2;pointer-events:none}
+#gameMascot{display:block;width:118px;height:auto;transform-origin:50% 100%;animation:mascotWalk .75s ease-in-out infinite;filter:drop-shadow(2px 3px 0 rgba(26,16,53,.18))}
+@keyframes mascotWalk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+#gameMascotWrap.cross{animation:mascotCross 2.6s ease-in-out 1}
+@keyframes mascotCross{0%{transform:translateX(0)}46%{transform:translateX(115vw)}47%{transform:translateX(-150px)}100%{transform:translateX(0)}}
+#gameMascotWrap.think #gameMascot{animation:mascotThink 2.4s ease-in-out infinite}
+@keyframes mascotThink{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+#gameMascotQ{position:fixed;bottom:112px;left:92px;z-index:2;font-size:42px;font-weight:900;color:var(--pd);pointer-events:none;opacity:0}
+#gameMascotQ.show{animation:mascotQ 1.8s ease-in-out infinite}
+@keyframes mascotQ{0%,100%{opacity:.6;transform:translateY(0) rotate(-8deg)}50%{opacity:1;transform:translateY(-12px) rotate(8deg)}}
+.done-mascot{display:none;width:130px;height:auto;transform-origin:50% 100%;animation:mascotDance 1s ease-in-out infinite}
+@keyframes mascotDance{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(0) translateY(-16px)}50%{transform:rotate(8deg) translateY(0)}75%{transform:rotate(0) translateY(-16px)}}
+/* بطاقات الخيارات: ارتفاعها بقدر الكلمة (لا حشو كبير) */
+.icard{padding:8px 8px}
+.icard .word-txt{line-height:1.3}
+.igrid{gap:12px}
 .tree{padding-top:16px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -1156,7 +1176,8 @@ body{background:var(--kraft)}
 
 <div id="game" class="screen">
   <div id="worldDeco" aria-hidden="true"></div>
-  <img id="gameMascot" src="mascot/mascot_happy.png" alt="" aria-hidden="true">
+  <div id="gameMascotWrap" aria-hidden="true"><img id="gameMascot" src="mascot/mascot_happy.png" alt=""></div>
+  <span id="gameMascotQ" aria-hidden="true">؟</span>
   <div class="gtop">
     <button class="btn-back2" onclick="gameBack()">← رجوع</button>
     <div class="pwrap"><div class="pfill" id="pfill" style="width:0%"></div></div>
@@ -1169,6 +1190,7 @@ body{background:var(--kraft)}
 </div>
 
 <div id="done" class="screen">
+  <img id="doneMascot" class="done-mascot" src="mascot/mascot_happy.png" alt="" aria-hidden="true">
   <div class="trophy" aria-hidden="true"><svg width="110" height="136" viewBox="0 0 120 150"><path d="M40 80L24 146l20-12 12 16 10-66zM80 80l16 66-20-12-12 16-10-66z" fill="#EB3B5A" stroke="#fff" stroke-width="3"/><circle cx="60" cy="58" r="50" fill="#FFD93D" stroke="#fff" stroke-width="5"/><circle cx="60" cy="58" r="36" fill="#FFE98A"/><path d="M60 34l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#E8A400"/></svg></div>
   <div class="done-title" id="doneTitle">أحسنتَ يا نجم!</div>
   <div class="stars" id="dstars"></div>
@@ -4334,22 +4356,32 @@ function paperTile(t, L, free){
 }
 /* رسوم عالم كل حرف أسفل شاشة التمرين؛ الحروف التي لا رحلة لها بعدُ تأخذ الحديقة */
 const _W = (body) => `<svg viewBox="0 0 390 130" preserveAspectRatio="xMidYMax slice">${body}</svg>`;
-/* حركة المشهد: كل عنصر متحرك داخل <g class="…"> مستقلة عن <g transform> الخارجية كي لا تتعارض مع موضعها */
-const _wave = (y, fill, cls) => { let d = `M-60 ${y}`; for (let x = -60; x < 450; x += 60) d += 'q30-14 60 0'; return `<path class="${cls}" d="${d}V140H-60z" fill="${fill}"/>`; };
-const _GRASS = '<path d="M0 96l24-8 18 6 26-10 18 8 26-8 22 8 28-10 18 8 26-8 22 10 28-8 18 6 28-10 20 8 26-6 18 6v40H0z" fill="#A9D19E"/><path d="M0 114l28-6 18 6 30-8 20 6 26-4 22 6 28-8 18 6 26-6 22 8 28-6 18 4 28-8 20 6 26-4 13 4v20H0z" fill="#7FB77E"/>';
-const _SEA = _wave(84, '#A7DCE3', 'wv wv1') + _wave(100, '#6FC3CF', 'wv wv2');
+/* شريط «السيارة»: كل طبقة تُرسم ثلاث مرات متجاورة (عرض البلاط 390) وتنزلق 390 وحدة ثم تتكرر بلا قطع.
+   الأبعد أبطأ والأقرب أسرع (l0 غيوم، l1 بعيد، l2 وسط، l3 قريب، l4 أقرب) فيظهر عمق حقيقي. كل مسار أفقي دوريّ بطول 390. */
+const _lay = (cls, tile) => `<g class="lay ${cls}">${[0, 390, 780].map(o => `<g transform="translate(${o} 0)">${tile()}</g>`).join('')}</g>`;
+const _hill = (c, y, a) => `<path d="M0 ${y}q97.5-${a} 195 0t195 0V140H0z" fill="${c}"/>`;
+const _wv = (c, y) => `<path d="M0 ${y}q32.5-14 65 0t65 0 65 0 65 0 65 0 65 0V140H0z" fill="${c}"/>`;
+const _gr = (c, y) => `<path d="M0 ${y}l65-6 65 6 65-6 65 6 65-6 65 6V140H0z" fill="${c}"/>`;
+const _CLOUDS = () => _lay('l0', () => '<g fill="#fff" opacity=".85"><ellipse cx="60" cy="18" rx="30" ry="9"/><ellipse cx="82" cy="12" rx="20" ry="9"/><ellipse cx="270" cy="28" rx="26" ry="8"/></g>');
+const _SUN = '<g transform="translate(330 22)"><g class="bob"><circle r="14" fill="#FFD27A"/></g></g>';
 const _PALM = (x) => `<g transform="translate(${x} 24)"><g class="sway"><path d="M10 106L18 14" stroke="#B98352" stroke-width="8"/><path d="M18 14L-24 22l16-8-18-10 26 5-6-18 18 22 10-20-3 24 30-8-24 14 24 6z" fill="#6DAA5E"/></g></g>`;
 const _FLOWER = (x, y, c, d) => `<g transform="translate(${x} ${y})"><g class="sway" style="animation-delay:${d}s"><path d="M8 30V10" stroke="#5E9B5B" stroke-width="3"/><circle cx="8" cy="8" r="7" fill="${c}"/><circle cx="8" cy="8" r="3" fill="#FFD93D"/></g></g>`;
+const _PAPY = (x) => `<g transform="translate(${x} 30)"><g class="sway"><path d="M10 80V30M22 80V20M34 80V36" stroke="#6FA968" stroke-width="3"/><path d="M10 30l-10-14 10 3 3-12 3 12 10-3zM22 20l-10-14 10 3 3-12 3 12 10-3zM34 36l-10-14 10 3 3-12 3 12 10-3z" fill="#8CC07F"/></g></g>`;
+const _CACT = (x) => `<g transform="translate(${x} 46)"><g class="sway"><path d="M14 70V20" stroke="#5E9B5B" stroke-width="8"/><path d="M14 40h-12v-14M14 34h12v-14" stroke="#5E9B5B" stroke-width="7" fill="none"/></g></g>`;
+const _OLIVE = (x) => `<g transform="translate(${x} 22)"><g class="sway"><path d="M30 92V46" stroke="#8A6A4A" stroke-width="8"/><ellipse cx="30" cy="34" rx="34" ry="26" fill="#8FA86B"/><ellipse cx="14" cy="44" rx="16" ry="12" fill="#A3BC7E"/><circle cx="40" cy="30" r="3" fill="#4B5A2A"/><circle cx="22" cy="38" r="3" fill="#4B5A2A"/></g></g>`;
+const _PYR = (x) => `<g transform="translate(${x} 0)"><path d="M0 106l44-60 44 60z" fill="#EBC98D"/><path d="M44 46l44 60H44z" fill="#D9B176"/></g>`;
+const _FLAM = (x) => `<g transform="translate(${x} 56)"><g class="sway slow"><path d="M14 66V36M22 66V36" stroke="#E07A8E" stroke-width="3"/><path d="M2 32l14-12 22 2 6 14-20 6z" fill="#F59AAE"/><path d="M10 22L6 0l8-6 4 8" stroke="#F59AAE" stroke-width="5" fill="none"/></g></g>`;
+const _GRASS2 = () => _gr('#A9D19E', 100) + _gr('#7FB77E', 116);
 const WORLD_DECO = {
-  garden: _W(_GRASS + _FLOWER(40, 70, '#FF8FB1', 0) + _FLOWER(330, 66, '#FFB86B', .8) + '<g transform="translate(250 80)"><g class="bob"><circle cx="0" cy="0" r="10" fill="#E9A15B"/><path d="M-18 10c4-8 10-10 16-6" stroke="#B9D98A" stroke-width="7" stroke-linecap="round" fill="none"/></g></g>'),
-  'خ': _W(_SEA + '<path d="M-20 116q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 30-4v18H-20z" fill="#F1D7A6"/>' + _PALM(340) + '<g transform="translate(84 50)"><g class="sway slow"><path d="M14 66V36M22 66V36" stroke="#E07A8E" stroke-width="3"/><path d="M2 32l14-12 22 2 6 14-20 6z" fill="#F59AAE"/><path d="M10 22L6 0l8-6 4 8" stroke="#F59AAE" stroke-width="5" fill="none"/></g></g>'),
-  'ض': _W('<path d="M276 104l44-60 44 60z" fill="#EBC98D"/><path d="M320 44l44 60h-44z" fill="#D9B176"/>' + _wave(98, '#9FD0E8', 'wv wv1') + _wave(114, '#7DBEDD', 'wv wv2') + '<g transform="translate(14 30)"><g class="sway"><path d="M10 80V30M22 80V20M34 80V36" stroke="#6FA968" stroke-width="3"/><path d="M10 30l-10-14 10 3 3-12 3 12 10-3zM22 20l-10-14 10 3 3-12 3 12 10-3zM34 36l-10-14 10 3 3-12 3 12 10-3z" fill="#8CC07F"/></g></g>'),
-  'ح': _W('<path d="M0 90c60-30 120-30 180-6s120 24 210-10v56H0z" fill="#EBC98D"/><path d="M0 110c80-16 160-10 240 0s110 4 150-6v26H0z" fill="#D9B176"/>' + _PALM(20) + '<g transform="translate(270 54)"><path d="M0 50V14h70v36z" fill="#C99A68"/><path d="M0 14l6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 4 8" fill="#C99A68"/><rect x="28" y="30" width="14" height="20" fill="#8A5A30"/></g>'),
-  'ج': _W('<path d="M0 100l40-50 30 26 40-44 50 54 40-30 60 40 50-36 50 40 30-10v40H0z" fill="#C78A5C"/><path d="M0 112c80-10 160-6 240 0s110 4 150-4v22H0z" fill="#E7C49A"/><g transform="translate(320 40)"><g class="sway"><path d="M14 70V20" stroke="#5E9B5B" stroke-width="8"/><path d="M14 40h-12v-14M14 34h12v-14" stroke="#5E9B5B" stroke-width="7" fill="none"/></g></g>'),
-  'ث': _W(_GRASS + '<g transform="translate(300 18)"><g class="sway"><path d="M30 92V46" stroke="#8A6A4A" stroke-width="8"/><ellipse cx="30" cy="34" rx="34" ry="26" fill="#8FA86B"/><ellipse cx="14" cy="44" rx="16" ry="12" fill="#A3BC7E"/><circle cx="40" cy="30" r="3" fill="#4B5A2A"/><circle cx="22" cy="38" r="3" fill="#4B5A2A"/></g></g><g transform="translate(30 50)"><path d="M0 46V26h44v20z" fill="#E8DCC2"/><path class="pulse" d="M4 26a18 18 0 0 1 36 0z" fill="#E8B400"/></g>'),
-  'ت': _W('<path d="M0 92c60-20 120-10 190-16s130-20 200-4v58H0z" fill="#A9D19E"/>' + _wave(112, '#8FC9D9', 'wv wv1') + '<g transform="translate(300 24)"><g class="spin"><circle cx="34" cy="50" r="40" fill="none" stroke="#A9744A" stroke-width="6"/><path d="M34 10v80M-6 50h80M6 22l56 56M62 22L6 78" stroke="#A9744A" stroke-width="3"/><circle cx="34" cy="50" r="6" fill="#8A5A30"/></g></g>'),
-  'ب': _W('<path d="M0 100c80-14 160-10 240 0s110 4 150-4v34H0z" fill="#E7C49A"/><path d="M300 104l40-56 40 56z" fill="#EBC98D"/><g fill="#E8DCC2"><rect x="30" y="40" width="14" height="64"/><rect x="60" y="40" width="14" height="64"/><rect x="90" y="40" width="14" height="64"/><rect x="24" y="30" width="86" height="12"/></g><g transform="translate(200 40)"><g class="bob"><circle cx="0" cy="0" r="12" fill="#FFD27A"/></g></g>'),
-  'ا': _W(_GRASS + '<g transform="translate(300 0)"><path d="M0 100V30c20-20 60-20 80 0v70z" fill="#9AA6A0"/><path class="fall" d="M30 26v80" stroke="#BFE6F5" stroke-width="16"/><path class="fall" d="M30 26v80" stroke="#E6F7FC" stroke-width="5"/></g>' + _FLOWER(60, 74, '#FF8FB1', .4)),
+  garden: _W(_CLOUDS() + _lay('l1', () => _hill('#CFE6C4', 74, 26)) + _lay('l2', () => _FLOWER(40, 70, '#FF8FB1', 0) + _FLOWER(190, 66, '#FFB86B', .8) + _FLOWER(310, 72, '#9EC9F5', .4)) + _lay('l3', _GRASS2)),
+  'خ': _W(_CLOUDS() + _lay('l2', () => _wv('#A7DCE3', 84)) + _lay('l3', () => _wv('#6FC3CF', 100)) + _lay('l4', () => _gr('#F1D7A6', 114) + _PALM(60) + _FLAM(170) + _PALM(300))),
+  'ض': _W(_CLOUDS() + _lay('l1', () => _PYR(40) + _PYR(250)) + _lay('l2', () => _wv('#9FD0E8', 98) + _PAPY(40) + _PAPY(250)) + _lay('l3', () => _wv('#7DBEDD', 114))),
+  'ح': _W(_lay('l1', () => _hill('#EBC98D', 84, 30)) + _lay('l2', () => '<g transform="translate(220 54)"><path d="M0 50V14h70v36z" fill="#C99A68"/><path d="M0 14l6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 4 8" fill="#C99A68"/><rect x="28" y="30" width="14" height="20" fill="#8A5A30"/></g>' + _PALM(60)) + _lay('l3', () => _gr('#D9B176', 110) + _PALM(300))),
+  'ج': _W(_lay('l1', () => '<path d="M0 100l50-50 40 30 50-46 60 56 60-40 50 50 80 0V140H0z" fill="#C78A5C"/>') + _lay('l2', () => _CACT(90) + _CACT(280)) + _lay('l3', () => _gr('#E7C49A', 112))),
+  'ث': _W(_CLOUDS() + _lay('l1', () => _hill('#CFE6C4', 74, 26)) + _lay('l2', () => _OLIVE(70) + '<g transform="translate(240 50)"><path d="M0 46V26h44v20z" fill="#E8DCC2"/><path class="pulse" d="M4 26a18 18 0 0 1 36 0z" fill="#E8B400"/></g>') + _lay('l3', _GRASS2)),
+  'ت': _W(_CLOUDS() + _lay('l1', () => _hill('#A9D19E', 78, 26)) + _lay('l2', () => _gr('#C9A97A', 102) + '<g transform="translate(190 60)"><g class="rollwheel"><circle r="40" fill="none" stroke="#A9744A" stroke-width="6"/><path d="M0-40v80M-40 0h80M-28-28l56 56M28-28l-56 56" stroke="#A9744A" stroke-width="3"/><circle r="6" fill="#8A5A30"/></g></g>') + _lay('l3', () => _wv('#8FC9D9', 118))),
+  'ب': _W(_SUN + _lay('l1', () => _hill('#EBC98D', 90, 24) + _PYR(250)) + _lay('l2', () => '<g fill="#E8DCC2"><rect x="30" y="40" width="14" height="64"/><rect x="60" y="40" width="14" height="64"/><rect x="90" y="40" width="14" height="64"/><rect x="24" y="30" width="86" height="12"/></g>') + _lay('l3', () => _gr('#E7C49A', 108))),
+  'ا': _W(_CLOUDS() + _lay('l1', () => _hill('#9AA6A0', 72, 30) + '<path class="fall" d="M300 66v44" stroke="#BFE6F5" stroke-width="14"/><path class="fall" d="M300 66v44" stroke="#E6F7FC" stroke-width="5"/>') + _lay('l2', () => _FLOWER(60, 72, '#FF8FB1', .4) + _FLOWER(220, 68, '#FFB86B', 0)) + _lay('l3', _GRASS2)),
 };
 /* الحروف التي سُجّلت لها جملة «هَيَّا إِلَى عَالَمِ …» (audio/worlds/، النصوص في audio/lines.json) */
 const WORLD_LINE_LETTERS = ['ا','ب','ت','ث','ج','ح','خ','ض'];
@@ -4369,6 +4401,26 @@ function celebratePlant(){
   if (pl){ pl.classList.remove('grow'); void pl.offsetWidth; pl.classList.add('grow'); }
   if (soundEnabled) playStaticMP3(`audio/plant/plant_${PROFILE.gender === 'female' ? 'f' : 'm'}.mp3`).catch(()=>{});
 }
+/* الشخصية في التمرين: تعبر الشاشة عند الانتقال لجولة جديدة، وتتأرجح وتظهر علامة استفهام إن مرّت 20 ثانية بلا إجابة */
+let _mascotTimer = null, _mascotLastRI = -1;
+function mascotThinkOff(){
+  const w = document.getElementById('gameMascotWrap'), q = document.getElementById('gameMascotQ');
+  if (w) w.classList.remove('think'); if (q) q.classList.remove('show');
+}
+function mascotArm(){
+  clearTimeout(_mascotTimer); mascotThinkOff();
+  _mascotTimer = setTimeout(() => {
+    const w = document.getElementById('gameMascotWrap'), q = document.getElementById('gameMascotQ');
+    if (w) w.classList.add('think'); if (q) q.classList.add('show');
+  }, 20000);
+}
+function mascotOnRound(){
+  const w = document.getElementById('gameMascotWrap'); if (!w) return;
+  if (_mascotLastRI >= 0 && RI > 0 && RI !== _mascotLastRI){ w.classList.remove('cross'); void w.offsetWidth; w.classList.add('cross'); }
+  _mascotLastRI = RI;
+  mascotArm();
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#game')) mascotArm(); }, true);
 function applyLetterWorld(L){
   const game = document.getElementById('game');
   applyLetterTones(game, L);
@@ -5567,6 +5619,7 @@ function buildRound(){
   const nb=mk('button','btn-next', RI+1<T?'التالي ←':'اعرض نتيجتي 🏆');
   nb.onclick=nextRound;
   body.appendChild(nb);
+  mascotOnRound();
 
   const lbl = body.querySelector('.tlabel');
   if (lbl){
@@ -5946,6 +5999,7 @@ function showDone(){
     completedLetters.add(CL.char); saveProgress();
   }
   nav('done');
+  { const dm = document.getElementById('doneMascot'); if (dm) dm.style.display = pct >= 80 ? 'block' : 'none'; }
   if(pct>=80) confetti(80);
   const isF = PROFILE.gender === 'female';
   let _masteryAudio;
