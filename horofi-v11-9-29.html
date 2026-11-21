@@ -787,11 +787,23 @@ body{background:var(--kraft)}
 @keyframes mascotWalk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
 #gameMascotWrap.cross{animation:mascotCross 2.6s ease-in-out 1}
 @keyframes mascotCross{0%{transform:translateX(0)}46%{transform:translateX(115vw)}47%{transform:translateX(-150px)}100%{transform:translateX(0)}}
-#gameMascotWrap.think #gameMascot{animation:mascotThink 2.4s ease-in-out infinite}
 @keyframes mascotThink{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg) translateY(-3px)}}
-#gameMascotQ{position:fixed;bottom:112px;left:92px;z-index:2;font-size:42px;font-weight:900;color:var(--pd);pointer-events:none;opacity:0}
-#gameMascotQ.show{animation:mascotQ 1.8s ease-in-out infinite}
 @keyframes mascotQ{0%,100%{opacity:.6;transform:translateY(0) rotate(-8deg)}50%{opacity:1;transform:translateY(-12px) rotate(8deg)}}
+/* صف التفاعل تحت الخيارات */
+.mrow{width:100%;display:flex;align-items:center;gap:10px;min-height:92px}
+.mrow .fb{flex:1;width:auto}
+.slot-wrap{position:relative;flex:0 0 90px}
+.slot-mascot{display:block;width:90px;height:auto;transform-origin:50% 100%;filter:drop-shadow(2px 3px 0 rgba(26,16,53,.18))}
+.slot-mascot.st-wait{animation:slotBreathe 3.2s ease-in-out infinite}
+.slot-mascot.st-think{animation:mascotThink 2.4s ease-in-out infinite}
+.slot-mascot.st-joy{animation:slotJoy 1.2s ease 1,slotBreathe 3s ease-in-out 1.2s infinite}
+.slot-mascot.st-sad{animation:slotSadIn 1s ease 1,slotSad 4s ease-in-out 1s infinite}
+@keyframes slotBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,1.06)}}
+@keyframes slotJoy{0%{transform:scale(1.08,.88)}28%{transform:translateY(-28px) scale(.95,1.07) rotate(-5deg)}52%{transform:translateY(0) scale(1.07,.92)}68%{transform:translateY(-14px) scale(.98,1.04) rotate(4deg)}84%{transform:translateY(0) scale(1.03,.97)}100%{transform:scale(1,1)}}
+@keyframes slotSadIn{0%{transform:scale(1,1)}35%{transform:scale(1.02,.93) rotate(-3deg)}65%{transform:scale(1,.96) rotate(-4deg)}100%{transform:scale(1,1) rotate(0)}}
+@keyframes slotSad{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(-2deg) scale(1,.97)}}
+.slot-q{position:absolute;top:-8px;left:-4px;font-size:36px;font-weight:900;color:var(--pd);opacity:0}
+.slot-q.show{animation:mascotQ 1.8s ease-in-out infinite}
 .done-mascot{display:none;width:130px;height:auto;transform-origin:50% 100%;animation:mascotDance 1s ease-in-out infinite}
 @keyframes mascotDance{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(0) translateY(-16px)}50%{transform:rotate(8deg) translateY(0)}75%{transform:rotate(0) translateY(-16px)}}
 /* بطاقات الخيارات: ارتفاعها بقدر الكلمة (لا حشو كبير) */
@@ -1177,7 +1189,6 @@ body{background:var(--kraft)}
 <div id="game" class="screen">
   <div id="worldDeco" aria-hidden="true"></div>
   <div id="gameMascotWrap" aria-hidden="true"><img id="gameMascot" src="mascot/mascot_happy.png" alt=""></div>
-  <span id="gameMascotQ" aria-hidden="true">؟</span>
   <div class="gtop">
     <button class="btn-back2" onclick="gameBack()">← رجوع</button>
     <div class="pwrap"><div class="pfill" id="pfill" style="width:0%"></div></div>
@@ -4403,17 +4414,23 @@ function celebratePlant(){
 }
 /* الشخصية في التمرين: تعبر الشاشة عند الانتقال لجولة جديدة، وتتأرجح وتظهر علامة استفهام إن مرّت 20 ثانية بلا إجابة */
 let _mascotTimer = null, _mascotLastRI = -1;
-function mascotThinkOff(){
-  const w = document.getElementById('gameMascotWrap'), q = document.getElementById('gameMascotQ');
-  if (w) w.classList.remove('think'); if (q) q.classList.remove('show');
+function setSlotState(st){
+  const im = document.getElementById('slotMascot'), q = document.getElementById('slotQ'); if (!im) return;
+  const src = st === 'sad' ? 'mascot/mascot_sad.png' : 'mascot/mascot_happy.png';
+  if (!im.src.endsWith(src)) im.src = src;
+  im.className = 'slot-mascot st-' + st; void im.offsetWidth;
+  if (q) q.classList.toggle('show', st === 'think');
 }
 function mascotArm(){
-  clearTimeout(_mascotTimer); mascotThinkOff();
+  clearTimeout(_mascotTimer);
+  const im = document.getElementById('slotMascot');
+  if (im && im.classList.contains('st-think')) setSlotState('wait');
   _mascotTimer = setTimeout(() => {
-    const w = document.getElementById('gameMascotWrap'), q = document.getElementById('gameMascotQ');
-    if (w) w.classList.add('think'); if (q) q.classList.add('show');
+    const m = document.getElementById('slotMascot');
+    if (m && m.classList.contains('st-wait')) setSlotState('think');
   }, 20000);
 }
+/* الشخصية السفلية تمشي دائماً فوق الشريط، وتعبر الشاشة عند الانتقال لجولة جديدة */
 function mascotOnRound(){
   const w = document.getElementById('gameMascotWrap'); if (!w) return;
   if (_mascotLastRI >= 0 && RI > 0 && RI !== _mascotLastRI){ w.classList.remove('cross'); void w.offsetWidth; w.classList.add('cross'); }
@@ -5610,12 +5627,11 @@ function buildRound(){
   else if (R.kind==='detachcheck') buildDetachCheck(R,body);
   else if (R.kind==='specialIdentify') buildSpecialIdentify(R,body);
 
-  const _grid = body.querySelector('.igrid');
-  if (_grid){
-    _grid.classList.add('igrid-mascot-host');
-    _grid.insertAdjacentHTML('beforeend', '<div class="fb-mascot-wrap"><img id="fbMascot" class="fb-mascot" alt=""></div>');
-  }
-  body.appendChild(mk('div','fb',''));
+  /* صف التفاعل: الشخصية بجانب رسالة التعليق. حالاتها: انتظار (تتنفّس) ← تفكير (بعد 20ث بلا إجابة) ← فرح (صواب) / حزن (خطأ) */
+  const _mrow = mk('div','mrow');
+  _mrow.innerHTML = '<div class="slot-wrap"><img id="slotMascot" class="slot-mascot st-wait" src="mascot/mascot_happy.png" alt=""><span id="slotQ" class="slot-q" aria-hidden="true">؟</span></div>';
+  _mrow.appendChild(mk('div','fb',''));
+  body.appendChild(_mrow);
   const nb=mk('button','btn-next', RI+1<T?'التالي ←':'اعرض نتيجتي 🏆');
   nb.onclick=nextRound;
   body.appendChild(nb);
@@ -6054,6 +6070,7 @@ function shuffle(a){
 function setLives(){ document.getElementById('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives); }
 function showFB(ok,msg){
   const f=document.querySelector('.fb'); f.innerHTML=msg; f.className='fb show '+(ok?'ok':'err');
+  if (document.getElementById('slotMascot')){ setSlotState(ok ? 'joy' : 'sad'); return; }
   const m=document.getElementById('fbMascot');
   if (m){
     m.src = ok ? 'mascot/mascot_happy.png' : 'mascot/mascot_sad.png';
