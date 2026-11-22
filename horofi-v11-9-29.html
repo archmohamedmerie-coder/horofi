@@ -781,29 +781,23 @@ body{background:var(--kraft)}
 .lay.l0{--d:110s}.lay.l1{--d:70s}.lay.l2{--d:32s}.lay.l3{--d:18s}.lay.l4{--d:11s}
 .rollwheel{transform-origin:50% 50%;animation:wheelRoll 32s linear infinite}
 @keyframes wheelRoll{to{transform:rotate(-559deg)}}
-/* الشخصية: أكبر، تمشي في مكانها فوق الشريط المتحرك، وتعبر الشاشة بين الجولات */
-#gameMascotWrap{position:fixed;bottom:4px;left:6px;z-index:2;pointer-events:none}
+/* الشخصية السفلية: تمشي فقط — تعبر الشريط من اليمين إلى اليسار بلا توقف، خلف المحتوى (z-index 0) فلا تغطي الأزرار */
+#gameMascotWrap{position:fixed;bottom:4px;left:0;z-index:0;pointer-events:none;will-change:transform;animation:mascotTraverse 16s linear infinite}
+@keyframes mascotTraverse{from{transform:translateX(100vw)}to{transform:translateX(-130px)}}
 #gameMascot{display:block;width:118px;height:auto;transform-origin:50% 100%;animation:mascotWalk .75s ease-in-out infinite;filter:drop-shadow(2px 3px 0 rgba(26,16,53,.18))}
 @keyframes mascotWalk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
-#gameMascotWrap.cross{animation:mascotCross 2.6s ease-in-out 1}
-@keyframes mascotCross{0%{transform:translateX(0)}46%{transform:translateX(115vw)}47%{transform:translateX(-150px)}100%{transform:translateX(0)}}
 @keyframes mascotThink{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg) translateY(-3px)}}
 @keyframes mascotQ{0%,100%{opacity:.6;transform:translateY(0) rotate(-8deg)}50%{opacity:1;transform:translateY(-12px) rotate(8deg)}}
-/* صف التفاعل تحت الخيارات */
-.mrow{width:100%;display:flex;align-items:center;gap:10px;min-height:92px}
-.mrow .fb{flex:1;width:auto}
-.slot-wrap{position:relative;flex:0 0 90px}
-.slot-mascot{display:block;width:90px;height:auto;transform-origin:50% 100%;filter:drop-shadow(2px 3px 0 rgba(26,16,53,.18))}
-.slot-mascot.st-wait{animation:slotBreathe 3.2s ease-in-out infinite}
-.slot-mascot.st-think{animation:mascotThink 2.4s ease-in-out infinite}
-.slot-mascot.st-joy{animation:slotJoy 1.2s ease 1,slotBreathe 3s ease-in-out 1.2s infinite}
-.slot-mascot.st-sad{animation:slotSadIn 1s ease 1,slotSad 4s ease-in-out 1s infinite}
+/* شخصية التفاعل في وسط الخيارات (كما كانت): فرح يقفز ثم يتنفّس، حزن يتنهّد ثم يتمايل، تفكير بعلامة استفهام */
+.fb-mascot.show-ok{animation:slotJoy 1.2s ease 1,slotBreathe 3s ease-in-out 1.2s infinite}
+.fb-mascot.show-err{animation:slotSadIn 1s ease 1,slotSad 4s ease-in-out 1s infinite}
+.fb-mascot.show-think{display:block;animation:mascotThink 2.4s ease-in-out infinite}
+.fb-q{position:absolute;top:-16px;left:-8px;font-size:34px;font-weight:900;color:var(--pd);opacity:0;pointer-events:none}
+.fb-mascot.show-think + .fb-q{animation:mascotQ 1.8s ease-in-out infinite}
 @keyframes slotBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,1.06)}}
 @keyframes slotJoy{0%{transform:scale(1.08,.88)}28%{transform:translateY(-28px) scale(.95,1.07) rotate(-5deg)}52%{transform:translateY(0) scale(1.07,.92)}68%{transform:translateY(-14px) scale(.98,1.04) rotate(4deg)}84%{transform:translateY(0) scale(1.03,.97)}100%{transform:scale(1,1)}}
 @keyframes slotSadIn{0%{transform:scale(1,1)}35%{transform:scale(1.02,.93) rotate(-3deg)}65%{transform:scale(1,.96) rotate(-4deg)}100%{transform:scale(1,1) rotate(0)}}
 @keyframes slotSad{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(-2deg) scale(1,.97)}}
-.slot-q{position:absolute;top:-8px;left:-4px;font-size:36px;font-weight:900;color:var(--pd);opacity:0}
-.slot-q.show{animation:mascotQ 1.8s ease-in-out infinite}
 .done-mascot{display:none;width:130px;height:auto;transform-origin:50% 100%;animation:mascotDance 1s ease-in-out infinite}
 @keyframes mascotDance{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(0) translateY(-16px)}50%{transform:rotate(8deg) translateY(0)}75%{transform:rotate(0) translateY(-16px)}}
 /* بطاقات الخيارات: ارتفاعها بقدر الكلمة (لا حشو كبير) */
@@ -4412,31 +4406,26 @@ function celebratePlant(){
   if (pl){ pl.classList.remove('grow'); void pl.offsetWidth; pl.classList.add('grow'); }
   if (soundEnabled) playStaticMP3(`audio/plant/plant_${PROFILE.gender === 'female' ? 'f' : 'm'}.mp3`).catch(()=>{});
 }
-/* الشخصية في التمرين: تعبر الشاشة عند الانتقال لجولة جديدة، وتتأرجح وتظهر علامة استفهام إن مرّت 20 ثانية بلا إجابة */
-let _mascotTimer = null, _mascotLastRI = -1;
-function setSlotState(st){
-  const im = document.getElementById('slotMascot'), q = document.getElementById('slotQ'); if (!im) return;
-  const src = st === 'sad' ? 'mascot/mascot_sad.png' : 'mascot/mascot_happy.png';
-  if (!im.src.endsWith(src)) im.src = src;
-  im.className = 'slot-mascot st-' + st; void im.offsetWidth;
-  if (q) q.classList.toggle('show', st === 'think');
+/* شخصيتان في التمرين:
+   1) السفلية (#gameMascotWrap) تمشي فقط: تعبر الشريط من اليمين إلى اليسار بلا توقف (CSS وحده).
+   2) شخصية التفاعل (#fbMascot) في وسط الخيارات كما كانت: فرح عند الصواب، حزن عند الخطأ (showFB)،
+      وتفكير بعلامة استفهام إن مرّت 20 ثانية بلا إجابة — تختفي عند أي لمسة. */
+let _mascotTimer = null;
+function mascotThinkOff(){
+  const m = document.getElementById('fbMascot');
+  if (m && m.classList.contains('show-think')){ m.className = 'fb-mascot'; }
 }
 function mascotArm(){
   clearTimeout(_mascotTimer);
-  const im = document.getElementById('slotMascot');
-  if (im && im.classList.contains('st-think')) setSlotState('wait');
+  mascotThinkOff();
   _mascotTimer = setTimeout(() => {
-    const m = document.getElementById('slotMascot');
-    if (m && m.classList.contains('st-wait')) setSlotState('think');
+    const m = document.getElementById('fbMascot');
+    if (!m || !document.querySelector('#gbody .igrid') || /show-(ok|err)/.test(m.className)) return;
+    m.src = 'mascot/mascot_happy.png';
+    m.className = 'fb-mascot show-think';
   }, 20000);
 }
-/* الشخصية السفلية تمشي دائماً فوق الشريط، وتعبر الشاشة عند الانتقال لجولة جديدة */
-function mascotOnRound(){
-  const w = document.getElementById('gameMascotWrap'); if (!w) return;
-  if (_mascotLastRI >= 0 && RI > 0 && RI !== _mascotLastRI){ w.classList.remove('cross'); void w.offsetWidth; w.classList.add('cross'); }
-  _mascotLastRI = RI;
-  mascotArm();
-}
+function mascotOnRound(){ mascotArm(); }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#game')) mascotArm(); }, true);
 function applyLetterWorld(L){
   const game = document.getElementById('game');
@@ -5628,10 +5617,12 @@ function buildRound(){
   else if (R.kind==='specialIdentify') buildSpecialIdentify(R,body);
 
   /* صف التفاعل: الشخصية بجانب رسالة التعليق. حالاتها: انتظار (تتنفّس) ← تفكير (بعد 20ث بلا إجابة) ← فرح (صواب) / حزن (خطأ) */
-  const _mrow = mk('div','mrow');
-  _mrow.innerHTML = '<div class="slot-wrap"><img id="slotMascot" class="slot-mascot st-wait" src="mascot/mascot_happy.png" alt=""><span id="slotQ" class="slot-q" aria-hidden="true">؟</span></div>';
-  _mrow.appendChild(mk('div','fb',''));
-  body.appendChild(_mrow);
+  const _grid = body.querySelector('.igrid');
+  if (_grid){
+    _grid.classList.add('igrid-mascot-host');
+    _grid.insertAdjacentHTML('beforeend', '<div class="fb-mascot-wrap"><img id="fbMascot" class="fb-mascot" alt=""><span class="fb-q" aria-hidden="true">؟</span></div>');
+  }
+  body.appendChild(mk('div','fb',''));
   const nb=mk('button','btn-next', RI+1<T?'التالي ←':'اعرض نتيجتي 🏆');
   nb.onclick=nextRound;
   body.appendChild(nb);
@@ -6070,7 +6061,6 @@ function shuffle(a){
 function setLives(){ document.getElementById('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives); }
 function showFB(ok,msg){
   const f=document.querySelector('.fb'); f.innerHTML=msg; f.className='fb show '+(ok?'ok':'err');
-  if (document.getElementById('slotMascot')){ setSlotState(ok ? 'joy' : 'sad'); return; }
   const m=document.getElementById('fbMascot');
   if (m){
     m.src = ok ? 'mascot/mascot_happy.png' : 'mascot/mascot_sad.png';
