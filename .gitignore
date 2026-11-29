@@ -82,3 +82,6 @@ playwright-report/
 
 # مقاطع الرحلات للنشر (تُبنى بـ scripts/build-journey-hosting.cjs)
 hosting/journeys/
+# local builds/docs/media/archive (not tracked)
+/_*/
+HANDOFF*.md

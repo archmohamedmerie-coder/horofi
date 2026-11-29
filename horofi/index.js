@@ -518,3 +518,64 @@ exports.googlePlayNotifications = onMessagePublished(
     logger.info(`${ent.entitled ? "✅" : "⛔"} Google RTDN نوع ${n.notificationType} (${ent.productId}): ${uids.join(",")} ← ${patch.paymentStatus}`);
   }
 );
+
+/*
+  ══════════════════════════════════════════════════════════════════════════
+  الشهر المجاني — أندرويد فقط، مرة واحدة لكل بريد مؤكَّد (trial.js)
+  ──────────────────────────────────────────────────────────────────────────
+  trialClaims/{بصمة} لا تحوي البريد، ولا تصلها قواعد Firestore من العميل إطلاقاً.
+  trialUntil (ميلي ثانية) لا يكتبه العميل (قواعد users تحصر كتابته في حقول الأطفال).
+  المفتاح: firebase functions:secrets:set TRIAL_EMAIL_PEPPER  (32 حرفاً عشوائياً أو أكثر)
+  ══════════════════════════════════════════════════════════════════════════
+*/
+const { trialVerdict, emailFingerprint, normalizeEmail } = require("./trial");
+const trialPepper = defineSecret("TRIAL_EMAIL_PEPPER");
+
+const TRIAL_ERRORS = {
+  platform: ["failed-precondition", "الشهر المجاني متاح على أندرويد فقط"],
+  "no-email": ["failed-precondition", "سجّل ببريدك الإلكتروني أولاً"],
+  "not-verified": ["failed-precondition", "أكّد بريدك الإلكتروني أولاً"],
+  subscribed: ["already-exists", "حسابك مشترك بالفعل"],
+  used: ["already-exists", "استُخدم الشهر المجاني لهذا البريد من قبل"],
+};
+
+exports.claimAndroidTrial = onCall({ secrets: [trialPepper] }, async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "يجب تسجيل الدخول أولاً");
+  const uid = request.auth.uid;
+  const token = request.auth.token || {};
+  const platform = request.data && request.data.platform;
+  // بريد لا يبقى منه شيء بعد التطبيع (مثل "+x@gmail.com") ليس عطلاً في المفتاح السرّي
+  if (token.email && !normalizeEmail(token.email)) {
+    const [code, msg] = TRIAL_ERRORS["no-email"];
+    throw new HttpsError(code, msg, { reason: "no-email" });
+  }
+  const fp = emailFingerprint(token.email, trialPepper.value());
+  if (token.email && !fp) {
+    logger.error("❌ TRIAL_EMAIL_PEPPER غير مضبوط أو قصير");
+    throw new HttpsError("internal", "تعذّر تفعيل الشهر المجاني الآن");
+  }
+
+  const userRef = db.collection("users").doc(uid);
+  const verdict = await db.runTransaction(async (t) => {
+    const userSnap = await t.get(userRef);
+    const claimRef = fp ? db.collection("trialClaims").doc(fp) : null;
+    const claimSnap = claimRef ? await t.get(claimRef) : { exists: false };
+    const v = trialVerdict({
+      token, platform,
+      userDoc: userSnap.exists ? userSnap.data() : {},
+      claimExists: claimSnap.exists,
+    });
+    if (v.ok && !v.already) {
+      t.set(claimRef, { claimedAt: admin.firestore.FieldValue.serverTimestamp() });
+      t.set(userRef, { trialUntil: v.trialUntil, trialStartedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    }
+    return v;
+  });
+
+  if (!verdict.ok) {
+    const [code, msg] = TRIAL_ERRORS[verdict.reason] || ["internal", "تعذّر تفعيل الشهر المجاني"];
+    throw new HttpsError(code, msg, { reason: verdict.reason });
+  }
+  if (!verdict.already) logger.info(`🎁 شهر مجاني (أندرويد) للمستخدم ${uid} حتى ${new Date(verdict.trialUntil).toISOString()}`);
+  return { trialUntil: verdict.trialUntil };
+});

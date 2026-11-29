@@ -805,6 +805,21 @@ body{background:var(--kraft)}
 .icard .word-txt{line-height:1.3}
 .igrid{gap:12px}
 .tree{padding-top:16px}
+/* ── الشهر المجاني (أندرويد) — بطاقة ورقية بشريط لاصق كباقي تصميم الورق المقصوص ── */
+.trial-promo{display:flex;align-items:center;gap:10px;width:100%;text-align:right;direction:rtl;
+  background:#FFF6D8;border:2px dashed #E0A800;border-radius:12px;padding:10px 12px;margin-bottom:14px;
+  font-family:'Tajawal',sans-serif;color:#5a3d00;cursor:pointer;box-shadow:3px 3px 0 rgba(90,61,0,.18)}
+.trial-promo b{display:block;font-size:.95rem;line-height:1.4}
+.trial-promo small{display:block;font-size:.76rem;color:#8a6d1f;margin-top:3px;line-height:1.5}
+.trial-promo .tp-gift{font-size:1.8rem;flex:none}
+.trial-banner{width:min(92%,340px);margin:6px auto 12px;font-family:'Tajawal',sans-serif;text-align:center;position:relative;z-index:1}
+.trial-banner .tb-row{background:#EAF7EE;border:2px solid #52C97A;color:#1f6b3d;border-radius:12px;padding:9px 12px;font-weight:800;font-size:.95rem;box-shadow:3px 3px 0 rgba(31,107,61,.18)}
+.trial-banner .tb-row.tb-soon{background:#FFF1E0;border-color:#F08A24;color:#8a4300;box-shadow:3px 3px 0 rgba(138,67,0,.18)}
+.trial-banner .tb-acts{display:flex;gap:8px;margin-top:8px}
+.trial-banner .tb-btn{flex:1;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;border:2px solid #9B5DE5;background:#fff;color:#7a3fc4;font-weight:800;font-family:'Tajawal',sans-serif;font-size:.9rem;cursor:pointer}
+.trial-banner .tb-acts .tb-btn{margin-top:0}
+.trial-banner .tb-main{background:#FFC947;border-color:#E0A800;color:#5a3d00;box-shadow:3px 3px 0 rgba(90,61,0,.18)}
+.trial-banner .tb-msg{font-size:.8rem;font-weight:700;margin-top:6px;min-height:1em}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -854,6 +869,12 @@ body{background:var(--kraft)}
       style="display:none;width:100%;background:rgba(155,93,229,.12);color:#9B5DE5;border:2px solid #9B5DE5;border-radius:10px;padding:12px 14px;font-size:1rem;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;margin-bottom:14px">
       ← العودة إلى التطبيق
       <span dir="ltr" style="display:block;font-size:.72rem;font-weight:700;opacity:.85;margin-top:2px">Back to the app — no account needed</span>
+    </button>
+    <!-- الشهر المجاني — أندرويد فقط (يُظهره renderTrialBanner). خلف بوابة ولي الأمر. -->
+    <button id="trialPromo" class="trial-promo" style="display:none" onclick="parentalGate(()=>{_markTrialIntent();showRegisterTab();})">
+      <span class="tp-gift">🎁</span>
+      <span><b>سجّل بريدك الآن واحصل على شهر مجاني لكل الحروف</b>
+      <small>أكّد بريدك فتُفتح كل الحروف والمستويات ٣٠ يوماً — بلا دفع ولا اشتراك</small></span>
     </button>
     <!-- تبويبات الدخول / التسجيل -->
     <div style="display:flex;border:2px solid #e0d0f5;border-radius:10px;overflow:hidden;margin-bottom:18px">
@@ -1082,6 +1103,7 @@ body{background:var(--kraft)}
   <div class="home-sub" id="homeGreeting">تعلَّم الحروف العربية بطريقة ممتعة!</div>
   <div class="word-swarm" id="wordSwarm"></div>
   <div class="progress-summary" id="progressSummary"></div>
+  <div id="trialBanner" class="trial-banner" style="display:none"></div>
   <button class="btn" onclick="nav('letters')">نبدأ التعلم! ✏️</button>
   <button class="btn2" style="margin-top:14px;max-width:220px" onclick="stopAllAudio();openEditProfile()">✏️ تغيير الاسم</button>
   <button class="btn2" style="margin-top:10px;max-width:220px" onclick="openChildren()">👧👦 الأطفال</button>
@@ -3307,6 +3329,7 @@ function doRegister(){
       document.getElementById('regPass').value = '';
       document.getElementById('regConfirm').value = '';
       errEl.style.color = '#2d8653';
+      if (isAndroidApp()) sendTrialVerification(true);
       errEl.textContent = wasAnonymous
         ? 'تم حفظ حسابك بنجاح! ✅ تقدّم أطفالك محفوظ كما هو'
         : 'تم إنشاء الحساب بنجاح! ✅';
@@ -3435,6 +3458,8 @@ function buildAccountScreen(){
     : sd.subscriptionPlan === 'monthly' ? ' — اشتراك شهري' : '';
   const subTxt = isSubscribed
     ? `<span style="color:#2d8653;font-weight:800">مُفعَّل ✅${planTxt}</span>`
+    : isTrialActive()
+    ? `<span style="color:#2d8653;font-weight:800">🎁 شهر مجاني — باقي ${trialDaysText()}</span>`
     : '<span style="color:#c73030;font-weight:800">غير مُفعَّل</span>';
   let childrenHTML = '';
   if (CHILDREN.length){
@@ -4310,6 +4335,7 @@ function buildWordSwarm(){
 }
 function buildHome(){
   buildWordSwarm();
+  renderTrialBanner();
   const total = CONNECTING_LETTERS.length + NONCONNECTING_LETTERS.length;
   document.getElementById('progressSummary').innerHTML =
     `${plantSVG(completedLetters.size)}<span>أتقنتَ <strong>${completedLetters.size}</strong> من <strong>${total}</strong> حرفاً</span>`;
@@ -4602,13 +4628,13 @@ function openLevelSelect(L){
   const badge = document.getElementById('levelLetterBadge');
   if (badge){ badge.textContent = L.char; applyLetterTones(document.getElementById('levelSelect'), L); }
   document.querySelectorAll('.level-btn.lvl-int,.level-btn.lvl-adv').forEach(btn=>{
-    btn.classList.toggle('locked', !isSubscribed);
+    btn.classList.toggle('locked', !hasFullAccess());
   });
   nav('levelSelect');
 }
 function chooseLevel(level, fresh){
   if (!PENDING_LETTER) return;
-  if (!isSubscribed && level !== 'beginner'){ showSubscriptionPage(); return; }
+  if (!hasFullAccess() && level !== 'beginner'){ showSubscriptionPage(); return; }
   CURRENT_LEVEL = level;
   startConnectingLetter(PENDING_LETTER, fresh);
 }
@@ -5279,7 +5305,7 @@ function startWritingOnly(L, fresh){
    القوائم القديمة في جذر الحرف: كل كلمات المستويات لها صوت مُتحقَّق منه، بينما كانت 235
    كلمة من القوائم القديمة بلا صوت. */
 function writingOnlyRoundsFor(L){
-  const levels = isSubscribed ? ['beginner','intermediate','advanced'] : ['beginner'];
+  const levels = hasFullAccess() ? ['beginner','intermediate','advanced'] : ['beginner'];
   const rounds = [];
   levels.forEach(lv=>{
     if (!(L.levels && L.levels[lv])) return;
@@ -6395,6 +6421,7 @@ auth.onAuthStateChanged(async function(user){
     if (_subscriptionUnsub) { _subscriptionUnsub(); _subscriptionUnsub = null; }
     _subDoc = {};
     isSubscribed = false;
+    _trialCheckedUid = null;
     // الذاكرة المؤقتة تخصّ الحساب الذي خرج: لا يرثها الحساب التالي فيبدو مفتوحاً ثم يُقفل
     try { localStorage.removeItem('horofiSubscribed'); } catch(e){}
     // إعادة شاشة الدخول لهيئتها الطبيعية (قد تكون بقيت على هيئة "ترقية ضيف")
@@ -6402,6 +6429,7 @@ auth.onAuthStateChanged(async function(user){
     if (backBtn) backBtn.style.display = 'none';
     var guestSec = document.getElementById('guestSection');
     if (guestSec) guestSec.style.display = '';
+    renderTrialBanner();
     nav('login');
   }
 });
@@ -6911,11 +6939,15 @@ function loadSubscription(){
 
   _subscriptionUnsub = db.collection('users').doc(CURRENT_UID).onSnapshot(
     doc => {
-      const wasSubscribed = isSubscribed;
+      const wasSubscribed = isSubscribed, wasTrial = isTrialActive();
       _subDoc = (doc.exists && doc.data()) || {};
       isSubscribed = !!(doc.exists && doc.data().subscribed === true);
       try { localStorage.setItem('horofiSubscribed', isSubscribed ? '1' : '0'); } catch(e){}
-      if (isSubscribed !== wasSubscribed) {
+      renderTrialBanner();
+      const trialKey = CURRENT_UID + '|' + !!(auth.currentUser && auth.currentUser.emailVerified);
+      if (_trialCheckedUid !== trialKey && _trialIntent()){ _trialCheckedUid = trialKey; maybeClaimTrial(false, true); }
+      _scheduleTrialExpiry();
+      if (isSubscribed !== wasSubscribed || isTrialActive() !== wasTrial) {
         buildLetterGrid();
         if (isSubscribed && document.getElementById('subscription')?.classList.contains('active')) {
           nav('letters');
@@ -6925,8 +6957,155 @@ function loadSubscription(){
     err => console.warn('تعذّر التحقق من حالة الاشتراك:', err.message)
   );
 }
+/* ══════════════════════════════════
+   الشهر المجاني — أندرويد فقط (22.11.2026)
+   ────────────────────────────────
+   الخادم وحده يكتب trialUntil (claimAndroidTrial في horofi/index.js، مرة لكل بريد
+   مؤكَّد). iOS يتجاهله كلياً: Apple 3.1.1 تشترط فتح المحتوى المدفوع عبر IAP،
+   وتجربة آبل «عرض تمهيدي» داخل StoreKit نفسه.
+   ══════════════════════════════════ */
+let _trialCheckedUid = null;
+let _trialBusy = false;
+function isAndroidApp(){ return _currentPlatform() === 'android'; }
+/* «الآن» للشهر المجاني لا يثق بساعة الجهاز وحدها: إرجاع التاريخ لا يمدّ الشهر.
+   أكبر قيمة من: ساعة الجهاز، وأعلى وقت رآه التطبيق على هذا الجهاز، ووقتَي الخادم في
+   المستند (trialStartedAt يكتبه الخادم، وchildrenUpdatedAt يتجدد بوقت الخادم مع كل مزامنة تقدّم). */
+function _trialNow(){
+  const d = _subDoc || {};
+  let t = Date.now();
+  for (const ts of [d.trialStartedAt, d.childrenUpdatedAt]){
+    const ms = ts && typeof ts.toMillis === 'function' ? ts.toMillis() : 0;
+    if (ms > t) t = ms;
+  }
+  const k = 'horofiTrialClock_' + (CURRENT_UID || '');
+  try {
+    const hw = Number(localStorage.getItem(k)) || 0;
+    if (hw > t) t = hw;
+    else if (t - hw > 6e4) localStorage.setItem(k, String(t));
+  } catch(e){ console.warn('horofiTrialClock:', e && e.message); }
+  return t;
+}
+function isTrialActive(){
+  return isAndroidApp() && typeof (_subDoc || {}).trialUntil === 'number' && _trialNow() < _subDoc.trialUntil;
+}
+function hasFullAccess(){ return isSubscribed || isTrialActive(); }
+function trialDaysLeft(){
+  if (!isTrialActive()) return 0;
+  return Math.max(1, Math.ceil((_subDoc.trialUntil - _trialNow()) / 864e5));
+}
+/* التفعيل التلقائي (عند الإقلاع أو العودة من رابط البريد) فقط لمن بدأ مسار الشهر بنفسه
+   من زرّ خلف parentalGate؛ مفتاح على مستوى الجهاز لأن تسجيل الضيف بـGoogle قد يغيّر الـuid. */
+function _markTrialIntent(){ try { localStorage.setItem('horofiTrialIntent', '1'); } catch(e){ console.warn('horofiTrialIntent:', e && e.message); } }
+function _trialIntent(){ try { return localStorage.getItem('horofiTrialIntent') === '1'; } catch(e){ return false; } }
+function trialDaysText(){
+  const d = trialDaysLeft();
+  return d === 1 ? 'يوم واحد' : d === 2 ? 'يومان' : d <= 10 ? d + ' أيام' : d + ' يوماً';
+}
+function _trialUsedKey(){ return 'horofiTrialUsed_' + (CURRENT_UID || ''); }
+function _trialUsed(){ try { return localStorage.getItem(_trialUsedKey()) === '1'; } catch(e){ return false; } }
+function _trialEligibleUser(){
+  const u = auth.currentUser;
+  return !!(isAndroidApp() && u && !u.isAnonymous && u.email && !isSubscribed
+    && typeof (_subDoc || {}).trialUntil !== 'number' && !_trialUsed());
+}
+function sendTrialVerification(silent){
+  const u = auth.currentUser;
+  if (!u || u.emailVerified) return;
+  if (!silent) _markTrialIntent();
+  u.sendEmailVerification()
+    .then(() => { if (!silent) _trialMsg('أرسلنا رابط التأكيد إلى ' + u.email + ' 📧', false); })
+    .catch(err => { console.warn('sendEmailVerification:', err && (err.code || err.message)); if (!silent) _trialMsg(err && err.code === 'auth/too-many-requests' ? 'أُرسل الرابط قبل قليل — انتظر دقائق ثم أعد المحاولة' : 'تعذّر إرسال الرابط — حاول لاحقاً', true); });
+}
+function _trialMsg(text, isErr){
+  const el = document.getElementById('trialMsg');
+  if (el){ el.textContent = text; el.style.color = isErr ? '#c73030' : '#2d8653'; }
+}
+/* userAsked: زر «أكّدتُ بريدي». reload: العودة للتطبيق بعد فتح رابط البريد.
+   كلاهما يُحدّث emailVerified من Firebase قبل الطلب. */
+async function maybeClaimTrial(userAsked, reload){
+  if (userAsked) _markTrialIntent();
+  if (_trialBusy || !_trialEligibleUser() || !_trialIntent()) return;
+  _trialBusy = true;
+  const uid = CURRENT_UID;
+  try {
+    if ((userAsked || reload) && !auth.currentUser.emailVerified) await auth.currentUser.reload();
+    const u = auth.currentUser;
+    if (!u || u.uid !== uid) return;
+    if (!u.emailVerified){
+      if (userAsked) _trialMsg('لم يُؤكَّد البريد بعد — افتح الرابط في رسالتنا ثم عُد إلى هنا', true);
+      return;
+    }
+    await u.getIdToken(true); // كي يصل email_verified:true إلى الخادم
+    if (userAsked) _trialMsg('جارٍ تفعيل الشهر المجاني...', false);
+    await functionsApi.httpsCallable('claimAndroidTrial')({ platform: 'android' });
+    // مستمع المستند (loadSubscription) يلتقط trialUntil ويعيد رسم الحروف والشارة
+  } catch(err){
+    const reason = err && err.details && err.details.reason;
+    if (reason === 'used' || reason === 'subscribed'){
+      try { localStorage.setItem('horofiTrialUsed_' + uid, '1'); } catch(e){}
+      if (userAsked) alert(reason === 'used' ? 'استُخدم الشهر المجاني لهذا البريد من قبل.' : 'حسابك مشترك بالفعل.');
+    } else {
+      console.warn('claimAndroidTrial:', err && (err.code || err.message), reason || '');
+      if (userAsked) _trialMsg('تعذّر التفعيل الآن — تحقّق من الاتصال وحاول مجدداً', true);
+    }
+  } finally { _trialBusy = false; renderTrialBanner(); }
+}
+function renderTrialBanner(){
+  const promo = document.getElementById('trialPromo');
+  if (promo) promo.style.display = isAndroidApp() ? '' : 'none';
+  const el = document.getElementById('trialBanner');
+  if (!el) return;
+  const u = auth.currentUser;
+  let html = '';
+  if (isAndroidApp() && !isSubscribed && u){
+    if (isTrialActive()){
+      const soon = trialDaysLeft() <= 3;
+      html = `<div class="tb-row${soon ? ' tb-soon' : ''}">🎁 شهرك المجاني: باقي <b>${trialDaysText()}</b>${soon ? ' — ينتهي قريباً' : ''}</div>`
+        + (soon ? `<button class="tb-btn" onclick="parentalGate(showSubscriptionPage)">اختر اشتراكاً كي تبقى الحروف مفتوحة</button>` : '');
+      _trialEndingNotice();
+    } else if ((u.isAnonymous || !u.email) && !_trialUsed()){
+      html = `<button class="tb-btn tb-main" onclick="parentalGate(()=>{_markTrialIntent();upgradeGuestAccount();})">🎁 سجّل بريدك واحصل على شهر مجاني لكل الحروف</button>`;
+    } else if (_trialEligibleUser() && u.emailVerified){
+      html = `<button class="tb-btn tb-main" onclick="parentalGate(()=>maybeClaimTrial(true))">🎁 فعّل الشهر المجاني الآن</button>
+        <div id="trialMsg" class="tb-msg"></div>`;
+    } else if (_trialEligibleUser() && !u.emailVerified){
+      html = `<div class="tb-row">📧 أكّد بريدك لتفعيل الشهر المجاني</div>
+        <div class="tb-acts"><button class="tb-btn tb-main" onclick="parentalGate(()=>maybeClaimTrial(true))">أكّدتُ بريدي ✅</button>
+        <button class="tb-btn" onclick="parentalGate(()=>sendTrialVerification(false))">أعد إرسال الرابط</button></div>
+        <div id="trialMsg" class="tb-msg"></div>`;
+    }
+  }
+  if (el.dataset.html === html) return; // لا نمحو رسالة trialMsg مع كل لقطة من المستمع
+  el.dataset.html = html;
+  el.innerHTML = html;
+  el.style.display = html ? '' : 'none';
+}
+/* انتهاء الشهر والتطبيق مفتوح: نعيد رسم الحروف والشارة في لحظته (setTimeout يتحمّل ~24 يوماً كحدّ أقصى) */
+let _trialExpiryTimer = null;
+function _scheduleTrialExpiry(){
+  if (_trialExpiryTimer){ clearTimeout(_trialExpiryTimer); _trialExpiryTimer = null; }
+  if (!isTrialActive()) return;
+  const ms = Math.min(_subDoc.trialUntil - _trialNow() + 1000, 2e9);
+  _trialExpiryTimer = setTimeout(() => {
+    _trialExpiryTimer = null;
+    if (isTrialActive()){ _scheduleTrialExpiry(); return; }
+    renderTrialBanner();
+    if (!isSubscribed) buildLetterGrid();
+  }, ms);
+}
+/* تنبيه مرة واحدة حين يبقى ٣ أيام أو أقل (لكل trialUntil) */
+function _trialEndingNotice(){
+  if (trialDaysLeft() > 3) return;
+  const k = 'horofiTrialWarned_' + CURRENT_UID + '_' + _subDoc.trialUntil;
+  try { if (localStorage.getItem(k) === '1') return; } catch(e){ return; }
+  setTimeout(() => {
+    if (!document.getElementById('home')?.classList.contains('active') || !isTrialActive()) return;
+    try { if (localStorage.getItem(k) === '1') return; localStorage.setItem(k, '1'); } catch(e){ return; }
+    alert('🎁 ينتهي الشهر المجاني بعد ' + trialDaysText() + '.\nبعدها يبقى حرفا الألف والباء مفتوحين، ويمكنك الاشتراك لتبقى كل الحروف مفتوحة.');
+  }, 900);
+}
 function isLetterFree(char){
-  if (isSubscribed) return true;
+  if (hasFullAccess()) return true;
   return FREE_LETTERS.includes(char);
 }
 /* ══════════════════════════════════
@@ -7239,6 +7418,7 @@ async function recoverStorePurchase(){
 document.addEventListener('visibilitychange', () => { if (!document.hidden) silentSubscriptionCheck(); });
 if (window.Capacitor?.isNativePlatform() && window.Capacitor.Plugins?.App) {
   window.Capacitor.Plugins.App.addListener('resume', silentSubscriptionCheck);
+  window.Capacitor.Plugins.App.addListener('resume', () => { if (_trialIntent()) maybeClaimTrial(false, true); });
   window.Capacitor.Plugins.App.addListener('backButton', handleHardwareBack);
   /* فحص التحديث مرة واحدة عند الإقلاع، ومؤجَّل كي لا يزاحم الإقلاع نفسه.
      قراءة واحدة من Firestore لا أكثر — والفشل صامت (لا شريط). */

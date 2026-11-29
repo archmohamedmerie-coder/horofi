@@ -630,6 +630,196 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
 #logoIntro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#fff;transition:background-color .45s ease}
 #logoIntro svg{width:min(78vw,380px);height:auto;transform-origin:0 0;transition:transform .45s cubic-bezier(.4,0,.2,1);overflow:visible}
 #logoIntro.landing{background-color:rgba(255,255,255,0)}
+
+/* ═══════════════ تصميم «الورق المقصوص» (19.11.2026) ═══════════════
+   طبقة واحدة فوق التصميم السابق: خلفية ورق كرافت، بطاقات ورق أبيض بظلّ حادّ، شريط لاصق،
+   ولكل حرف درجاته (--lt مربع، --ldeep للنص، --ltint فاتح، --lwash خلفية) تُضبط من letterTones().
+   الصواب والخطأ بالشكل لا باللون وحده: أخضر + ✓، برتقالي منقّط. حذف هذا القسم يعيد الشكل القديم. */
+:root{--kraft:#F3E6D2;--paper:#FFFFFF;--psh:3px 4px 0 rgba(26,16,53,.14);--psh2:2px 3px 0 rgba(26,16,53,.10);
+  --tape:rgba(255,226,110,.92);--ok:#2F7D5B;--ok-bg:#E3F4EA;--bad:#C2571F;--bad-bg:#FDEBDD;--pd:#6D3DB5;
+  --lt:#6D3DB5;--ldeep:#6D3DB5;--ltint:#EEE6F8;--lwash:#F3E6D2}
+body{background:var(--kraft)}
+#home,#login,#onboarding,#done,#subscription,#letters,#levelSelect,#children,#parent,#account{background:var(--kraft)}
+.btn{background:var(--pd);border:4px solid #fff;border-radius:8px;box-shadow:var(--psh);transform:rotate(-1deg)}
+.btn:hover{transform:rotate(-1deg) translateY(-2px);box-shadow:3px 6px 0 rgba(26,16,53,.16)}
+.btn:active{transform:rotate(-1deg) translateY(2px);box-shadow:1px 2px 0 rgba(26,16,53,.14)}
+.btn2{background:#fff;color:var(--pd);border:3px solid #fff;border-radius:8px;box-shadow:var(--psh2)}
+.btn2:nth-of-type(odd){transform:rotate(.8deg)}
+.btn2:nth-of-type(even){transform:rotate(-.8deg)}
+/* الدخول */
+#login .lfl{font-size:1.35rem !important;opacity:.16;color:var(--pd)}
+#login .lfl:nth-child(3n){color:#EB3B5A}
+#login .lfl:nth-child(3n+1){color:#239B56}
+#loginLogo{background:#fff;padding:7px;transform:rotate(-2deg);box-shadow:var(--psh)}
+#login h2{color:var(--pd) !important}
+#login .login-card-anim{border-radius:6px !important;box-shadow:4px 5px 0 rgba(26,16,53,.12) !important}
+#login .login-card-anim input{border-color:#E9DCC6 !important;border-radius:6px !important;background:#FFFDF6 !important}
+#tabLoginBtn,#tabRegBtn{border-radius:0 !important}
+/* الرئيسية */
+.logo-img-wrap2{position:relative;background:#fff;padding:8px;transform:rotate(-2deg);box-shadow:var(--psh)}
+.logo-img-wrap2::before{content:'';position:absolute;top:-11px;right:32%;width:64px;height:20px;background:var(--tape);transform:rotate(5deg)}
+.logo-bg2{width:150px;border-radius:0}
+.mascot-wrap{animation:none}
+.home-mascot{filter:drop-shadow(2px 3px 0 rgba(26,16,53,.18))}
+.home-mascot-happy{animation:paperBreathe 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.home-mascot-sad{animation:paperBreathe 2.6s ease-in-out .8s infinite;transform-origin:50% 100%}
+@keyframes paperBreathe{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(1.04,1.07) rotate(-2deg)}60%{transform:scale(1.02,1.03) rotate(2deg)}}
+.home-title{color:var(--pd)}
+.progress-summary{border-radius:4px;box-shadow:var(--psh2);transform:rotate(1deg)}
+.progress-summary strong{color:var(--pd)}
+/* الشرائط العلوية */
+.topbar{background:#fff;box-shadow:0 3px 0 rgba(26,16,53,.08)}
+.topbar-title{color:var(--ink)}
+.btn-back{background:#FFD7A8;color:#4A3200;border-radius:8px;box-shadow:var(--psh2);transform:rotate(-2deg)}
+.section-label{color:#5A4A3A}
+.section-label .sl-sub{color:#7A6A55}
+/* شبكة الحروف: الاسم بطاقة ورقية منفصلة تحت المربع (لا يلتصق بذيول الحروف) */
+.lgrid,.lgrid.compact{row-gap:22px}
+.ltile,.lgrid.compact .ltile{border-radius:10px;border:3px solid #fff;box-shadow:3px 4px 0 rgba(26,16,53,.16) !important;justify-content:flex-start;padding-top:4px;overflow:visible}
+.lgrid .ltile:nth-child(4n+1){transform:rotate(-2deg)}
+.lgrid .ltile:nth-child(4n+2){transform:rotate(1.5deg)}
+.lgrid .ltile:nth-child(4n+3){transform:rotate(-1deg)}
+.lgrid .ltile:nth-child(4n){transform:rotate(2deg)}
+.lgrid .ltile:active{transform:scale(.95)}
+.lchar,.lgrid.compact .lchar{font-family:'Noto Naskh Arabic','Amiri',serif;line-height:1.5;color:var(--tfg,#fff)}
+.lname,.lgrid.compact .lname{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ldeep);font-size:.58rem;font-weight:800;padding:1px 6px;margin:0;box-shadow:1px 2px 0 rgba(26,16,53,.10)}
+.ldone{top:-9px;left:50%;width:34px;height:12px;margin-left:-17px;border-radius:0;background:var(--tape);transform:rotate(-6deg);font-size:0;box-shadow:none}
+.ltile-lock{top:3px;left:3px;width:auto;height:auto;background:none;box-shadow:none;font-size:.6rem;opacity:.7}
+.ltile.locked{filter:none;opacity:1}
+.lgrid.write .ltile{border:3px dashed #fff}
+/* المستوى */
+.level-badge{font-family:'Noto Naskh Arabic','Amiri',serif;background:var(--lt);color:#fff;border:5px solid #fff;border-radius:6px;box-shadow:var(--psh);transform:rotate(-4deg)}
+.level-btn{background:#fff !important;border:none !important;border-radius:6px;box-shadow:var(--psh)}
+.lvl-item:nth-child(odd) .level-btn{transform:rotate(-1deg)}
+.lvl-item:nth-child(even) .level-btn{transform:rotate(1deg)}
+.lvl-emoji svg{width:40px;height:40px;display:block}
+/* التمرين: خلفية بلون عالم الحرف، ورسومه في الأسفل */
+#game{background:var(--lwash)}
+#worldDeco{position:fixed;left:0;right:0;bottom:0;height:130px;pointer-events:none;z-index:0}
+#worldDeco svg{width:100%;height:100%;display:block}
+#game .gbody{position:relative;z-index:1;padding-bottom:130px}
+.gtop{box-shadow:0 3px 0 rgba(26,16,53,.08)}
+.btn-back2{background:#FFD7A8;color:#4A3200;border-radius:8px;transform:rotate(-2deg)}
+.pwrap{background:#fff;border:2px solid #EEE3D0;border-radius:4px}
+.pfill{background:var(--lt);border-radius:2px}
+.points-bar{background:#FFE77A;border:none;border-radius:2px;color:#6B4E00;box-shadow:var(--psh2);transform:rotate(3deg)}
+.rbadge{background:var(--lt);border-radius:2px;box-shadow:var(--psh2);transform:rotate(-1.5deg)}
+.tree{position:relative;border:none;border-radius:4px;box-shadow:var(--psh);transform:rotate(.5deg)}
+.tree::before{content:'';position:absolute;top:-10px;right:44%;width:60px;height:18px;background:var(--tape);transform:rotate(-4deg)}
+.tree-root-char{font-family:'Noto Naskh Arabic','Amiri',serif;color:var(--ldeep)}
+.tree-connector::before,.tree-connector::after,.tree-stem{background:#A9744A;opacity:1}
+.tree-leaf,.tree-leaf.alt{background:var(--ltint);border:2px solid transparent;border-radius:4px}
+.tree-leaf .leaf-glyph,.tree-leaf.alt .leaf-glyph{color:var(--ldeep)}
+.tree-leaf.tl-correct{background:var(--ok) !important;border:2px solid #fff !important;box-shadow:2px 2px 0 rgba(26,16,53,.18)}
+.tree-leaf.tl-correct .leaf-glyph,.tree-leaf.tl-correct .leaf-label{color:#fff !important}
+.tree-leaf.tl-wrong{background:var(--bad-bg) !important;border:2px dashed var(--bad) !important;box-shadow:none}
+.tree-leaf.tl-wrong .leaf-glyph{color:#9A4418 !important}
+.tlabel{border-radius:2px;box-shadow:var(--psh2);transform:rotate(-.6deg)}
+.icard{background:#FFF9EE;border:4px solid #fff;border-radius:4px;box-shadow:var(--psh)}
+.igrid .icard:nth-child(4n+1){transform:rotate(1.2deg)}
+.igrid .icard:nth-child(4n+2){transform:rotate(-1.6deg)}
+.igrid .icard:nth-child(4n+3){transform:rotate(-.8deg)}
+.igrid .icard:nth-child(4n){transform:rotate(1.6deg)}
+.icard:hover{border-color:#fff}
+.icard.correct{background:var(--ok-bg);border:4px solid var(--ok);box-shadow:var(--psh)}
+.icard.wrong{background:var(--bad-bg);border:4px dashed var(--bad);box-shadow:var(--psh)}
+.icard.reveal{background:#FFF6D6;border:4px solid #E8B400;box-shadow:var(--psh)}
+.fb{border-radius:2px;box-shadow:var(--psh2)}
+.fb.ok{background:var(--ok-bg);color:#1F5A40;border:3px solid #fff}
+.fb.err{background:var(--bad-bg);color:#8A3A12;border:3px solid #fff}
+.btn-next{background:var(--pd);border:4px solid #fff;border-radius:6px;box-shadow:var(--psh);transform:rotate(-1deg)}
+.btn-next:hover{transform:rotate(-1deg) translateY(-2px)}
+.btn-next:active{transform:rotate(-1deg) translateY(2px)}
+.fb-mascot.show-ok,.fb-mascot.show-err{filter:drop-shadow(2px 3px 0 rgba(26,16,53,.2))}
+/* الكتابة */
+.write-board{border:none;border-radius:2px;box-shadow:4px 6px 0 rgba(26,16,53,.14);background:#fff repeating-linear-gradient(180deg,transparent 0 58px,#D6E6F2 58px 60px)}
+.asm-board{border:3px dashed #D9B98A;border-radius:2px;background:#FFFDF6;box-shadow:none}
+.asm-row{border:none;border-radius:2px;box-shadow:var(--psh2)}
+.asm-row:nth-child(odd){transform:rotate(.4deg)}
+.asm-row:nth-child(even){transform:rotate(-.4deg)}
+.asm-row-label{color:var(--ldeep)}
+.asm-tile{background:var(--ltint);border:3px solid #fff;border-radius:2px;box-shadow:1px 2px 0 rgba(26,16,53,.12)}
+.write-tool{border:3px solid #fff;border-radius:4px;background:#CDE7F0;box-shadow:var(--psh2)}
+.write-tool:nth-child(even){background:#FFD7A8}
+.write-check{background:var(--ok);border:4px solid #fff;border-radius:6px;box-shadow:var(--psh);transform:rotate(-1deg)}
+/* النتيجة */
+.trophy{animation:paperBreathe 2.2s ease-in-out infinite}
+.done-title{color:var(--pd)}
+.score-txt{background:#fff;padding:8px 16px;box-shadow:var(--psh2);transform:rotate(-1.5deg)}
+/* الأطفال والأهل والحساب */
+.child-card,.pr-child{border:none;border-radius:4px;box-shadow:var(--psh)}
+.child-card.active{background:#fff;outline:3px solid var(--pd)}
+.children-title{color:var(--pd)}
+.progress-summary{display:flex;align-items:center;gap:10px;padding:8px 16px}
+.home-plant{transform-origin:50% 100%;flex-shrink:0}
+.home-plant.grow{animation:plantGrow 1.4s cubic-bezier(.3,.8,.4,1.2)}
+@keyframes plantGrow{0%{transform:scale(.6,.4)}45%{transform:scale(1.15,1.2) rotate(-6deg)}70%{transform:scale(.97,1) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+/* الشخصية: تهيّؤ قبل القفز ثم هبوط مرن عند الصواب، وتنهيدة لطيفة عند الخطأ */
+@keyframes mascotBounceOk{0%{opacity:0;transform:translateY(10px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1.08,.88)}45%{transform:translateY(-26px) scale(.95,1.07) rotate(-5deg)}70%{transform:translateY(0) scale(1.06,.92) rotate(3deg)}85%{transform:scale(.98,1.03)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes mascotWobbleErr{0%{opacity:0;transform:translateY(8px) scale(.85)}30%{opacity:1;transform:translateY(0) scale(1.02,.94) rotate(-3deg)}55%{transform:scale(1,.97) rotate(-4deg)}75%{transform:translateY(-5px) rotate(0)}88%{transform:translateY(0)}100%{transform:translateY(0) rotate(0)}}
+.fb-mascot.show-ok{animation-duration:.9s}
+.fb-mascot.show-err{animation-duration:1s}
+/* حركة المشاهد السفلية أثناء اللعب (خفيفة السعة عمداً، فلا تُوقَف مع «تقليل الحركة» كي تبقى الشخصية والمشهد حيّين) */
+#worldDeco svg *{transform-box:fill-box}
+.wv{animation:wvMove 6s ease-in-out infinite alternate}
+.wv2{animation-duration:4.4s;animation-direction:alternate-reverse}
+@keyframes wvMove{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.sway{transform-origin:50% 100%;animation:swayMove 3.6s ease-in-out infinite alternate}
+.sway.slow{animation-duration:5s}
+@keyframes swayMove{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.spin{transform-origin:50% 50%;animation:spinMove 16s linear infinite}
+@keyframes spinMove{to{transform:rotate(360deg)}}
+.bob{animation:bobMove 2.8s ease-in-out infinite alternate}
+@keyframes bobMove{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.pulse{animation:pulseMove 3s ease-in-out infinite alternate}
+@keyframes pulseMove{from{opacity:.75}to{opacity:1}}
+.fall{stroke-dasharray:14 10;animation:fallMove 1.2s linear infinite}
+@keyframes fallMove{to{stroke-dashoffset:-24}}
+/* الشريط السفلي: طبقات تنزلق بسرعات مختلفة كأنك في سيارة. الدولاب يتدحرج بدورة تساوي مسافة طبقته (390/(2π·40) ≈ 1.55 لفة) */
+.lay{animation:layScroll var(--d,20s) linear infinite}
+@keyframes layScroll{to{transform:translateX(-390px)}}
+.lay.l0{--d:110s}.lay.l1{--d:70s}.lay.l2{--d:32s}.lay.l3{--d:18s}.lay.l4{--d:11s}
+.rollwheel{transform-origin:50% 50%;animation:wheelRoll 32s linear infinite}
+@keyframes wheelRoll{to{transform:rotate(-559deg)}}
+/* الشخصية السفلية: تمشي فقط — تعبر الشريط من اليمين إلى اليسار بلا توقف، خلف المحتوى (z-index 0) فلا تغطي الأزرار */
+#gameMascotWrap{position:fixed;bottom:4px;left:0;z-index:0;pointer-events:none;will-change:transform;animation:mascotTraverse 16s linear infinite}
+@keyframes mascotTraverse{from{transform:translateX(100vw)}to{transform:translateX(-130px)}}
+#gameMascot{display:block;width:118px;height:auto;transform-origin:50% 100%;animation:mascotWalk .75s ease-in-out infinite;filter:drop-shadow(2px 3px 0 rgba(26,16,53,.18))}
+@keyframes mascotWalk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes mascotThink{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+@keyframes mascotQ{0%,100%{opacity:.6;transform:translateY(0) rotate(-8deg)}50%{opacity:1;transform:translateY(-12px) rotate(8deg)}}
+/* شخصية التفاعل في وسط الخيارات (كما كانت): فرح يقفز ثم يتنفّس، حزن يتنهّد ثم يتمايل، تفكير بعلامة استفهام */
+.fb-mascot.show-ok{animation:slotJoy 1.2s ease 1,slotBreathe 3s ease-in-out 1.2s infinite}
+.fb-mascot.show-err{animation:slotSadIn 1s ease 1,slotSad 4s ease-in-out 1s infinite}
+.fb-mascot.show-think{display:block;animation:mascotThink 2.4s ease-in-out infinite}
+.fb-q{position:absolute;top:-16px;left:-8px;font-size:34px;font-weight:900;color:var(--pd);opacity:0;pointer-events:none}
+.fb-mascot.show-think + .fb-q{animation:mascotQ 1.8s ease-in-out infinite}
+@keyframes slotBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,1.06)}}
+@keyframes slotJoy{0%{transform:scale(1.08,.88)}28%{transform:translateY(-28px) scale(.95,1.07) rotate(-5deg)}52%{transform:translateY(0) scale(1.07,.92)}68%{transform:translateY(-14px) scale(.98,1.04) rotate(4deg)}84%{transform:translateY(0) scale(1.03,.97)}100%{transform:scale(1,1)}}
+@keyframes slotSadIn{0%{transform:scale(1,1)}35%{transform:scale(1.02,.93) rotate(-3deg)}65%{transform:scale(1,.96) rotate(-4deg)}100%{transform:scale(1,1) rotate(0)}}
+@keyframes slotSad{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(-2deg) scale(1,.97)}}
+.done-mascot{display:none;width:130px;height:auto;transform-origin:50% 100%;animation:mascotDance 1s ease-in-out infinite}
+@keyframes mascotDance{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:rotate(0) translateY(-16px)}50%{transform:rotate(8deg) translateY(0)}75%{transform:rotate(0) translateY(-16px)}}
+/* بطاقات الخيارات: ارتفاعها بقدر الكلمة (لا حشو كبير) */
+.icard{padding:8px 8px}
+.icard .word-txt{line-height:1.3}
+.igrid{gap:12px}
+.tree{padding-top:16px}
+/* ── الشهر المجاني (أندرويد) — بطاقة ورقية بشريط لاصق كباقي تصميم الورق المقصوص ── */
+.trial-promo{display:flex;align-items:center;gap:10px;width:100%;text-align:right;direction:rtl;
+  background:#FFF6D8;border:2px dashed #E0A800;border-radius:12px;padding:10px 12px;margin-bottom:14px;
+  font-family:'Tajawal',sans-serif;color:#5a3d00;cursor:pointer;box-shadow:3px 3px 0 rgba(90,61,0,.18)}
+.trial-promo b{display:block;font-size:.95rem;line-height:1.4}
+.trial-promo small{display:block;font-size:.76rem;color:#8a6d1f;margin-top:3px;line-height:1.5}
+.trial-promo .tp-gift{font-size:1.8rem;flex:none}
+.trial-banner{width:min(92%,340px);margin:6px auto 12px;font-family:'Tajawal',sans-serif;text-align:center;position:relative;z-index:1}
+.trial-banner .tb-row{background:#EAF7EE;border:2px solid #52C97A;color:#1f6b3d;border-radius:12px;padding:9px 12px;font-weight:800;font-size:.95rem;box-shadow:3px 3px 0 rgba(31,107,61,.18)}
+.trial-banner .tb-row.tb-soon{background:#FFF1E0;border-color:#F08A24;color:#8a4300;box-shadow:3px 3px 0 rgba(138,67,0,.18)}
+.trial-banner .tb-acts{display:flex;gap:8px;margin-top:8px}
+.trial-banner .tb-btn{flex:1;width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;border:2px solid #9B5DE5;background:#fff;color:#7a3fc4;font-weight:800;font-family:'Tajawal',sans-serif;font-size:.9rem;cursor:pointer}
+.trial-banner .tb-acts .tb-btn{margin-top:0}
+.trial-banner .tb-main{background:#FFC947;border-color:#E0A800;color:#5a3d00;box-shadow:3px 3px 0 rgba(90,61,0,.18)}
+.trial-banner .tb-msg{font-size:.8rem;font-weight:700;margin-top:6px;min-height:1em}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -679,6 +869,12 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
       style="display:none;width:100%;background:rgba(155,93,229,.12);color:#9B5DE5;border:2px solid #9B5DE5;border-radius:10px;padding:12px 14px;font-size:1rem;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;margin-bottom:14px">
       ← العودة إلى التطبيق
       <span dir="ltr" style="display:block;font-size:.72rem;font-weight:700;opacity:.85;margin-top:2px">Back to the app — no account needed</span>
+    </button>
+    <!-- الشهر المجاني — أندرويد فقط (يُظهره renderTrialBanner). خلف بوابة ولي الأمر. -->
+    <button id="trialPromo" class="trial-promo" style="display:none" onclick="parentalGate(()=>{_markTrialIntent();showRegisterTab();})">
+      <span class="tp-gift">🎁</span>
+      <span><b>سجّل بريدك الآن واحصل على شهر مجاني لكل الحروف</b>
+      <small>أكّد بريدك فتُفتح كل الحروف والمستويات ٣٠ يوماً — بلا دفع ولا اشتراك</small></span>
     </button>
     <!-- تبويبات الدخول / التسجيل -->
     <div style="display:flex;border:2px solid #e0d0f5;border-radius:10px;overflow:hidden;margin-bottom:18px">
@@ -907,6 +1103,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
   <div class="home-sub" id="homeGreeting">تعلَّم الحروف العربية بطريقة ممتعة!</div>
   <div class="word-swarm" id="wordSwarm"></div>
   <div class="progress-summary" id="progressSummary"></div>
+  <div id="trialBanner" class="trial-banner" style="display:none"></div>
   <button class="btn" onclick="nav('letters')">نبدأ التعلم! ✏️</button>
   <button class="btn2" style="margin-top:14px;max-width:220px" onclick="stopAllAudio();openEditProfile()">✏️ تغيير الاسم</button>
   <button class="btn2" style="margin-top:10px;max-width:220px" onclick="openChildren()">👧👦 الأطفال</button>
@@ -961,7 +1158,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
     <div class="level-list">
       <div class="lvl-item">
         <button class="level-btn lvl-beg" onclick="chooseLevel('beginner')">
-          <span class="lvl-emoji">🟢</span>
+          <span class="lvl-emoji"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#E3F4EA"/><path d="M22 34V20" stroke="#5E9B5B" stroke-width="3"/><path d="M22 24c-7 0-10-5-10-10 6 0 10 4 10 10z" fill="#7FB77E"/></svg></span>
           <span class="lvl-name">مُبْتَدِئ</span>
           <span class="lvl-desc" id="lvlRes-beginner" data-desc="كلمات سهلة قصيرة">كلمات سهلة قصيرة</span>
         </button>
@@ -969,7 +1166,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
       </div>
       <div class="lvl-item">
         <button class="level-btn lvl-int" onclick="chooseLevel('intermediate')">
-          <span class="lvl-emoji">🟡</span>
+          <span class="lvl-emoji"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#E3F4EA"/><path d="M22 36V14" stroke="#5E9B5B" stroke-width="3"/><path d="M22 26c-8 0-11-5-11-11 7 0 11 4 11 11zM22 20c8 0 11-5 11-11-7 0-11 4-11 11z" fill="#7FB77E"/></svg></span>
           <span class="lvl-name">مُتَوَسِّط</span>
           <span class="lvl-desc" id="lvlRes-intermediate" data-desc="كلمات أطول وأكثر تنوّعاً">كلمات أطول وأكثر تنوّعاً</span>
         </button>
@@ -977,7 +1174,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
       </div>
       <div class="lvl-item">
         <button class="level-btn lvl-adv" onclick="chooseLevel('advanced')">
-          <span class="lvl-emoji">🔴</span>
+          <span class="lvl-emoji"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#E3F4EA"/><path d="M22 38V22" stroke="#A9744A" stroke-width="4"/><circle cx="22" cy="17" r="11" fill="#7FB77E"/><circle cx="15" cy="21" r="6" fill="#8CC07F"/><circle cx="29" cy="21" r="6" fill="#8CC07F"/></svg></span>
           <span class="lvl-name">مُتَقَدِّم</span>
           <span class="lvl-desc" id="lvlRes-advanced" data-desc="كلمات صعبة وأقل شيوعاً">كلمات صعبة وأقل شيوعاً</span>
         </button>
@@ -1006,6 +1203,8 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
 </div>
 
 <div id="game" class="screen">
+  <div id="worldDeco" aria-hidden="true"></div>
+  <div id="gameMascotWrap" aria-hidden="true"><img id="gameMascot" src="mascot/mascot_happy.png" alt=""></div>
   <div class="gtop">
     <button class="btn-back2" onclick="gameBack()">← رجوع</button>
     <div class="pwrap"><div class="pfill" id="pfill" style="width:0%"></div></div>
@@ -1018,7 +1217,8 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
 </div>
 
 <div id="done" class="screen">
-  <div class="trophy">🏆</div>
+  <img id="doneMascot" class="done-mascot" src="mascot/mascot_happy.png" alt="" aria-hidden="true">
+  <div class="trophy" aria-hidden="true"><svg width="110" height="136" viewBox="0 0 120 150"><path d="M40 80L24 146l20-12 12 16 10-66zM80 80l16 66-20-12-12 16-10-66z" fill="#EB3B5A" stroke="#fff" stroke-width="3"/><circle cx="60" cy="58" r="50" fill="#FFD93D" stroke="#fff" stroke-width="5"/><circle cx="60" cy="58" r="36" fill="#FFE98A"/><path d="M60 34l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#E8A400"/></svg></div>
   <div class="done-title" id="doneTitle">أحسنتَ يا نجم!</div>
   <div class="stars" id="dstars"></div>
   <div class="score-txt" id="dscore"></div>
@@ -2663,7 +2863,7 @@ const WORD_SENTENCES = {
   "ودي": "كَانَ يَتَعَامَلُ مَعَهُ وُدِّيًّا جِدًّا.",
   "انقض": "اِنْقَضَّ الْقِطُّ عَلَى الْفَأْرِ.",
 };
-const CONNECTING_LETTERS = [{"char":"ب","name":"الْبَاء","color":"#FF6B9D","shadow":"#a54566","levels":{"beginner":{"start":["باب","بحر","بدر"],"startD":[["َ","","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["لبن","نبض","جبل"],"mid_cD":[["َ","َ","ْ"],["َ","ْ","ْ"],["َ","َ","ْ"]],"mid_n":["وبر","زبد","ربع"],"mid_nD":[["َ","َ","ْ"],["ُ","ْ","ْ"],["ُ","ْ","ْ"]],"end_c":["حطب","قلب","عنب"],"end_cD":[["َ","َ","ُ"],["َ","ْ","ْ"],["ِ","َ","ْ"]],"end_n":["ذهب","عرب","حرب"],"end_nD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["بيت","بقرة","بنفسج"],"startD":[["َ","ْ","ْ"],["َ","َ","َ","ْ"],["َ","َ","ْ","َ","ْ"]],"mid_c":["كبير","جبهة","نبتة"],"mid_cD":[["َ","ِ","","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["زبدة","ربطة","وبر"],"mid_nD":[["ُ","ْ","َ","ْ"],["َ","ْ","َ","ْ"],["َ","َ","ْ"]],"end_c":["حليب","ملعب","ثعلب"],"end_cD":[["َ","ِ","","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"end_n":["خراب","شراب","تراب"],"end_nD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["ُ","َ","","ْ"]]},"advanced":{"start":["بحيرة","بستان","برتقال"],"startD":[["ُ","َ","ْ","َ","ْ"],["ُ","ْ","َ","","ْ"],["ُ","ْ","ُ","َ","","ْ"]],"mid_c":["مكتبة","حقيبة","مختبر"],"mid_cD":[["َ","ْ","َ","َ","ْ"],["َ","ِ","","َ","ْ"],["ُ","ْ","َ","َ","ْ"]],"mid_n":["مربية","أربعة","مزبلة"],"mid_nD":[["ُ","َ","ِّ","َ","ُ"],["َ","ْ","َ","َ","ْ"],["َ","ْ","َ","َ","ْ"]],"end_c":["ملاعب","مكاتب","كواكب"],"end_cD":[["َ","َ","","ِ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","ِ","ْ"]],"end_n":["أقارب","تجارب","مشارب"],"end_nD":[["َ","َ","","ِ","ْ"],["َ","َ","","ُ","ْ"],["َ","َ","","ِ","ْ"]]}}},{"char":"ت","name":"التَّاء","color":"#5BC8F5","shadow":"#3b829f","levels":{"beginner":{"start":["تمر","توت","تبن"],"startD":[["َ","ْ","ْ"],["ُ","","ْ"],["ِ","ْ","ْ"]],"mid_c":["كتب","نتف","ستر"],"mid_cD":[["ُ","ُ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]],"mid_n":["وتر","وتد","رتب"],"mid_nD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َّ","َ"]],"end_c":["نبت","سكت","بنت"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["ِ","ْ","ْ"]],"end_n":["موت","حوت","صوت"],"end_nD":[["َ","ْ","ْ"],["ُ","","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["تفاح","تمساح","تلميذ"],"startD":[["ُ","َّ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","","ْ"]],"mid_c":["كتاب","فستان","نتاج"],"mid_cD":[["ِ","َ","","ْ"],["ُ","ْ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_n":["وتين","رتيب","وتيرة"],"mid_nD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["نحت","سمت","صمت"],"end_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"end_n":["بيوت","ثبات","فرات"],"end_nD":[["ُ","ُ","ْ","ْ"],["َ","َ","","ْ"],["ُ","َ","","ْ"]]},"advanced":{"start":["تمثال","تنور","تفاحة"],"startD":[["ِ","ْ","َ","","ْ"],["َ","ُّ","",""],["ُ","َّ","","َ","ْ"]],"mid_c":["كتابة","مكتبة","نتيجة"],"mid_cD":[["ِ","َ","","َ","ْ"],["َ","ْ","َ","َ","ْ"],["َ","ِ","","َ","ْ"]],"mid_n":["وترية","رتيبة","أتراب"],"mid_nD":[["َ","َ","ِ","َّ","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","َ","","ْ"]],"end_c":["سبت","نعت","مقت"],"end_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"end_n":["ملكوت","ياقوت","عنكبوت"],"end_nD":[["َ","َ","ُ","","ْ"],["َ","","ُ","ْ","ْ"],["َ","ْ","َ","ُ","ْ","ْ"]]}}},{"char":"ث","name":"الثَّاء","color":"#52C97A","shadow":"#35824f","levels":{"beginner":{"start":["ثمر","ثوب","ثلج"],"startD":[["َ","َ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["كثر","نثر","لثة"],"mid_cD":[["َ","ُ","َ"],["َ","ْ","ْ"],["ِ","َّ","ْ"]],"mid_n":["وثب","دثر","رثة"],"mid_nD":[["َ","َ","ْ"],["َ","َّ",""],["َ","َّ","ْ"]],"end_c":["بحث","نكث","لبث"],"end_cD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ِ","َ"]],"end_n":["ورث","حرث","إرث"],"end_nD":[["َ","ِ","َ"],["َ","ْ","ْ"],["ِ","ْ","ْ"]]},"intermediate":{"start":["ثعلب","ثمار","ثلاثة"],"startD":[["َ","ْ","َ","ْ"],["ِ","َ","","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["كثير","نثار","مثال"],"mid_cD":[["َ","ِ","","ْ"],["ِ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_n":["وثاق","دثار","رثاء"],"mid_nD":[["َ","َ","","ْ"],["ِ","َ","","ْ"],["َ","َ","","ْ"]],"end_c":["حديث","خبيث","نفث"],"end_cD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ْ","ْ"]],"end_n":["وراث","تراث","ميراث"],"end_nD":[["ُ","َّ","","ْ"],["ُ","َ","","ْ"],["ِ","","َ","","ْ"]]},"advanced":{"start":["ثعالب","ثمرات","ثعبان"],"startD":[["َ","َ","","ِ","ْ"],["َ","َ","َ","","ْ"],["ُ","ْ","َ","","ْ"]],"mid_c":["كثافة","مثلث","حثيث"],"mid_cD":[["َ","َ","","َ","ْ"],["ُ","َ","َّ","ْ"],["َ","ِ","","ْ"]],"mid_n":["أثير","رثاثة","دثور"],"mid_nD":[["َ","ِ","","ْ"],["َ","َ","","َ","ْ"],["ُ","ُ","ْ","ْ"]],"end_c":["تشبث","تبعث","منبعث"],"end_cD":[["َ","َ","ُّ","ْ"],["ُ","ْ","َ","ْ"],["ُ","ْ","َ","ِ","ْ"]],"end_n":["وارث","حارث","موروث"],"end_nD":[["َ","","ِ","ْ"],["َ","","ِ","ْ"],["َ","ْ","ُ","","ْ"]]}}},{"char":"ج","name":"الْجِيم","color":"#FF9F43","shadow":"#a5672b","levels":{"beginner":{"start":["جمل","جبل","جسر"],"startD":[["َ","َ","ْ"],["َ","َ","ْ"],["ِ","ْ","ْ"]],"mid_c":["نجم","سجد","فجر"],"mid_cD":[["َ","ْ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]],"mid_n":["رجل","زجل","دجل"],"mid_nD":[["َ","ُ","ْ"],["َ","َ","ْ"],["َ","َ","ْ"]],"end_c":["ثلج","نضج","سمج"],"end_cD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ِ","ْ"]],"end_n":["برج","درج","خرج"],"end_nD":[["ُ","ْ","ْ"],["َ","َ","ْ"],["َ","َ","ْ"]]},"intermediate":{"start":["جمال","جبال","جناح"],"startD":[["َ","َ","","ْ"],["ِ","َ","","ْ"],["َ","َ","","ْ"]],"mid_c":["نجاح","سجاد","فجوة"],"mid_cD":[["َ","َ","","ْ"],["َ","َّ","","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["رجال","زجاج","دجاج"],"mid_nD":[["ِ","َ","","ْ"],["ُ","َ","","ْ"],["َ","َ","","ْ"]],"end_c":["نسيج","بهيج","سميج"],"end_cD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]],"end_n":["رواج","زواج","مزاج"],"end_nD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["ِ","َ","","ْ"]]},"advanced":{"start":["جمهور","جواهر","جبروت"],"startD":[["ُ","ْ","ُ","ْ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","ُ","ْ","ْ"]],"mid_c":["نجوم","سجود","فجور"],"mid_cD":[["ُ","ُ","ْ","ْ"],["ُ","ُ","ْ","ْ"],["ُ","ُ","ْ","ْ"]],"mid_n":["رجاء","زجاجة","دجاجة"],"mid_nD":[["َ","َ","",""],["ُ","َ","","َ","ْ"],["َ","َ","","َ","ْ"]],"end_c":["وهج","دمج","نهج"],"end_cD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","ْ","ْ"]],"end_n":["ازدواج","امتزاج","انزعاج"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ح","name":"الْحَاء","color":"#9B5DE5","shadow":"#643c94","levels":{"beginner":{"start":["حر","حل","حب"],"startD":[["َ","ّ","ْ"],["َ","ّ","ْ"],["ُ","ّ","ْ"]],"mid_c":["بحث","نحت","شحم"],"mid_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["وحش","رحم","زحل"],"mid_nD":[["َ","ْ","ْ"],["َ","ِ","ْ"],["ُ","َ","ْ"]],"end_c":["نبح","سبح","نطح"],"end_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ","َ"]],"end_n":["جرح","مرح","صرح"],"end_nD":[["ُ","ْ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["حقل","حجر","حكم"],"startD":[["َ","ْ","ْ"],["َ","َ","ْ"],["ُ","ْ","ْ"]],"mid_c":["صحن","فحم","نحلة"],"mid_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["وحدة","أحمد","زحمة"],"mid_nD":[["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"end_c":["صلح","قبح","نضح"],"end_cD":[["َ","َ","َ"],["َ","ُ","َ"],["َ","َ","َ"]],"end_n":["صرح","قدح","رمح"],"end_nD":[["َ","ْ","ْ"],["َ","َ","ْ"],["ُ","ْ","ْ"]]},"advanced":{"start":["حقيبة","حديقة","حضارة"],"startD":[["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["محطة","مشحون","بحيرة"],"mid_cD":[["َ","َ","َّ","ْ"],["َ","ْ","ُ","","ْ"],["ُ","َ","ْ","َ","ْ"]],"mid_n":["وحشية","أحلام","رحلات"],"mid_nD":[["َ","ْ","ِ","َّ","ْ"],["َ","ْ","َ","","ْ"],["ِ","َ","َ","","ْ"]],"end_c":["سامح","كافح","صافح"],"end_cD":[["َ","","َ","َ"],["َ","","َ","َ"],["َ","","َ","َ"]],"end_n":["جراح","أفراح","أرواح"],"end_nD":[["ِ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"]]}}},{"char":"خ","name":"الْخَاء","color":"#FF6B6B","shadow":"#a54545","levels":{"beginner":{"start":["خبز","خل","خف"],"startD":[["ُ","ْ","ْ"],["َ","ْ"],["َ","ْ"]],"mid_c":["فخر","بخل","شخص"],"mid_cD":[["َ","ْ","ْ"],["ُ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["رخو","ذخر","زخم"],"mid_nD":[["َ","ْ","ْ"],["ُ","ْ","ْ"],["َ","َ","ْ"]],"end_c":["سلخ","نسخ","ملخ"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["فرخ","صرخ","شرخ"],"end_nD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ْ","ْ"]]},"intermediate":{"start":["خيار","خلال","خطاب"],"startD":[["ِ","َ","","ْ"],["ِ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_c":["بخار","فخار","مخدة"],"mid_cD":[["ُ","َ","","ْ"],["َ","َّ","","ْ"],["ِ","َ","َ","ْ"]],"mid_n":["وخيم","رخام","ذخيرة"],"mid_nD":[["َ","ِ","","ْ"],["ُ","َ","","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["نسخ","مسخ","فسخ"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["صارخ","فرخ","مؤرخ"],"end_nD":[["َ","","ِ","ْ"],["َ","ْ","ْ"],["ُ","َ","ِّ","ْ"]]},"advanced":{"start":["خليفة","خريطة","خزينة"],"startD":[["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["مخزون","مخترع","تخصص"],"mid_cD":[["َ","ْ","ُ","","ْ"],["ُ","ْ","َ","َ","ْ"],["َ","َ","ُّ","ْ"]],"mid_n":["رخاوة","زخارف","وخامة"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تنسخ","مسخ","تسلخ"],"end_cD":[["َ","ْ","َ","ُ"],["َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["أفراخ","تواريخ","مؤرخ"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","َ","","ِ","","ْ"],["ُ","َ","ِّ","ْ"]]}}},{"char":"س","name":"السِّين","color":"#26C6DA","shadow":"#18808d","levels":{"beginner":{"start":["سوق","سيف","سقف"],"startD":[["ُ","","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["بسم","تسع","نسر"],"mid_cD":[["َ","َ","َ"],["ِ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["وسخ","رسن","وسم"],"mid_nD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َ","َ"]],"end_c":["حبس","لمس","كنس"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["كأس","رأس","حدس"],"end_nD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","َ","َ"]]},"intermediate":{"start":["سلام","سحاب","سباق"],"startD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_c":["بسمة","نسيج","تسمية"],"mid_cD":[["ُ","ْ","َ","ْ"],["َ","ِ","","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["وسادة","رسالة","وسادة"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"]],"end_c":["نفس","عكس","نحس"],"end_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"end_n":["قاموس","ناموس","حراس"],"end_nD":[["َ","","ُ","","ْ"],["َ","","ُ","","ْ"],["ُ","َ","","ْ"]]},"advanced":{"start":["سنجاب","سلحفاة","سوريا"],"startD":[["ِ","ْ","َ","","ْ"],["ُ","َ","ْ","َ","","ْ"],["ُ","","ِ","َّ",""]],"mid_c":["تسلية","منسوب","مستشفى"],"mid_cD":[["َ","ْ","ِ","َ","ْ"],["َ","ْ","ُ","","ْ"],["ُ","ْ","َ","ْ","َ",""]],"mid_n":["وسوسة","رسائل","أساطير"],"mid_nD":[["َ","ْ","َ","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","ِ","","ْ"]],"end_c":["تنفس","مجلس","مدرس"],"end_cD":[["َ","َ","َّ","َ"],["َ","ْ","ِ","ْ"],["ُ","َ","ِّ","ْ"]],"end_n":["تأسس","ترأس","تهرس"],"end_nD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]]}}},{"char":"ش","name":"الشِّين","color":"#78C800","shadow":"#4e8200","levels":{"beginner":{"start":["شب","شق","شن"],"startD":[["َ","ّْ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["بشر","نشط","كشك"],"mid_cD":[["َ","َ","ْ"],["َ","ِ","ْ"],["ُ","ْ","ْ"]],"mid_n":["وشم","رشف","وشق"],"mid_nD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","َ",""]],"end_c":["نقش","بطش","نبش"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["عرش","ريش","حوش"],"end_nD":[["َ","ْ","ْ"],["ِ","","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["شعاع","شتاء","شراب"],"startD":[["ُ","َ","","ْ"],["ِ","َ","","ْ"],["َ","َ","","ْ"]],"mid_c":["بشير","تشكيل","نشيد"],"mid_cD":[["َ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ِ","","ْ"]],"mid_n":["وشاح","رشاش","وشوش"],"mid_nD":[["ِ","َ","","ْ"],["َ","َّ","","ْ"],["َ","ْ","َ","ْ"]],"end_c":["نفش","رفش","جحش"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ",""]],"end_n":["أحراش","وحش","أعشاش"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["شخصية","شهادة","شعرية"],"startD":[["َ","ْ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"],["ِ","ْ","ِ","َّ","ْ"]],"mid_c":["تشجيع","تشكيل","بشرية"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","َ","ِ","َّ","ْ"]],"mid_n":["وشوشة","رشاقة","دشداشة"],"mid_nD":[["َ","ْ","َ","َ","ْ"],["َ","َ","","َ","ْ"],["ِ","ْ","َ","","َ","ْ"]],"end_c":["توحش","انتعش","تفحش"],"end_cD":[["َ","َ","َّ","َ"],["ِ","ْ","َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["أفراش","أعشاش","دراويش"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","َ","","ِ","","ْ"]]}}},{"char":"ص","name":"الصَّاد","color":"#F7B731","shadow":"#a0761f","levels":{"beginner":{"start":["صح","صف","صد"],"startD":[["َ","َّ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["قصب","عصب","نصح"],"mid_cD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َ","َ"]],"mid_n":["وصف","رصد","وصم"],"mid_nD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ْ","ْ"]],"end_c":["نقص","خلص","قلص"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َّ","َ"]],"end_n":["رص","فرص","برص"],"end_nD":[["َ","ّْ"],["ُ","َ","ْ"],["َ","َ","ْ"]]},"intermediate":{"start":["صاروخ","صندوق","صنوبر"],"startD":[["َ","","ُ","","ْ"],["ُ","ْ","ُ","","ْ"],["َ","َ","ْ","َ","ْ"]],"mid_c":["بصيرة","نصيحة","تصفيق"],"mid_cD":[["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وصية","رصانة","وصفة"],"mid_nD":[["َ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"],["َ","ْ","َ","ْ"]],"end_c":["تخصص","تلصص","رخيص"],"end_cD":[["َ","َ","ُّ","ْ"],["َ","َ","َّ","َ"],["َ","ِ","",""]],"end_n":["أرخص","ترخص","تراص"],"end_nD":[["َ","ْ","َ","َ"],["َ","َ","َّ","َ"],["َ","َ","","َّ"]]},"advanced":{"start":["صلصال","صومعة","صرامة"],"startD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["تصوير","تصميم","مصباح"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["ِ","ْ","َ","","ْ"]],"mid_n":["وصاية","رصيد","وصوصة"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","ِ","","ْ"],["َ","ْ","َ","َ","ْ"]],"end_c":["ترقص","تملص","تقلص"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["إخلاص","اختصاص","انتقاص"],"end_nD":[["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ض","name":"الضَّاد","color":"#EB3B5A","shadow":"#98263a","levels":{"beginner":{"start":["ضب","ضرب","ضرس"],"startD":[["َ","ّْ"],["َ","َ","َ"],["ِ","ْ","ْ"]],"mid_c":["نضج","غضب","قضم"],"mid_cD":[["َ","َ","َ"],["َ","َ","ْ"],["َ","َ","َ"]],"mid_n":["رضع","وضح","رضي"],"mid_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","ِ","َ"]],"end_c":["نقض","غمض","حمض"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","ُ","َ"]],"end_n":["غرض","فرض","عرض"],"end_nD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","َ","ْ"]]},"intermediate":{"start":["ضرورة","ضمانة","ضوابط"],"startD":[["َ","ُ","","َ","ْ"],["َ","َ","","َ","ْ"],["َ","َ","","ِ","ْ"]],"mid_c":["تضامن","تضحية","مضمار"],"mid_cD":[["َ","َ","","ُ","ْ"],["َ","ْ","ِ","َ","ْ"],["ِ","ْ","َ","","ْ"]],"mid_n":["وضوح","رضاعة","وضوء"],"mid_nD":[["ُ","ُ","","ْ"],["َ","َ","","َ","ْ"],["ُ","ُ","",""]],"end_c":["تناقض","انقض","تربض"],"end_cD":[["َ","َ","","ُ","ُ"],["ِ","ْ","َ","َّ"],["َ","َ","َّ","َ"]],"end_n":["تعارض","تفاوض","حوض"],"end_nD":[["َ","َ","","َ","َ"],["َ","َ","","َ","َ"],["َ","ْ",""]]},"advanced":{"start":["ضمادة","ضاحية","ضحالة"],"startD":[["َ","َ","","َ","ْ"],["َ","","ِ","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["تضليل","مضطرب","تضمين"],"mid_cD":[["َ","ْ","ِ","","ْ"],["ُ","ْ","َ","ِ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["رضوخ","وضاعة","رضيعة"],"mid_nD":[["ُ","ُ","","ْ"],["َ","َ","","َ","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["تمضمض","انقبض","استعاض"],"end_cD":[["َ","َ","ْ","َ",""],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","","َ"]],"end_n":["مفترض","اعتراض","استعراض"],"end_nD":[["ُ","ْ","َ","َ","ٌ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"]]}}},{"char":"ط","name":"الطَّاء","color":"#45AAF2","shadow":"#2c6e9d","levels":{"beginner":{"start":["طن","طق","طب"],"startD":[["َ","ّْ"],["َ","ّْ"],["ِ","ّْ"]],"mid_c":["بطح","فطر","شطر"],"mid_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"mid_n":["وطأة","رطل","رطب"],"mid_nD":[["َ","ْ","َ","ْ"],["ِ","ْ","ْ"],["ُ","َ",""]],"end_c":["سقط","بسط","نمط"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","ْ"]],"end_n":["فرط","ورط","فرط"],"end_nD":[["َ","َ","َ"],["َ","َّ","َ"],["َ","َ","َ"]]},"intermediate":{"start":["طاحون","طوفان","طليعة"],"startD":[["َ","","ُ","","ْ"],["ُ","","َ","","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["بطولة","سطوة","مطبخ"],"mid_cD":[["ُ","ُ","","َ","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["وطيس","رطوبة","وطواط"],"mid_nD":[["َ","ِ","","ْ"],["ُ","ُ","","َ","ْ"],["َ","ْ","َ","","ْ"]],"end_c":["تساقط","تبسط","تلبط"],"end_cD":[["َ","َ","","َ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["شريط","بسيط","وسيط"],"end_nD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]]},"advanced":{"start":["طبيعية","طموحات","طواحين"],"startD":[["َ","ِ","","ِ","َّ","ْ"],["ُ","ُ","","َ","","ْ"],["َ","َ","","ِ","","ْ"]],"mid_c":["تطوير","تطبيق","مطلوب"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","ُ","","ْ"]],"mid_n":["رطانة","وطنية","رطيب"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","َ","ِ","َّ","ْ"],["َ","ِ","","ْ"]],"end_c":["انضبط","استنبط","انضغط"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["اشتراط","إفراط","انبساط"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ظ","name":"الظَّاء","color":"#20BF6B","shadow":"#147c45","levels":{"beginner":{"start":["ظن","ظلم","ظهر"],"startD":[["َ","ّْ"],["ُ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["نظم","حظي","لظى"],"mid_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ",""]],"mid_n":["وظف","أظل","أظلم"],"mid_nD":[["َ","َّ","َ"],["َ","َ","َّ"],["َ","ْ","َ","َ"]],"end_c":["لحظ","غلظ","وعظ"],"end_cD":[["َ","َ","َ"],["َ","ُ","َ"],["َ","َ","َ"]],"end_n":["لحاظ","شواظ","ألحاظ"],"end_nD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["َ","ْ","َ","","ْ"]]},"intermediate":{"start":["ظريف","ظلام","ظليم"],"startD":[["َ","ِ","","ْ"],["َ","َ","","ْ"],["َ","ِ","","ْ"]],"mid_c":["منظمة","تنظيم","لحظة"],"mid_cD":[["ُ","َ","َّ","َ","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["وظيفة","أظافر","وظفه"],"mid_nD":[["َ","ِ","","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َّ","َ","ُ"]],"end_c":["تلفظ","تحفظ","تغلظ"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["احتفاظ","استيقاظ","إيعاظ"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","","َ","","ْ"],["ِ","","َ","","ْ"]]},"advanced":{"start":["ظروف","ظاهرة","ظلمات"],"startD":[["ُ","ُ","","ْ"],["َ","","ِ","َ","ْ"],["ُ","ُ","َ","","ْ"]],"mid_c":["منظومة","مظلوم","ملحوظة"],"mid_cD":[["َ","ْ","ُ","","َ","ْ"],["َ","ْ","ُ","","ْ"],["َ","ْ","ُ","","َ","ْ"]],"mid_n":["وظيفية","أظهرت","أظافر"],"mid_nD":[["َ","ِ","","ِ","َّ","ْ"],["َ","ْ","َ","َ","ْ"],["َ","َ","","ِ","ْ"]],"end_c":["توعظ","تواعظ","احتفظ"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","","َ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["استغلاظ","استحفاظ","استيعاظ"],"end_nD":[["ِ","ْ","ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","","َ","","ْ"]]}}},{"char":"ع","name":"الْعَيْن","color":"#A55EEA","shadow":"#6b3d98","levels":{"beginner":{"start":["عد","عز","علم"],"startD":[["َ","ّْ"],["ِ","ّْ"],["َ","َ","ْ"]],"mid_c":["نعل","بعد","تعب"],"mid_cD":[["َ","ْ","ْ"],["ُ","ْ","ْ"],["َ","ِ","َ"]],"mid_n":["وعل","رعى","وعك"],"mid_nD":[["َ","ْ",""],["َ","َ",""],["َ","َ","َ"]],"end_c":["نفع","طبع","شفع"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["جرع","فزع","ورع"],"end_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","ْ"]]},"intermediate":{"start":["عصفور","عجينة","عنوان"],"startD":[["ُ","ْ","ُ","","ْ"],["َ","ِ","","َ","ْ"],["ُ","ْ","َ","","ْ"]],"mid_c":["تعليم","مفعول","تعديل"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ُ","","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وعاء","رعاية","زعامة"],"mid_nD":[["ِ","َ","","ْ"],["ِ","َ","","َ","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تجمع","تقطع","تصنع"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["تشجيع","تنويع","توزيع"],"end_nD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"]]},"advanced":{"start":["عبقرية","عدالة","عملية"],"startD":[["َ","ْ","َ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"],["َ","َ","ِ","َّ","ْ"]],"mid_c":["تعاون","متعلم","تعطيل"],"mid_cD":[["َ","َ","","ُ","ْ"],["ُ","َ","َ","ِّ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وعورة","رعاشة","زعزعة"],"mid_nD":[["ُ","ُ","","َ","ْ"],["َ","َ","","َ","ْ"],["َ","ْ","َ","َ","ْ"]],"end_c":["انتفع","استمع","تربع"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["يراع","ذراع","وزاع"],"end_nD":[["َ","َ","","ْ"],["ِ","َ","","ْ"],["ِ","َ","","ْ"]]}}},{"char":"غ","name":"الْغَيْن","color":"#FD9644","shadow":"#a4612c","levels":{"beginner":{"start":["غل","غص","غزة"],"startD":[["ِ","ّْ"],["َ","َّ"],["َ","َّ","ُ"]],"mid_c":["سغب","نغم","بغى"],"mid_cD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َ",""]],"mid_n":["وغرة","رغد","وغل"],"mid_nD":[["َ","ْ","َ",""],["َ","َ","ْ"],["َ","َ","َ"]],"end_c":["نبغ","ثلغ","صبغ"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["زاغ","راغ","نزغ"],"end_nD":[["َ","","َ"],["َ","","َ"],["َ","َ","َ"]]},"intermediate":{"start":["غيمة","غاية","غارة"],"startD":[["َ","ْ","َ","ْ"],["َ","","َ","ْ"],["َ","","َ","ْ"]],"mid_c":["مغامر","صغيرة","تغيير"],"mid_cD":[["ُ","َ","","ِ","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وغول","رغيف","زغرودة"],"mid_nD":[["َ","ُ","","ْ"],["َ","ِ","","ْ"],["َ","ْ","ُ","","َ","ْ"]],"end_c":["تصبغ","يدمغ","يبلغ"],"end_cD":[["َ","َ","َّ","َ"],["َ","ْ","َ","ُ"],["َ","ْ","ُ","ُ"]],"end_n":["تبليغ","تفريغ","أبلاغ"],"end_nD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["غيبوبة","غيرة","غريزة"],"startD":[["َ","ْ","ُ","","َ","ْ"],["َ","ْ","َ","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["تغلغل","مغالطة","مغرب"],"mid_cD":[["َ","َ","ْ","َ","َ"],["ُ","َ","","َ","َ","ْ"],["َ","ْ","ِ","ْ"]],"mid_n":["رغبات","زغردة","وغرة"],"mid_nD":[["َ","َ","َ","","ْ"],["َ","ْ","َ","َ","ْ"],["َ","ْ","َ",""]],"end_c":["مضغ","انصبغ","استصبغ"],"end_cD":[["َ","َ","َ"],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["إبلاغ","صياغ","دماغ"],"end_nD":[["ِ","ْ","َ","","ْ"],["ِ","َ","",""],["ِ","َ","","ْ"]]}}},{"char":"ف","name":"الْفَاء","color":"#2BCBBA","shadow":"#1b8378","levels":{"beginner":{"start":["فم","فن","فج"],"startD":[["َ","ْ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["نفر","صفق","شفط"],"mid_cD":[["َ","َ","َ"],["َ","َّ","َ"],["َ","َ","َ"]],"mid_n":["وفى","رفث","ذفر"],"mid_nD":[["َ","َ",""],["َ","َ","َ"],["َ","َ","ْ"]],"end_c":["نقف","ثقف","نتف"],"end_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ","ْ"]],"end_n":["عرف","جرف","ذرف"],"end_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]]},"intermediate":{"start":["فهرس","فلفل","فانوس"],"startD":[["َ","ْ","َ","ْ"],["ُ","ْ","ُ","ْ"],["َ","","ُ","","ْ"]],"mid_c":["صفحة","شفرة","تفاحة"],"mid_cD":[["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"],["ُ","َّ","","َ","ْ"]],"mid_n":["وفاء","رفاهية","زفاف"],"mid_nD":[["َ","َ","","ْ"],["َ","َ","","ِ","َ","ْ"],["ِ","َ","","ْ"]],"end_c":["تشغف","تثقف","تكثف"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["رصيف","شريف","زخرف"],"end_nD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ْ","َ","ْ"]]},"advanced":{"start":["فلسفة","فضاء","فلسطين"],"startD":[["َ","ْ","َ","َ","ْ"],["َ","َ","","ْ"],["ِ","َ","ْ","ِ","","ُ"]],"mid_c":["تفكيك","مفاهيم","تفاصيل"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","َ","","ِ","","ْ"],["َ","َ","","ِ","","ْ"]],"mid_n":["وفرة","رفاهة","وفيرة"],"mid_nD":[["َ","ْ","َ","ْ"],["َ","َ","","َ","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["استشف","انكشف","اكتشف"],"end_cD":[["ِ","ْ","َ","َّ","َ"],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["أشراف","إسراف","إتراف"],"end_nD":[["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]}}},{"char":"ق","name":"الْقَاف","color":"#FC5C65","shadow":"#a33b41","levels":{"beginner":{"start":["قف","قص","قد"],"startD":[["ِ","ّْ"],["َ","ّْ"],["ِ","ّْ"]],"mid_c":["نقر","بقر","فقر"],"mid_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","ْ","ْ"]],"mid_n":["وقع","رقد","وقف"],"mid_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_c":["نطق","نسق","شقق"],"end_cD":[["َ","َ","َ"],["َ","َّ","َ"],["َ","َّ","َ"]],"end_n":["فرق","أرق","زوق"],"end_nD":[["َ","َّ","َ"],["َ","َ","ْ"],["َ","َّ","َ"]]},"intermediate":{"start":["قانون","قصيدة","قافلة"],"startD":[["َ","","ُ","","ْ"],["َ","ِ","","َ","ْ"],["َ","","ِ","َ","ْ"]],"mid_c":["تقدير","نقيصة","بقلاوة"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","َ","","َ","ْ"]],"mid_n":["وقاحة","رقابة","وقاية"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"]],"end_c":["تعلق","تألق","تدفق"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["تذوق","تشوق","أسواق"],"end_nD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["قضاء","قرآن","قيمة"],"startD":[["َ","َ","","ْ"],["ُ","ْ","","ْ"],["ِ","","َ","ْ"]],"mid_c":["تقنية","مقياس","تقارب"],"mid_cD":[["ِ","ْ","ِ","َّ","ْ"],["ِ","ْ","َ","","ْ"],["َ","َ","","ُ","ْ"]],"mid_n":["وقود","أقام","رقيب"],"mid_nD":[["َ","ُ","","ْ"],["َ","َ","","َ"],["َ","ِ","","ْ"]],"end_c":["انطلق","استحق","تعمق"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َّ"],["َ","َ","َّ","َ"]],"end_n":["أذواق","إشراق","انطلاق"],"end_nD":[["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ك","name":"الْكَاف","color":"#F368E0","shadow":"#9d4391","levels":{"beginner":{"start":["كف","كم","كن"],"startD":[["َ","ّْ"],["ُ","ّْ"],["ُ","ّْ"]],"mid_c":["بكر","سكب","نكت"],"mid_cD":[["َ","َّ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"mid_n":["وكل","ركز","وكز"],"mid_nD":[["َ","َّ","َ"],["َ","َّ","َ"],["َ","َ","َ"]],"end_c":["هلك","نهك","سلك"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["درك","فرك","حرك"],"end_nD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","َّ","َ"]]},"intermediate":{"start":["كرنب","كاكاو","كنغر"],"startD":[["ُ","ُ","ْ","ْ"],["َ","","َ","","ْ"],["َ","ْ","َ","ْ"]],"mid_c":["تكريم","شكيمة","مكانة"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ِ","","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_n":["وكالة","ركيزة","وكيل"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","ِ","","ْ"]],"end_c":["تملك","تهالك","تشابك"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","","َ","َ"],["َ","َ","","َ","َ"]],"end_n":["أسماك","أفلاك","إدراك"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]},"advanced":{"start":["كرامة","كفاءة","كواكب"],"startD":[["َ","َ","","َ","ْ"],["َ","َ","","َ","ْ"],["َ","َ","","ِ","ْ"]],"mid_c":["تكامل","تكاثر","مكتبة"],"mid_cD":[["َ","َ","","ُ","ْ"],["َ","َ","","ُ","ْ"],["َ","ْ","َ","َ","ْ"]],"mid_n":["وكالات","ركاز","وكلاء"],"mid_nD":[["َ","َ","","َ","","ْ"],["ِ","َ","","ْ"],["ُ","َ","َ","","ْ"]],"end_c":["استمسك","ارتبك","تمالك"],"end_cD":[["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","َ","َ"],["َ","َ","","َ","َ"]],"end_n":["اشتراك","ارتباك","استدراك"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"]]}}},{"char":"ل","name":"اللاَّم","color":"#FECA57","shadow":"#a58338","levels":{"beginner":{"start":["لب","لز","لج"],"startD":[["ُ","ّْ"],["َ","ّْ"],["َ","َّ"]],"mid_c":["بلع","سلق","بلط"],"mid_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َّ","َ"]],"mid_n":["ولج","زلق","ألق"],"mid_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_c":["نمل","أكل","شغل"],"end_cD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["عدل","ذيل","أزل"],"end_nD":[["َ","ْ",""],["َ","ْ","ْ"],["َ","َ","ْ"]]},"intermediate":{"start":["لوحة","لاعب","لؤلؤ"],"startD":[["ُ","","َ","ْ"],["َ","","ِ","ْ"],["ُ","ْ","ُ","ْ"]],"mid_c":["تلميذ","علامة","ملصق"],"mid_cD":[["ِ","ْ","ِ","","ْ"],["َ","َ","","َ","ْ"],["ُ","ْ","َ","ْ"]],"mid_n":["ولاية","زلزال","وليمة"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","ْ","َ","","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["تجمل","تأمل","تحمل"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["أطفال","أجيال","أبطال"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["لغوية","لسانية","لطيفة"],"startD":[["ُ","َ","ِ","َّ","ْ"],["ِ","َ","","ِ","َّ","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["معلمة","مظلومة","تغلغل"],"mid_cD":[["ُ","َ","ِّ","َ","ْ"],["َ","ْ","ُ","","َ","ْ"],["َ","َ","ْ","َ","َ"]],"mid_n":["زلازل","ولوج","ألمانية"],"mid_nD":[["َ","َ","","ِ","ْ"],["ُ","ُ","","ْ"],["َ","ْ","َ","","ِ","َّ","ْ"]],"end_c":["استقل","اشتغل","تدخل"],"end_cD":[["ِ","ْ","َ","َ","َّ"],["ِ","ْ","َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["إرسال","اتصال","استقلال"],"end_nD":[["ِ","ْ","َ","","ْ"],["ِ","ِّ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"]]}}},{"char":"م","name":"الْمِيم","color":"#48DBFB","shadow":"#2e8ea3","levels":{"beginner":{"start":["مد","مر","مكة"],"startD":[["َ","ّْ"],["ُ","ّْ"],["َ","َّ","ُ"]],"mid_c":["شمع","طمع","نمط"],"mid_cD":[["َ","َ","ْ"],["َ","ِ","َ"],["َ","َ","ْ"]],"mid_n":["رمح","أمل","دمج"],"mid_nD":[["ُ","ْ","ْ"],["َ","َ","ْ"],["َ","َ","َ"]],"end_c":["لثم","علم","قلم"],"end_cD":[["َ","َ","َ"],["َ","َ","ْ"],["َ","َ","ْ"]],"end_n":["ورم","زحم","ردم"],"end_nD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","َ","َ"]]},"intermediate":{"start":["مساء","مرآة","مدينة"],"startD":[["َ","َ","","ْ"],["ِ","ْ","","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["شمعة","تمكين","نموذج"],"mid_cD":[["َ","ْ","َ","ْ"],["َ","ْ","ِ","","ْ"],["َ","ُ","","َ","ْ"]],"mid_n":["رمانة","وميض","أمانة"],"mid_nD":[["ُ","َّ","","َ","ْ"],["َ","ِ","","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تبسم","تألم","انتقم"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["أرقام","أحلام","أقسام"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["منظومة","مصطلح","مسؤولية"],"startD":[["َ","ْ","ُ","","َ","ْ"],["ُ","ْ","َ","َ","ْ"],["َ","ْ","ُ","","ِ","َّ","ْ"]],"mid_c":["تمدين","تشميل","تنمية"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["رمزية","أمثلة","وميضات"],"mid_nD":[["َ","ْ","ِ","َّ","ْ"],["َ","ْ","ِ","َ","ْ"],["َ","ِ","","َ","","ْ"]],"end_c":["انتظم","انسجم","استفهم"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["اهتمام","إلزام","التزام"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ن","name":"النُّون","color":"#1DD1A1","shadow":"#128768","levels":{"beginner":{"start":["نم","نق","نك"],"startD":[["َ","ّْ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["بنى","سنح","صنع"],"mid_cD":[["َ","َ",""],["َ","َ","َ"],["َ","َ","َ"]],"mid_n":["دنا","رنا","دنا"],"mid_nD":[["َ","َ",""],["َ","َ",""],["َ","َ",""]],"end_c":["كمن","فتن","سكن"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["حزن","أذن","مرن"],"end_nD":[["ُ","ْ","ْ"],["ُ","ُ","ْ"],["َ","ِ",""]]},"intermediate":{"start":["نسيج","نشيد","نبيل"],"startD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]],"mid_c":["عناية","بنيان","تنمية"],"mid_cD":[["ِ","َ","","َ","ْ"],["ُ","ْ","َ","","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["رنين","زينة","أنيس"],"mid_nD":[["َ","ِ","","ْ"],["ِ","","َ","ْ"],["َ","ِ","","ْ"]],"end_c":["تمكن","تأمن","تضمن"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["ألوان","أزمان","إتقان"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]},"advanced":{"start":["نظرية","نفسية","نباتية"],"startD":[["َ","َ","ِ","َّ","ْ"],["َ","ْ","ِ","َّ","ْ"],["َ","َ","","ِ","َّ","ْ"]],"mid_c":["تنافس","تناغم","بناية"],"mid_cD":[["َ","َ","","ُ","ْ"],["َ","َ","","ُ","ْ"],["ِ","َ","","َ","ْ"]],"mid_n":["رنانة","زنابق","أناشيد"],"mid_nD":[["َ","َّ","","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","ِ","","ْ"]],"end_c":["استكن","استوطن","استحسن"],"end_cD":[["ِ","ْ","َ","َ","َّ"],["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["اتزان","إمعان","إحسان"],"end_nD":[["ِ","ِّ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]}}},{"char":"ه","name":"الْهَاء","color":"#FF9FF3","shadow":"#a5679d","levels":{"beginner":{"start":["هم","هب","هر"],"startD":[["َ","ّْ"],["َ","ّْ"],["ِ","ّْ"]],"mid_c":["بهج","سهر","شهر"],"mid_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ","َ"]],"mid_n":["وهب","رهف","وهج"],"mid_nD":[["َ","َ","َ"],["َ","ُ","َ"],["َ","َ","ْ"]],"end_c":["نبه","فقه","سفه"],"end_cD":[["َ","َّ","َ"],["َ","ِ","َ"],["َ","ِ","َ"]],"end_n":["رفاه","جاه","نزه"],"end_nD":[["َ","َ","",""],["َ","","ْ"],["َ","َ","َ"]]},"intermediate":{"start":["هواء","هوية","هداية"],"startD":[["َ","َ","","ْ"],["ُ","ِ","َّ","ْ"],["ِ","َ","","َ","ْ"]],"mid_c":["شهادة","نهاية","تهنية"],"mid_cD":[["َ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["وهاج","زهاد","رهافة"],"mid_nD":[["َ","َّ","","ْ"],["ُ","َّ","","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تشابه","تنبه","توجه"],"end_cD":[["َ","َ","","َ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["أوجه","أشباه","أبواه"],"end_nD":[["َ","ْ","ُ","ْ"],["َ","ْ","َ","","ْ"],["َ","َ","َ","","ْ"]]},"advanced":{"start":["هندسة","هاجس","هجرة"],"startD":[["َ","ْ","َ","َ","ْ"],["َ","","ِ","ْ"],["ِ","ْ","َ","ْ"]],"mid_c":["تنهيدة","مشهدية","نباهة"],"mid_cD":[["َ","ْ","ِ","","َ","ْ"],["َ","ْ","َ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"]],"mid_n":["وهم","رهبانية","زهدية"],"mid_nD":[["َ","ْ",""],["َ","ْ","َ","","ِ","َّ","ْ"],["ُ","ْ","ِ","َّ","ْ"]],"end_c":["تفقه","استنبه","استفقه"],"end_cD":[["َ","َ","َّ","َ"],["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["انتباه","اتجاه","إكراه"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ِّ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]}}},{"char":"ي","name":"الْيَاء","color":"#54A0FF","shadow":"#3668a5","levels":{"beginner":{"start":["يم","يأس","يبس"],"startD":[["َ","ّْ"],["َ","ْ","ْ"],["َ","ِ","َ"]],"mid_c":["بيع","شيخ","صيف"],"mid_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["ريح","ذيل","أين"],"mid_nD":[["ِ","","ْ"],["َ","ْ","ْ"],["َ","ْ","َ"]],"end_c":["فتي","صفي","شجي"],"end_cD":[["َ","ِ","ّ"],["َ","ِ","ّ"],["َ","ِ","ّ"]],"end_n":["ثري","سري","جاري"],"end_nD":[["َ","ِ","ّ"],["ِ","ِّ","ّ"],["َ","","ِ","ّ"]]},"intermediate":{"start":["يسار","يمين","يقين"],"startD":[["َ","َ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]],"mid_c":["شياطين","تيسير","بيطار"],"mid_cD":[["َ","َ","","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","َ","","ْ"]],"mid_n":["ريادة","زيارة","أيام"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["َ","َّ","","ْ"]],"end_c":["تمني","تبني","تغني"],"end_cD":[["َ","َ","َّ","ٍ"],["َ","َ","َّ","ٍ"],["َ","َ","َّ","ٍ"]],"end_n":["فوري","دوري","ثانوي"],"end_nD":[["َ","ْ","ِ","ّ"],["َ","ْ","ِ","ّ"],["َ","","َ","ِ","ّ"]]},"advanced":{"start":["يقظة","ياقوت","ينابيع"],"startD":[["َ","َ","َ","ْ"],["َ","","ُ","","ْ"],["َ","َ","","ِ","","ْ"]],"mid_c":["نيابية","تيسر","تبييض"],"mid_cD":[["ِ","َ","","ِ","َّ","ْ"],["َ","َ","ُّ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["رياضة","زيادة","أزياء"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["َ","ْ","َ","",""]],"end_c":["كرسي","حظي","رضي"],"end_cD":[["ُ","ْ","ِ","ّ"],["َ","ِ","َ"],["َ","ِ","َ"]],"end_n":["أولوي","حضاري","ودي"],"end_nD":[["َ","ْ","َ","ِ","ّ"],["َ","َ","","ِ","ّ"],["ُ","ِّ","ّ"]]}}}];
+const CONNECTING_LETTERS = [{"char":"ب","name":"الْبَاء","color":"#FF6B9D","shadow":"#a54566","levels":{"beginner":{"start":["باب","بحر","بدر"],"startD":[["َ","","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["لبن","نبض","جبل"],"mid_cD":[["َ","َ","ْ"],["َ","ْ","ْ"],["َ","َ","ْ"]],"mid_n":["وبر","زبد","ربع"],"mid_nD":[["َ","َ","ْ"],["ُ","ْ","ْ"],["ُ","ْ","ْ"]],"end_c":["حطب","قلب","عنب"],"end_cD":[["َ","َ","ُ"],["َ","ْ","ْ"],["ِ","َ","ْ"]],"end_n":["ذهب","عرب","حرب"],"end_nD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["بيت","بقرة","بنفسج"],"startD":[["َ","ْ","ْ"],["َ","َ","َ","ْ"],["َ","َ","ْ","َ","ْ"]],"mid_c":["كبير","جبهة","نبتة"],"mid_cD":[["َ","ِ","","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["زبدة","ربطة","وبر"],"mid_nD":[["ُ","ْ","َ","ْ"],["َ","ْ","َ","ْ"],["َ","َ","ْ"]],"end_c":["حليب","ملعب","ثعلب"],"end_cD":[["َ","ِ","","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"end_n":["خراب","شراب","تراب"],"end_nD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["ُ","َ","","ْ"]]},"advanced":{"start":["بحيرة","بستان","برتقال"],"startD":[["ُ","َ","ْ","َ","ْ"],["ُ","ْ","َ","","ْ"],["ُ","ْ","ُ","َ","","ْ"]],"mid_c":["مكتبة","حقيبة","مختبر"],"mid_cD":[["َ","ْ","َ","َ","ْ"],["َ","ِ","","َ","ْ"],["ُ","ْ","َ","َ","ْ"]],"mid_n":["مربية","أربعة","مزبلة"],"mid_nD":[["ُ","َ","ِّ","َ","ُ"],["َ","ْ","َ","َ","ْ"],["َ","ْ","َ","َ","ْ"]],"end_c":["ملاعب","مكاتب","كواكب"],"end_cD":[["َ","َ","","ِ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","ِ","ْ"]],"end_n":["أقارب","تجارب","مشارب"],"end_nD":[["َ","َ","","ِ","ْ"],["َ","َ","","ُ","ْ"],["َ","َ","","ِ","ْ"]]}}},{"char":"ت","name":"التَّاء","color":"#239B56","shadow":"#17663a","levels":{"beginner":{"start":["تمر","توت","تبن"],"startD":[["َ","ْ","ْ"],["ُ","","ْ"],["ِ","ْ","ْ"]],"mid_c":["كتب","نتف","ستر"],"mid_cD":[["ُ","ُ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]],"mid_n":["وتر","وتد","رتب"],"mid_nD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َّ","َ"]],"end_c":["نبت","سكت","بنت"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["ِ","ْ","ْ"]],"end_n":["موت","حوت","صوت"],"end_nD":[["َ","ْ","ْ"],["ُ","","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["تفاح","تمساح","تلميذ"],"startD":[["ُ","َّ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","","ْ"]],"mid_c":["كتاب","فستان","نتاج"],"mid_cD":[["ِ","َ","","ْ"],["ُ","ْ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_n":["وتين","رتيب","وتيرة"],"mid_nD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["نحت","سمت","صمت"],"end_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"end_n":["بيوت","ثبات","فرات"],"end_nD":[["ُ","ُ","ْ","ْ"],["َ","َ","","ْ"],["ُ","َ","","ْ"]]},"advanced":{"start":["تمثال","تنور","تفاحة"],"startD":[["ِ","ْ","َ","","ْ"],["َ","ُّ","",""],["ُ","َّ","","َ","ْ"]],"mid_c":["كتابة","مكتبة","نتيجة"],"mid_cD":[["ِ","َ","","َ","ْ"],["َ","ْ","َ","َ","ْ"],["َ","ِ","","َ","ْ"]],"mid_n":["وترية","رتيبة","أتراب"],"mid_nD":[["َ","َ","ِ","َّ","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","َ","","ْ"]],"end_c":["سبت","نعت","مقت"],"end_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"end_n":["ملكوت","ياقوت","عنكبوت"],"end_nD":[["َ","َ","ُ","","ْ"],["َ","","ُ","ْ","ْ"],["َ","ْ","َ","ُ","ْ","ْ"]]}}},{"char":"ث","name":"الثَّاء","color":"#A50E2D","shadow":"#6b091d","levels":{"beginner":{"start":["ثمر","ثوب","ثلج"],"startD":[["َ","َ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["كثر","نثر","لثة"],"mid_cD":[["َ","ُ","َ"],["َ","ْ","ْ"],["ِ","َّ","ْ"]],"mid_n":["وثب","دثر","رثة"],"mid_nD":[["َ","َ","ْ"],["َ","َّ",""],["َ","َّ","ْ"]],"end_c":["بحث","نكث","لبث"],"end_cD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ِ","َ"]],"end_n":["ورث","حرث","إرث"],"end_nD":[["َ","ِ","َ"],["َ","ْ","ْ"],["ِ","ْ","ْ"]]},"intermediate":{"start":["ثعلب","ثمار","ثلاثة"],"startD":[["َ","ْ","َ","ْ"],["ِ","َ","","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["كثير","نثار","مثال"],"mid_cD":[["َ","ِ","","ْ"],["ِ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_n":["وثاق","دثار","رثاء"],"mid_nD":[["َ","َ","","ْ"],["ِ","َ","","ْ"],["َ","َ","","ْ"]],"end_c":["حديث","خبيث","نفث"],"end_cD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ْ","ْ"]],"end_n":["وراث","تراث","ميراث"],"end_nD":[["ُ","َّ","","ْ"],["ُ","َ","","ْ"],["ِ","","َ","","ْ"]]},"advanced":{"start":["ثعالب","ثمرات","ثعبان"],"startD":[["َ","َ","","ِ","ْ"],["َ","َ","َ","","ْ"],["ُ","ْ","َ","","ْ"]],"mid_c":["كثافة","مثلث","حثيث"],"mid_cD":[["َ","َ","","َ","ْ"],["ُ","َ","َّ","ْ"],["َ","ِ","","ْ"]],"mid_n":["أثير","رثاثة","دثور"],"mid_nD":[["َ","ِ","","ْ"],["َ","َ","","َ","ْ"],["ُ","ُ","ْ","ْ"]],"end_c":["تشبث","تبعث","منبعث"],"end_cD":[["َ","َ","ُّ","ْ"],["ُ","ْ","َ","ْ"],["ُ","ْ","َ","ِ","ْ"]],"end_n":["وارث","حارث","موروث"],"end_nD":[["َ","","ِ","ْ"],["َ","","ِ","ْ"],["َ","ْ","ُ","","ْ"]]}}},{"char":"ج","name":"الْجِيم","color":"#FF9F43","shadow":"#a5672b","levels":{"beginner":{"start":["جمل","جبل","جسر"],"startD":[["َ","َ","ْ"],["َ","َ","ْ"],["ِ","ْ","ْ"]],"mid_c":["نجم","سجد","فجر"],"mid_cD":[["َ","ْ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]],"mid_n":["رجل","زجل","دجل"],"mid_nD":[["َ","ُ","ْ"],["َ","َ","ْ"],["َ","َ","ْ"]],"end_c":["ثلج","نضج","سمج"],"end_cD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ِ","ْ"]],"end_n":["برج","درج","خرج"],"end_nD":[["ُ","ْ","ْ"],["َ","َ","ْ"],["َ","َ","ْ"]]},"intermediate":{"start":["جمال","جبال","جناح"],"startD":[["َ","َ","","ْ"],["ِ","َ","","ْ"],["َ","َ","","ْ"]],"mid_c":["نجاح","سجاد","فجوة"],"mid_cD":[["َ","َ","","ْ"],["َ","َّ","","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["رجال","زجاج","دجاج"],"mid_nD":[["ِ","َ","","ْ"],["ُ","َ","","ْ"],["َ","َ","","ْ"]],"end_c":["نسيج","بهيج","سميج"],"end_cD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]],"end_n":["رواج","زواج","مزاج"],"end_nD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["ِ","َ","","ْ"]]},"advanced":{"start":["جمهور","جواهر","جبروت"],"startD":[["ُ","ْ","ُ","ْ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","ُ","ْ","ْ"]],"mid_c":["نجوم","سجود","فجور"],"mid_cD":[["ُ","ُ","ْ","ْ"],["ُ","ُ","ْ","ْ"],["ُ","ُ","ْ","ْ"]],"mid_n":["رجاء","زجاجة","دجاجة"],"mid_nD":[["َ","َ","",""],["ُ","َ","","َ","ْ"],["َ","َ","","َ","ْ"]],"end_c":["وهج","دمج","نهج"],"end_cD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","ْ","ْ"]],"end_n":["ازدواج","امتزاج","انزعاج"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ح","name":"الْحَاء","color":"#9B5DE5","shadow":"#643c94","levels":{"beginner":{"start":["حر","حل","حب"],"startD":[["َ","ّ","ْ"],["َ","ّ","ْ"],["ُ","ّ","ْ"]],"mid_c":["بحث","نحت","شحم"],"mid_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["وحش","رحم","زحل"],"mid_nD":[["َ","ْ","ْ"],["َ","ِ","ْ"],["ُ","َ","ْ"]],"end_c":["نبح","سبح","نطح"],"end_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ","َ"]],"end_n":["جرح","مرح","صرح"],"end_nD":[["ُ","ْ","ْ"],["َ","َ","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["حقل","حجر","حكم"],"startD":[["َ","ْ","ْ"],["َ","َ","ْ"],["ُ","ْ","ْ"]],"mid_c":["صحن","فحم","نحلة"],"mid_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["وحدة","أحمد","زحمة"],"mid_nD":[["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"end_c":["صلح","قبح","نضح"],"end_cD":[["َ","َ","َ"],["َ","ُ","َ"],["َ","َ","َ"]],"end_n":["صرح","قدح","رمح"],"end_nD":[["َ","ْ","ْ"],["َ","َ","ْ"],["ُ","ْ","ْ"]]},"advanced":{"start":["حقيبة","حديقة","حضارة"],"startD":[["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["محطة","مشحون","بحيرة"],"mid_cD":[["َ","َ","َّ","ْ"],["َ","ْ","ُ","","ْ"],["ُ","َ","ْ","َ","ْ"]],"mid_n":["وحشية","أحلام","رحلات"],"mid_nD":[["َ","ْ","ِ","َّ","ْ"],["َ","ْ","َ","","ْ"],["ِ","َ","َ","","ْ"]],"end_c":["سامح","كافح","صافح"],"end_cD":[["َ","","َ","َ"],["َ","","َ","َ"],["َ","","َ","َ"]],"end_n":["جراح","أفراح","أرواح"],"end_nD":[["ِ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"]]}}},{"char":"خ","name":"الْخَاء","color":"#FF6B6B","shadow":"#a54545","levels":{"beginner":{"start":["خبز","خل","خف"],"startD":[["ُ","ْ","ْ"],["َ","ْ"],["َ","ْ"]],"mid_c":["فخر","بخل","شخص"],"mid_cD":[["َ","ْ","ْ"],["ُ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["رخو","ذخر","زخم"],"mid_nD":[["َ","ْ","ْ"],["ُ","ْ","ْ"],["َ","َ","ْ"]],"end_c":["سلخ","نسخ","ملخ"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["فرخ","صرخ","شرخ"],"end_nD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ْ","ْ"]]},"intermediate":{"start":["خيار","خلال","خطاب"],"startD":[["ِ","َ","","ْ"],["ِ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_c":["بخار","فخار","مخدة"],"mid_cD":[["ُ","َ","","ْ"],["َ","َّ","","ْ"],["ِ","َ","َ","ْ"]],"mid_n":["وخيم","رخام","ذخيرة"],"mid_nD":[["َ","ِ","","ْ"],["ُ","َ","","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["نسخ","مسخ","فسخ"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["صارخ","فرخ","مؤرخ"],"end_nD":[["َ","","ِ","ْ"],["َ","ْ","ْ"],["ُ","َ","ِّ","ْ"]]},"advanced":{"start":["خليفة","خريطة","خزينة"],"startD":[["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["مخزون","مخترع","تخصص"],"mid_cD":[["َ","ْ","ُ","","ْ"],["ُ","ْ","َ","َ","ْ"],["َ","َ","ُّ","ْ"]],"mid_n":["رخاوة","زخارف","وخامة"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تنسخ","مسخ","تسلخ"],"end_cD":[["َ","ْ","َ","ُ"],["َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["أفراخ","تواريخ","مؤرخ"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","َ","","ِ","","ْ"],["ُ","َ","ِّ","ْ"]]}}},{"char":"س","name":"السِّين","color":"#26C6DA","shadow":"#18808d","levels":{"beginner":{"start":["سوق","سيف","سقف"],"startD":[["ُ","","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["بسم","تسع","نسر"],"mid_cD":[["َ","َ","َ"],["ِ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["وسخ","رسن","وسم"],"mid_nD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َ","َ"]],"end_c":["حبس","لمس","كنس"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["كأس","رأس","حدس"],"end_nD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","َ","َ"]]},"intermediate":{"start":["سلام","سحاب","سباق"],"startD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["ِ","َ","","ْ"]],"mid_c":["بسمة","نسيج","تسمية"],"mid_cD":[["ُ","ْ","َ","ْ"],["َ","ِ","","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["وسادة","رسالة","وسادة"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"]],"end_c":["نفس","عكس","نحس"],"end_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"end_n":["قاموس","ناموس","حراس"],"end_nD":[["َ","","ُ","","ْ"],["َ","","ُ","","ْ"],["ُ","َ","","ْ"]]},"advanced":{"start":["سنجاب","سلحفاة","سوريا"],"startD":[["ِ","ْ","َ","","ْ"],["ُ","َ","ْ","َ","","ْ"],["ُ","","ِ","َّ",""]],"mid_c":["تسلية","منسوب","مستشفى"],"mid_cD":[["َ","ْ","ِ","َ","ْ"],["َ","ْ","ُ","","ْ"],["ُ","ْ","َ","ْ","َ",""]],"mid_n":["وسوسة","رسائل","أساطير"],"mid_nD":[["َ","ْ","َ","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","ِ","","ْ"]],"end_c":["تنفس","مجلس","مدرس"],"end_cD":[["َ","َ","َّ","َ"],["َ","ْ","ِ","ْ"],["ُ","َ","ِّ","ْ"]],"end_n":["تأسس","ترأس","تهرس"],"end_nD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]]}}},{"char":"ش","name":"الشِّين","color":"#78C800","shadow":"#4e8200","levels":{"beginner":{"start":["شب","شق","شن"],"startD":[["َ","ّْ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["بشر","نشط","كشك"],"mid_cD":[["َ","َ","ْ"],["َ","ِ","ْ"],["ُ","ْ","ْ"]],"mid_n":["وشم","رشف","وشق"],"mid_nD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","َ",""]],"end_c":["نقش","بطش","نبش"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["عرش","ريش","حوش"],"end_nD":[["َ","ْ","ْ"],["ِ","","ْ"],["َ","ْ","ْ"]]},"intermediate":{"start":["شعاع","شتاء","شراب"],"startD":[["ُ","َ","","ْ"],["ِ","َ","","ْ"],["َ","َ","","ْ"]],"mid_c":["بشير","تشكيل","نشيد"],"mid_cD":[["َ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ِ","","ْ"]],"mid_n":["وشاح","رشاش","وشوش"],"mid_nD":[["ِ","َ","","ْ"],["َ","َّ","","ْ"],["َ","ْ","َ","ْ"]],"end_c":["نفش","رفش","جحش"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ",""]],"end_n":["أحراش","وحش","أعشاش"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["شخصية","شهادة","شعرية"],"startD":[["َ","ْ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"],["ِ","ْ","ِ","َّ","ْ"]],"mid_c":["تشجيع","تشكيل","بشرية"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","َ","ِ","َّ","ْ"]],"mid_n":["وشوشة","رشاقة","دشداشة"],"mid_nD":[["َ","ْ","َ","َ","ْ"],["َ","َ","","َ","ْ"],["ِ","ْ","َ","","َ","ْ"]],"end_c":["توحش","انتعش","تفحش"],"end_cD":[["َ","َ","َّ","َ"],["ِ","ْ","َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["أفراش","أعشاش","دراويش"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","َ","","ِ","","ْ"]]}}},{"char":"ص","name":"الصَّاد","color":"#F7B731","shadow":"#a0761f","levels":{"beginner":{"start":["صح","صف","صد"],"startD":[["َ","َّ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["قصب","عصب","نصح"],"mid_cD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َ","َ"]],"mid_n":["وصف","رصد","وصم"],"mid_nD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","ْ","ْ"]],"end_c":["نقص","خلص","قلص"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َّ","َ"]],"end_n":["رص","فرص","برص"],"end_nD":[["َ","ّْ"],["ُ","َ","ْ"],["َ","َ","ْ"]]},"intermediate":{"start":["صاروخ","صندوق","صنوبر"],"startD":[["َ","","ُ","","ْ"],["ُ","ْ","ُ","","ْ"],["َ","َ","ْ","َ","ْ"]],"mid_c":["بصيرة","نصيحة","تصفيق"],"mid_cD":[["َ","ِ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وصية","رصانة","وصفة"],"mid_nD":[["َ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"],["َ","ْ","َ","ْ"]],"end_c":["تخصص","تلصص","رخيص"],"end_cD":[["َ","َ","ُّ","ْ"],["َ","َ","َّ","َ"],["َ","ِ","",""]],"end_n":["أرخص","ترخص","تراص"],"end_nD":[["َ","ْ","َ","َ"],["َ","َ","َّ","َ"],["َ","َ","","َّ"]]},"advanced":{"start":["صلصال","صومعة","صرامة"],"startD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["تصوير","تصميم","مصباح"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["ِ","ْ","َ","","ْ"]],"mid_n":["وصاية","رصيد","وصوصة"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","ِ","","ْ"],["َ","ْ","َ","َ","ْ"]],"end_c":["ترقص","تملص","تقلص"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["إخلاص","اختصاص","انتقاص"],"end_nD":[["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ض","name":"الضَّاد","color":"#EB3B5A","shadow":"#98263a","levels":{"beginner":{"start":["ضب","ضرب","ضرس"],"startD":[["َ","ّْ"],["َ","َ","َ"],["ِ","ْ","ْ"]],"mid_c":["نضج","غضب","قضم"],"mid_cD":[["َ","َ","َ"],["َ","َ","ْ"],["َ","َ","َ"]],"mid_n":["رضع","وضح","رضي"],"mid_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","ِ","َ"]],"end_c":["نقض","غمض","حمض"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","ُ","َ"]],"end_n":["غرض","فرض","عرض"],"end_nD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","َ","ْ"]]},"intermediate":{"start":["ضرورة","ضمانة","ضوابط"],"startD":[["َ","ُ","","َ","ْ"],["َ","َ","","َ","ْ"],["َ","َ","","ِ","ْ"]],"mid_c":["تضامن","تضحية","مضمار"],"mid_cD":[["َ","َ","","ُ","ْ"],["َ","ْ","ِ","َ","ْ"],["ِ","ْ","َ","","ْ"]],"mid_n":["وضوح","رضاعة","وضوء"],"mid_nD":[["ُ","ُ","","ْ"],["َ","َ","","َ","ْ"],["ُ","ُ","",""]],"end_c":["تناقض","انقض","تربض"],"end_cD":[["َ","َ","","ُ","ُ"],["ِ","ْ","َ","َّ"],["َ","َ","َّ","َ"]],"end_n":["تعارض","تفاوض","حوض"],"end_nD":[["َ","َ","","َ","َ"],["َ","َ","","َ","َ"],["َ","ْ",""]]},"advanced":{"start":["ضمادة","ضاحية","ضحالة"],"startD":[["َ","َ","","َ","ْ"],["َ","","ِ","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_c":["تضليل","مضطرب","تضمين"],"mid_cD":[["َ","ْ","ِ","","ْ"],["ُ","ْ","َ","ِ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["رضوخ","وضاعة","رضيعة"],"mid_nD":[["ُ","ُ","","ْ"],["َ","َ","","َ","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["تمضمض","انقبض","استعاض"],"end_cD":[["َ","َ","ْ","َ",""],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","","َ"]],"end_n":["مفترض","اعتراض","استعراض"],"end_nD":[["ُ","ْ","َ","َ","ٌ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"]]}}},{"char":"ط","name":"الطَّاء","color":"#45AAF2","shadow":"#2c6e9d","levels":{"beginner":{"start":["طن","طق","طب"],"startD":[["َ","ّْ"],["َ","ّْ"],["ِ","ّْ"]],"mid_c":["بطح","فطر","شطر"],"mid_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"mid_n":["وطأة","رطل","رطب"],"mid_nD":[["َ","ْ","َ","ْ"],["ِ","ْ","ْ"],["ُ","َ",""]],"end_c":["سقط","بسط","نمط"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","ْ"]],"end_n":["فرط","ورط","فرط"],"end_nD":[["َ","َ","َ"],["َ","َّ","َ"],["َ","َ","َ"]]},"intermediate":{"start":["طاحون","طوفان","طليعة"],"startD":[["َ","","ُ","","ْ"],["ُ","","َ","","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["بطولة","سطوة","مطبخ"],"mid_cD":[["ُ","ُ","","َ","ْ"],["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["وطيس","رطوبة","وطواط"],"mid_nD":[["َ","ِ","","ْ"],["ُ","ُ","","َ","ْ"],["َ","ْ","َ","","ْ"]],"end_c":["تساقط","تبسط","تلبط"],"end_cD":[["َ","َ","","َ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["شريط","بسيط","وسيط"],"end_nD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]]},"advanced":{"start":["طبيعية","طموحات","طواحين"],"startD":[["َ","ِ","","ِ","َّ","ْ"],["ُ","ُ","","َ","","ْ"],["َ","َ","","ِ","","ْ"]],"mid_c":["تطوير","تطبيق","مطلوب"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","ُ","","ْ"]],"mid_n":["رطانة","وطنية","رطيب"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","َ","ِ","َّ","ْ"],["َ","ِ","","ْ"]],"end_c":["انضبط","استنبط","انضغط"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["اشتراط","إفراط","انبساط"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ظ","name":"الظَّاء","color":"#20BF6B","shadow":"#147c45","levels":{"beginner":{"start":["ظن","ظلم","ظهر"],"startD":[["َ","ّْ"],["ُ","ْ","ْ"],["َ","ْ","ْ"]],"mid_c":["نظم","حظي","لظى"],"mid_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ",""]],"mid_n":["وظف","أظل","أظلم"],"mid_nD":[["َ","َّ","َ"],["َ","َ","َّ"],["َ","ْ","َ","َ"]],"end_c":["لحظ","غلظ","وعظ"],"end_cD":[["َ","َ","َ"],["َ","ُ","َ"],["َ","َ","َ"]],"end_n":["لحاظ","شواظ","ألحاظ"],"end_nD":[["َ","َ","","ْ"],["َ","َ","","ْ"],["َ","ْ","َ","","ْ"]]},"intermediate":{"start":["ظريف","ظلام","ظليم"],"startD":[["َ","ِ","","ْ"],["َ","َ","","ْ"],["َ","ِ","","ْ"]],"mid_c":["منظمة","تنظيم","لحظة"],"mid_cD":[["ُ","َ","َّ","َ","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","َ","ْ"]],"mid_n":["وظيفة","أظافر","وظفه"],"mid_nD":[["َ","ِ","","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َّ","َ","ُ"]],"end_c":["تلفظ","تحفظ","تغلظ"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["احتفاظ","استيقاظ","إيعاظ"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","","َ","","ْ"],["ِ","","َ","","ْ"]]},"advanced":{"start":["ظروف","ظاهرة","ظلمات"],"startD":[["ُ","ُ","","ْ"],["َ","","ِ","َ","ْ"],["ُ","ُ","َ","","ْ"]],"mid_c":["منظومة","مظلوم","ملحوظة"],"mid_cD":[["َ","ْ","ُ","","َ","ْ"],["َ","ْ","ُ","","ْ"],["َ","ْ","ُ","","َ","ْ"]],"mid_n":["وظيفية","أظهرت","أظافر"],"mid_nD":[["َ","ِ","","ِ","َّ","ْ"],["َ","ْ","َ","َ","ْ"],["َ","َ","","ِ","ْ"]],"end_c":["توعظ","تواعظ","احتفظ"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","","َ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["استغلاظ","استحفاظ","استيعاظ"],"end_nD":[["ِ","ْ","ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","","َ","","ْ"]]}}},{"char":"ع","name":"الْعَيْن","color":"#A55EEA","shadow":"#6b3d98","levels":{"beginner":{"start":["عد","عز","علم"],"startD":[["َ","ّْ"],["ِ","ّْ"],["َ","َ","ْ"]],"mid_c":["نعل","بعد","تعب"],"mid_cD":[["َ","ْ","ْ"],["ُ","ْ","ْ"],["َ","ِ","َ"]],"mid_n":["وعل","رعى","وعك"],"mid_nD":[["َ","ْ",""],["َ","َ",""],["َ","َ","َ"]],"end_c":["نفع","طبع","شفع"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["جرع","فزع","ورع"],"end_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","ْ"]]},"intermediate":{"start":["عصفور","عجينة","عنوان"],"startD":[["ُ","ْ","ُ","","ْ"],["َ","ِ","","َ","ْ"],["ُ","ْ","َ","","ْ"]],"mid_c":["تعليم","مفعول","تعديل"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ُ","","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وعاء","رعاية","زعامة"],"mid_nD":[["ِ","َ","","ْ"],["ِ","َ","","َ","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تجمع","تقطع","تصنع"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["تشجيع","تنويع","توزيع"],"end_nD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"]]},"advanced":{"start":["عبقرية","عدالة","عملية"],"startD":[["َ","ْ","َ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"],["َ","َ","ِ","َّ","ْ"]],"mid_c":["تعاون","متعلم","تعطيل"],"mid_cD":[["َ","َ","","ُ","ْ"],["ُ","َ","َ","ِّ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وعورة","رعاشة","زعزعة"],"mid_nD":[["ُ","ُ","","َ","ْ"],["َ","َ","","َ","ْ"],["َ","ْ","َ","َ","ْ"]],"end_c":["انتفع","استمع","تربع"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["يراع","ذراع","وزاع"],"end_nD":[["َ","َ","","ْ"],["ِ","َ","","ْ"],["ِ","َ","","ْ"]]}}},{"char":"غ","name":"الْغَيْن","color":"#FD9644","shadow":"#a4612c","levels":{"beginner":{"start":["غل","غص","غزة"],"startD":[["ِ","ّْ"],["َ","َّ"],["َ","َّ","ُ"]],"mid_c":["سغب","نغم","بغى"],"mid_cD":[["َ","َ","ْ"],["َ","َ","ْ"],["َ","َ",""]],"mid_n":["وغرة","رغد","وغل"],"mid_nD":[["َ","ْ","َ",""],["َ","َ","ْ"],["َ","َ","َ"]],"end_c":["نبغ","ثلغ","صبغ"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["زاغ","راغ","نزغ"],"end_nD":[["َ","","َ"],["َ","","َ"],["َ","َ","َ"]]},"intermediate":{"start":["غيمة","غاية","غارة"],"startD":[["َ","ْ","َ","ْ"],["َ","","َ","ْ"],["َ","","َ","ْ"]],"mid_c":["مغامر","صغيرة","تغيير"],"mid_cD":[["ُ","َ","","ِ","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["وغول","رغيف","زغرودة"],"mid_nD":[["َ","ُ","","ْ"],["َ","ِ","","ْ"],["َ","ْ","ُ","","َ","ْ"]],"end_c":["تصبغ","يدمغ","يبلغ"],"end_cD":[["َ","َ","َّ","َ"],["َ","ْ","َ","ُ"],["َ","ْ","ُ","ُ"]],"end_n":["تبليغ","تفريغ","أبلاغ"],"end_nD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["غيبوبة","غيرة","غريزة"],"startD":[["َ","ْ","ُ","","َ","ْ"],["َ","ْ","َ","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["تغلغل","مغالطة","مغرب"],"mid_cD":[["َ","َ","ْ","َ","َ"],["ُ","َ","","َ","َ","ْ"],["َ","ْ","ِ","ْ"]],"mid_n":["رغبات","زغردة","وغرة"],"mid_nD":[["َ","َ","َ","","ْ"],["َ","ْ","َ","َ","ْ"],["َ","ْ","َ",""]],"end_c":["مضغ","انصبغ","استصبغ"],"end_cD":[["َ","َ","َ"],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["إبلاغ","صياغ","دماغ"],"end_nD":[["ِ","ْ","َ","","ْ"],["ِ","َ","",""],["ِ","َ","","ْ"]]}}},{"char":"ف","name":"الْفَاء","color":"#2BCBBA","shadow":"#1b8378","levels":{"beginner":{"start":["فم","فن","فج"],"startD":[["َ","ْ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["نفر","صفق","شفط"],"mid_cD":[["َ","َ","َ"],["َ","َّ","َ"],["َ","َ","َ"]],"mid_n":["وفى","رفث","ذفر"],"mid_nD":[["َ","َ",""],["َ","َ","َ"],["َ","َ","ْ"]],"end_c":["نقف","ثقف","نتف"],"end_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ","ْ"]],"end_n":["عرف","جرف","ذرف"],"end_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]]},"intermediate":{"start":["فهرس","فلفل","فانوس"],"startD":[["َ","ْ","َ","ْ"],["ُ","ْ","ُ","ْ"],["َ","","ُ","","ْ"]],"mid_c":["صفحة","شفرة","تفاحة"],"mid_cD":[["َ","ْ","َ","ْ"],["َ","ْ","َ","ْ"],["ُ","َّ","","َ","ْ"]],"mid_n":["وفاء","رفاهية","زفاف"],"mid_nD":[["َ","َ","","ْ"],["َ","َ","","ِ","َ","ْ"],["ِ","َ","","ْ"]],"end_c":["تشغف","تثقف","تكثف"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["رصيف","شريف","زخرف"],"end_nD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ْ","َ","ْ"]]},"advanced":{"start":["فلسفة","فضاء","فلسطين"],"startD":[["َ","ْ","َ","َ","ْ"],["َ","َ","","ْ"],["ِ","َ","ْ","ِ","","ُ"]],"mid_c":["تفكيك","مفاهيم","تفاصيل"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","َ","","ِ","","ْ"],["َ","َ","","ِ","","ْ"]],"mid_n":["وفرة","رفاهة","وفيرة"],"mid_nD":[["َ","ْ","َ","ْ"],["َ","َ","","َ","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["استشف","انكشف","اكتشف"],"end_cD":[["ِ","ْ","َ","َّ","َ"],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["أشراف","إسراف","إتراف"],"end_nD":[["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]}}},{"char":"ق","name":"الْقَاف","color":"#FC5C65","shadow":"#a33b41","levels":{"beginner":{"start":["قف","قص","قد"],"startD":[["ِ","ّْ"],["َ","ّْ"],["ِ","ّْ"]],"mid_c":["نقر","بقر","فقر"],"mid_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","ْ","ْ"]],"mid_n":["وقع","رقد","وقف"],"mid_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_c":["نطق","نسق","شقق"],"end_cD":[["َ","َ","َ"],["َ","َّ","َ"],["َ","َّ","َ"]],"end_n":["فرق","أرق","زوق"],"end_nD":[["َ","َّ","َ"],["َ","َ","ْ"],["َ","َّ","َ"]]},"intermediate":{"start":["قانون","قصيدة","قافلة"],"startD":[["َ","","ُ","","ْ"],["َ","ِ","","َ","ْ"],["َ","","ِ","َ","ْ"]],"mid_c":["تقدير","نقيصة","بقلاوة"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ِ","","َ","ْ"],["َ","ْ","َ","","َ","ْ"]],"mid_n":["وقاحة","رقابة","وقاية"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"]],"end_c":["تعلق","تألق","تدفق"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["تذوق","تشوق","أسواق"],"end_nD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["قضاء","قرآن","قيمة"],"startD":[["َ","َ","","ْ"],["ُ","ْ","","ْ"],["ِ","","َ","ْ"]],"mid_c":["تقنية","مقياس","تقارب"],"mid_cD":[["ِ","ْ","ِ","َّ","ْ"],["ِ","ْ","َ","","ْ"],["َ","َ","","ُ","ْ"]],"mid_n":["وقود","أقام","رقيب"],"mid_nD":[["َ","ُ","","ْ"],["َ","َ","","َ"],["َ","ِ","","ْ"]],"end_c":["انطلق","استحق","تعمق"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َّ"],["َ","َ","َّ","َ"]],"end_n":["أذواق","إشراق","انطلاق"],"end_nD":[["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ك","name":"الْكَاف","color":"#F368E0","shadow":"#9d4391","levels":{"beginner":{"start":["كف","كم","كن"],"startD":[["َ","ّْ"],["ُ","ّْ"],["ُ","ّْ"]],"mid_c":["بكر","سكب","نكت"],"mid_cD":[["َ","َّ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"mid_n":["وكل","ركز","وكز"],"mid_nD":[["َ","َّ","َ"],["َ","َّ","َ"],["َ","َ","َ"]],"end_c":["هلك","نهك","سلك"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["درك","فرك","حرك"],"end_nD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","َّ","َ"]]},"intermediate":{"start":["كرنب","كاكاو","كنغر"],"startD":[["ُ","ُ","ْ","ْ"],["َ","","َ","","ْ"],["َ","ْ","َ","ْ"]],"mid_c":["تكريم","شكيمة","مكانة"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ِ","","َ","ْ"],["َ","َ","","َ","ْ"]],"mid_n":["وكالة","ركيزة","وكيل"],"mid_nD":[["َ","َ","","َ","ْ"],["َ","ِ","","َ","ْ"],["َ","ِ","","ْ"]],"end_c":["تملك","تهالك","تشابك"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","","َ","َ"],["َ","َ","","َ","َ"]],"end_n":["أسماك","أفلاك","إدراك"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]},"advanced":{"start":["كرامة","كفاءة","كواكب"],"startD":[["َ","َ","","َ","ْ"],["َ","َ","","َ","ْ"],["َ","َ","","ِ","ْ"]],"mid_c":["تكامل","تكاثر","مكتبة"],"mid_cD":[["َ","َ","","ُ","ْ"],["َ","َ","","ُ","ْ"],["َ","ْ","َ","َ","ْ"]],"mid_n":["وكالات","ركاز","وكلاء"],"mid_nD":[["َ","َ","","َ","","ْ"],["ِ","َ","","ْ"],["ُ","َ","َ","","ْ"]],"end_c":["استمسك","ارتبك","تمالك"],"end_cD":[["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","َ","َ"],["َ","َ","","َ","َ"]],"end_n":["اشتراك","ارتباك","استدراك"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"]]}}},{"char":"ل","name":"اللاَّم","color":"#FECA57","shadow":"#a58338","levels":{"beginner":{"start":["لب","لز","لج"],"startD":[["ُ","ّْ"],["َ","ّْ"],["َ","َّ"]],"mid_c":["بلع","سلق","بلط"],"mid_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َّ","َ"]],"mid_n":["ولج","زلق","ألق"],"mid_nD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_c":["نمل","أكل","شغل"],"end_cD":[["َ","ْ","ْ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["عدل","ذيل","أزل"],"end_nD":[["َ","ْ",""],["َ","ْ","ْ"],["َ","َ","ْ"]]},"intermediate":{"start":["لوحة","لاعب","لؤلؤ"],"startD":[["ُ","","َ","ْ"],["َ","","ِ","ْ"],["ُ","ْ","ُ","ْ"]],"mid_c":["تلميذ","علامة","ملصق"],"mid_cD":[["ِ","ْ","ِ","","ْ"],["َ","َ","","َ","ْ"],["ُ","ْ","َ","ْ"]],"mid_n":["ولاية","زلزال","وليمة"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","ْ","َ","","ْ"],["َ","ِ","","َ","ْ"]],"end_c":["تجمل","تأمل","تحمل"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["أطفال","أجيال","أبطال"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["لغوية","لسانية","لطيفة"],"startD":[["ُ","َ","ِ","َّ","ْ"],["ِ","َ","","ِ","َّ","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["معلمة","مظلومة","تغلغل"],"mid_cD":[["ُ","َ","ِّ","َ","ْ"],["َ","ْ","ُ","","َ","ْ"],["َ","َ","ْ","َ","َ"]],"mid_n":["زلازل","ولوج","ألمانية"],"mid_nD":[["َ","َ","","ِ","ْ"],["ُ","ُ","","ْ"],["َ","ْ","َ","","ِ","َّ","ْ"]],"end_c":["استقل","اشتغل","تدخل"],"end_cD":[["ِ","ْ","َ","َ","َّ"],["ِ","ْ","َ","َ","َ"],["َ","َ","َّ","َ"]],"end_n":["إرسال","اتصال","استقلال"],"end_nD":[["ِ","ْ","َ","","ْ"],["ِ","ِّ","َ","","ْ"],["ِ","ْ","ِ","ْ","َ","","ْ"]]}}},{"char":"م","name":"الْمِيم","color":"#48DBFB","shadow":"#2e8ea3","levels":{"beginner":{"start":["مد","مر","مكة"],"startD":[["َ","ّْ"],["ُ","ّْ"],["َ","َّ","ُ"]],"mid_c":["شمع","طمع","نمط"],"mid_cD":[["َ","َ","ْ"],["َ","ِ","َ"],["َ","َ","ْ"]],"mid_n":["رمح","أمل","دمج"],"mid_nD":[["ُ","ْ","ْ"],["َ","َ","ْ"],["َ","َ","َ"]],"end_c":["لثم","علم","قلم"],"end_cD":[["َ","َ","َ"],["َ","َ","ْ"],["َ","َ","ْ"]],"end_n":["ورم","زحم","ردم"],"end_nD":[["َ","َ","ْ"],["َ","َ","َ"],["َ","َ","َ"]]},"intermediate":{"start":["مساء","مرآة","مدينة"],"startD":[["َ","َ","","ْ"],["ِ","ْ","","ْ"],["َ","ِ","","َ","ْ"]],"mid_c":["شمعة","تمكين","نموذج"],"mid_cD":[["َ","ْ","َ","ْ"],["َ","ْ","ِ","","ْ"],["َ","ُ","","َ","ْ"]],"mid_n":["رمانة","وميض","أمانة"],"mid_nD":[["ُ","َّ","","َ","ْ"],["َ","ِ","","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تبسم","تألم","انتقم"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["ِ","ْ","َ","َ","َ"]],"end_n":["أرقام","أحلام","أقسام"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"]]},"advanced":{"start":["منظومة","مصطلح","مسؤولية"],"startD":[["َ","ْ","ُ","","َ","ْ"],["ُ","ْ","َ","َ","ْ"],["َ","ْ","ُ","","ِ","َّ","ْ"]],"mid_c":["تمدين","تشميل","تنمية"],"mid_cD":[["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["رمزية","أمثلة","وميضات"],"mid_nD":[["َ","ْ","ِ","َّ","ْ"],["َ","ْ","ِ","َ","ْ"],["َ","ِ","","َ","","ْ"]],"end_c":["انتظم","انسجم","استفهم"],"end_cD":[["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["اهتمام","إلزام","التزام"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","ِ","َ","","ْ"]]}}},{"char":"ن","name":"النُّون","color":"#1DD1A1","shadow":"#128768","levels":{"beginner":{"start":["نم","نق","نك"],"startD":[["َ","ّْ"],["َ","ّْ"],["َ","ّْ"]],"mid_c":["بنى","سنح","صنع"],"mid_cD":[["َ","َ",""],["َ","َ","َ"],["َ","َ","َ"]],"mid_n":["دنا","رنا","دنا"],"mid_nD":[["َ","َ",""],["َ","َ",""],["َ","َ",""]],"end_c":["كمن","فتن","سكن"],"end_cD":[["َ","َ","َ"],["َ","َ","َ"],["َ","َ","َ"]],"end_n":["حزن","أذن","مرن"],"end_nD":[["ُ","ْ","ْ"],["ُ","ُ","ْ"],["َ","ِ",""]]},"intermediate":{"start":["نسيج","نشيد","نبيل"],"startD":[["َ","ِ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]],"mid_c":["عناية","بنيان","تنمية"],"mid_cD":[["ِ","َ","","َ","ْ"],["ُ","ْ","َ","","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["رنين","زينة","أنيس"],"mid_nD":[["َ","ِ","","ْ"],["ِ","","َ","ْ"],["َ","ِ","","ْ"]],"end_c":["تمكن","تأمن","تضمن"],"end_cD":[["َ","َ","َّ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["ألوان","أزمان","إتقان"],"end_nD":[["َ","ْ","َ","","ْ"],["َ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]},"advanced":{"start":["نظرية","نفسية","نباتية"],"startD":[["َ","َ","ِ","َّ","ْ"],["َ","ْ","ِ","َّ","ْ"],["َ","َ","","ِ","َّ","ْ"]],"mid_c":["تنافس","تناغم","بناية"],"mid_cD":[["َ","َ","","ُ","ْ"],["َ","َ","","ُ","ْ"],["ِ","َ","","َ","ْ"]],"mid_n":["رنانة","زنابق","أناشيد"],"mid_nD":[["َ","َّ","","َ","ْ"],["َ","َ","","ِ","ْ"],["َ","َ","","ِ","","ْ"]],"end_c":["استكن","استوطن","استحسن"],"end_cD":[["ِ","ْ","َ","َ","َّ"],["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["اتزان","إمعان","إحسان"],"end_nD":[["ِ","ِّ","َ","","ْ"],["ِ","ْ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]}}},{"char":"ه","name":"الْهَاء","color":"#FF9FF3","shadow":"#a5679d","levels":{"beginner":{"start":["هم","هب","هر"],"startD":[["َ","ّْ"],["َ","ّْ"],["ِ","ّْ"]],"mid_c":["بهج","سهر","شهر"],"mid_cD":[["َ","َ","َ"],["َ","ِ","َ"],["َ","َ","َ"]],"mid_n":["وهب","رهف","وهج"],"mid_nD":[["َ","َ","َ"],["َ","ُ","َ"],["َ","َ","ْ"]],"end_c":["نبه","فقه","سفه"],"end_cD":[["َ","َّ","َ"],["َ","ِ","َ"],["َ","ِ","َ"]],"end_n":["رفاه","جاه","نزه"],"end_nD":[["َ","َ","",""],["َ","","ْ"],["َ","َ","َ"]]},"intermediate":{"start":["هواء","هوية","هداية"],"startD":[["َ","َ","","ْ"],["ُ","ِ","َّ","ْ"],["ِ","َ","","َ","ْ"]],"mid_c":["شهادة","نهاية","تهنية"],"mid_cD":[["َ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["َ","ْ","ِ","َ","ْ"]],"mid_n":["وهاج","زهاد","رهافة"],"mid_nD":[["َ","َّ","","ْ"],["ُ","َّ","","ْ"],["َ","َ","","َ","ْ"]],"end_c":["تشابه","تنبه","توجه"],"end_cD":[["َ","َ","","َ","َ"],["َ","َ","َّ","َ"],["َ","َ","َّ","َ"]],"end_n":["أوجه","أشباه","أبواه"],"end_nD":[["َ","ْ","ُ","ْ"],["َ","ْ","َ","","ْ"],["َ","َ","َ","","ْ"]]},"advanced":{"start":["هندسة","هاجس","هجرة"],"startD":[["َ","ْ","َ","َ","ْ"],["َ","","ِ","ْ"],["ِ","ْ","َ","ْ"]],"mid_c":["تنهيدة","مشهدية","نباهة"],"mid_cD":[["َ","ْ","ِ","","َ","ْ"],["َ","ْ","َ","ِ","َّ","ْ"],["َ","َ","","َ","ْ"]],"mid_n":["وهم","رهبانية","زهدية"],"mid_nD":[["َ","ْ",""],["َ","ْ","َ","","ِ","َّ","ْ"],["ُ","ْ","ِ","َّ","ْ"]],"end_c":["تفقه","استنبه","استفقه"],"end_cD":[["َ","َ","َّ","َ"],["ِ","ْ","َ","ْ","َ","َ"],["ِ","ْ","َ","ْ","َ","َ"]],"end_n":["انتباه","اتجاه","إكراه"],"end_nD":[["ِ","ْ","ِ","َ","","ْ"],["ِ","ِّ","َ","","ْ"],["ِ","ْ","َ","","ْ"]]}}},{"char":"ي","name":"الْيَاء","color":"#54A0FF","shadow":"#3668a5","levels":{"beginner":{"start":["يم","يأس","يبس"],"startD":[["َ","ّْ"],["َ","ْ","ْ"],["َ","ِ","َ"]],"mid_c":["بيع","شيخ","صيف"],"mid_cD":[["َ","ْ","ْ"],["َ","ْ","ْ"],["َ","ْ","ْ"]],"mid_n":["ريح","ذيل","أين"],"mid_nD":[["ِ","","ْ"],["َ","ْ","ْ"],["َ","ْ","َ"]],"end_c":["فتي","صفي","شجي"],"end_cD":[["َ","ِ","ّ"],["َ","ِ","ّ"],["َ","ِ","ّ"]],"end_n":["ثري","سري","جاري"],"end_nD":[["َ","ِ","ّ"],["ِ","ِّ","ّ"],["َ","","ِ","ّ"]]},"intermediate":{"start":["يسار","يمين","يقين"],"startD":[["َ","َ","","ْ"],["َ","ِ","","ْ"],["َ","ِ","","ْ"]],"mid_c":["شياطين","تيسير","بيطار"],"mid_cD":[["َ","َ","","ِ","","ْ"],["َ","ْ","ِ","","ْ"],["َ","ْ","َ","","ْ"]],"mid_n":["ريادة","زيارة","أيام"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["َ","َّ","","ْ"]],"end_c":["تمني","تبني","تغني"],"end_cD":[["َ","َ","َّ","ٍ"],["َ","َ","َّ","ٍ"],["َ","َ","َّ","ٍ"]],"end_n":["فوري","دوري","ثانوي"],"end_nD":[["َ","ْ","ِ","ّ"],["َ","ْ","ِ","ّ"],["َ","","َ","ِ","ّ"]]},"advanced":{"start":["يقظة","ياقوت","ينابيع"],"startD":[["َ","َ","َ","ْ"],["َ","","ُ","","ْ"],["َ","َ","","ِ","","ْ"]],"mid_c":["نيابية","تيسر","تبييض"],"mid_cD":[["ِ","َ","","ِ","َّ","ْ"],["َ","َ","ُّ","ْ"],["َ","ْ","ِ","","ْ"]],"mid_n":["رياضة","زيادة","أزياء"],"mid_nD":[["ِ","َ","","َ","ْ"],["ِ","َ","","َ","ْ"],["َ","ْ","َ","",""]],"end_c":["كرسي","حظي","رضي"],"end_cD":[["ُ","ْ","ِ","ّ"],["َ","ِ","َ"],["َ","ِ","َ"]],"end_n":["أولوي","حضاري","ودي"],"end_nD":[["َ","ْ","َ","ِ","ّ"],["َ","َ","","ِ","ّ"],["ُ","ِّ","ّ"]]}}}];
 const NONCONNECTING_LETTERS = [{"char":"ا","name":"الْأَلِف","color":"#5F27CD","shadow":"#3d1985","words":[{"letters":["ب","ر","ت","ق","ا","ل"],"idx":4,"diac":["ُ","ْ","ُ","َ","","ْ"],"test":"join"},{"letters":["س","ا","ع","ة"],"idx":1,"diac":["َ","","َ","ْ"],"test":"join"},{"letters":["ك","ت","ا","ب"],"idx":2,"diac":["ِ","َ","","ْ"],"test":"join"},{"letters":["د","و","ا","ء"],"idx":2,"diac":["َ","َ","","ْ"],"test":"detach"},{"letters":["ن","ج","ا","ح"],"idx":2,"diac":["َ","َ","","ْ"],"test":"detach"},{"letters":["س","ل","ا","م"],"idx":2,"diac":["َ","َ","","ْ"],"test":"detach"}],"idWords":[{"letters":["أ","ر","ن","ب"],"idx":0,"diac":["َ","ْ","َ","ْ"]},{"letters":["أ","س","د"],"idx":0,"diac":["َ","َ","ْ"]},{"letters":["إ","ب","ر","ة"],"idx":0,"diac":["ِ","ْ","َ","ْ"]},{"letters":["أ","ن","ف"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["إ","و","ز","ة"],"idx":0,"diac":["ِ","َ","َّ","ْ"]},{"letters":["ب","ر","ت","ق","ا","ل"],"idx":4,"diac":["ُ","ْ","ُ","َ","","ْ"]},{"letters":["س","ا","ع","ة"],"idx":1,"diac":["َ","","َ","ْ"]},{"letters":["ك","ت","ا","ب"],"idx":2,"diac":["ِ","َ","","ْ"]},{"letters":["د","و","ا","ء"],"idx":2,"diac":["َ","َ","","ْ"]},{"letters":["ن","ج","ا","ح"],"idx":2,"diac":["َ","َ","","ْ"]},{"letters":["ع","ص","ا"],"idx":2,"diac":["َ","َ",""]},{"letters":["د","ع","ا"],"idx":2,"diac":["َ","َ",""]},{"letters":["ن","ج","ا"],"idx":2,"diac":["َ","َ",""]},{"letters":["ه","ن","ا"],"idx":2,"diac":["ُ","َ",""]},{"letters":["ص","ح","ا"],"idx":2,"diac":["َ","َ",""]}]},{"char":"د","name":"الدَّال","color":"#FF6348","shadow":"#a5402e","words":[{"letters":["و","ر","د","ة"],"idx":2,"diac":["َ","ْ","َ","ْ"],"test":"join"},{"letters":["م","د","ر","س","ة"],"idx":1,"diac":["َ","ْ","َ","َ","ْ"],"test":"join"},{"letters":["ب","د","ل","ة"],"idx":1,"diac":["َ","ْ","َ","ْ"],"test":"join"},{"letters":["ه","د","ي","ة"],"idx":1,"diac":["َ","ِ","َّ","ْ"],"test":"detach"},{"letters":["ص","ن","د","و","ق"],"idx":2,"diac":["ُ","ْ","ُ","","ْ"],"test":"detach"},{"letters":["ج","د","و","ل"],"idx":1,"diac":["َ","ْ","َ","ْ"],"test":"detach"}],"idWords":[{"letters":["د","ب"],"idx":0,"diac":["ُ","ّ"]},{"letters":["د","ج","ا","ج","ة"],"idx":0,"diac":["َ","َ","","َ","ْ"]},{"letters":["د","ل","و"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["د","ر","س"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["د","و","ا","ء"],"idx":0,"diac":["َ","َ","","ْ"]},{"letters":["و","ر","د","ة"],"idx":2,"diac":["َ","ْ","َ","ْ"]},{"letters":["م","د","ر","س","ة"],"idx":1,"diac":["َ","ْ","َ","َ","ْ"]},{"letters":["ب","د","ل","ة"],"idx":1,"diac":["َ","ْ","َ","ْ"]},{"letters":["ه","د","ي","ة"],"idx":1,"diac":["َ","ِ","َّ","ْ"]},{"letters":["ج","د","و","ل"],"idx":1,"diac":["َ","ْ","َ","ْ"]},{"letters":["ق","ر","د"],"idx":2,"diac":["ِ","ْ","ْ"]},{"letters":["ب","ر","د"],"idx":2,"diac":["َ","ْ","ْ"]},{"letters":["ب","د","ر"],"idx":1,"diac":["َ","ْ","ْ"]},{"letters":["ي","د"],"idx":1,"diac":["َ","ْ"]},{"letters":["و","ل","د"],"idx":2,"diac":["َ","َ","ْ"]}]},{"char":"ذ","name":"الذَّال","color":"#10AC84","shadow":"#0a6f55","words":[{"letters":["ذ","ر","ة"],"idx":0,"diac":["ُ","َ","ْ"],"test":"join"},{"letters":["ل","ذ","ي","ذ"],"idx":1,"diac":["َ","ِ","","ْ"],"test":"join"},{"letters":["ن","ا","ف","ذ","ة"],"idx":3,"diac":["َ","","ِ","َ","ْ"],"test":"join"},{"letters":["ح","ذ","ا","ء"],"idx":1,"diac":["ِ","َ","","ْ"],"test":"detach"},{"letters":["أ","ذ","ن"],"idx":1,"diac":["ُ","ُ","ْ"],"test":"detach"},{"letters":["ت","ل","م","ي","ذ","ة"],"idx":4,"diac":["ِ","ْ","ِ","","َ","ْ"],"test":"detach"}],"idWords":[{"letters":["ذ","ر","ة"],"idx":0,"diac":["ُ","َ","ْ"]},{"letters":["ذ","ي","ل"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["ذ","ك","ي"],"idx":0,"diac":["َ","ِ","ّ"]},{"letters":["ذ","ب","ا","ب"],"idx":0,"diac":["ُ","َ","","ْ"]},{"letters":["ذ","ه","ب"],"idx":0,"diac":["َ","َ","ْ"]},{"letters":["ل","ذ","ي","ذ"],"idx":1,"diac":["َ","ِ","","ْ"]},{"letters":["ن","ا","ف","ذ","ة"],"idx":3,"diac":["َ","","ِ","َ","ْ"]},{"letters":["أ","ذ","ن"],"idx":1,"diac":["ُ","ُ","ْ"]},{"letters":["ت","ل","م","ي","ذ","ة"],"idx":4,"diac":["ِ","ْ","ِ","","َ","ْ"]},{"letters":["ح","ذ","ا","ء"],"idx":1,"diac":["ِ","َ","","ْ"]},{"letters":["ت","ل","م","ي","ذ"],"idx":4,"diac":["ِ","ْ","ِ","","ْ"]},{"letters":["أ","س","ت","ا","ذ"],"idx":4,"diac":["ُ","ْ","َ","","ْ"]},{"letters":["ن","ف","ذ"],"idx":2,"diac":["َ","َّ","َ"]},{"letters":["أ","خ","ذ"],"idx":2,"diac":["َ","َ","َ"]},{"letters":["م","ن","ف","ذ"],"idx":3,"diac":["َ","ْ","َ","ْ"]}]},{"char":"ر","name":"الرَّاء","color":"#00D2D3","shadow":"#008889","words":[{"letters":["ر","ب","ي","ع"],"idx":0,"diac":["َ","ِ","","ْ"],"test":"join"},{"letters":["و","ر","ق","ة"],"idx":1,"diac":["َ","َ","َ","ْ"],"test":"join"},{"letters":["ك","ر","س","ي"],"idx":1,"diac":["ُ","ْ","ِ","ّ"],"test":"join"},{"letters":["ك","ر","ة"],"idx":1,"diac":["ُ","َ","ْ"],"test":"detach"},{"letters":["أ","ر","ن","ب"],"idx":1,"diac":["َ","ْ","َ","ْ"],"test":"detach"},{"letters":["م","ر","ك","ب"],"idx":1,"diac":["َ","ْ","َ","ْ"],"test":"detach"}],"idWords":[{"letters":["ر","ب","ي","ع"],"idx":0,"diac":["َ","ِ","","ْ"]},{"letters":["ر","ج","ل"],"idx":0,"diac":["َ","ُ","ْ"]},{"letters":["ر","ي","ش","ة"],"idx":0,"diac":["ِ","","َ","ْ"]},{"letters":["ر","م","ل"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["ر","س","ا","ل","ة"],"idx":0,"diac":["ِ","َ","","َ","ْ"]},{"letters":["و","ر","ق","ة"],"idx":1,"diac":["َ","َ","َ","ْ"]},{"letters":["ك","ر","س","ي"],"idx":1,"diac":["ُ","ْ","ِ","ّ"]},{"letters":["أ","ر","ن","ب"],"idx":1,"diac":["َ","ْ","َ","ْ"]},{"letters":["م","ر","ك","ب"],"idx":1,"diac":["َ","ْ","َ","ْ"]},{"letters":["ب","ر","ك","ة"],"idx":1,"diac":["ِ","ْ","َ","ْ"]},{"letters":["ك","ر","ة"],"idx":1,"diac":["ُ","َ","ْ"]},{"letters":["ق","م","ر"],"idx":2,"diac":["َ","َ","ْ"]},{"letters":["ن","ظ","ر"],"idx":2,"diac":["َ","َ","ْ"]},{"letters":["ع","م","ر"],"idx":2,"diac":["ُ","ْ","ْ"]},{"letters":["ش","ج","ر"],"idx":2,"diac":["َ","َ","ْ"]}]},{"char":"ز","name":"الزَّاي","color":"#EE5A6F","shadow":"#9a3a48","words":[{"letters":["ز","ج","ا","ج","ة"],"idx":0,"diac":["ُ","َ","","َ","ْ"],"test":"join"},{"letters":["م","ز","ر","ع","ة"],"idx":1,"diac":["َ","ْ","َ","َ","ْ"],"test":"join"},{"letters":["خ","ز","ا","ن","ة"],"idx":1,"diac":["ِ","َ","","َ","ْ"],"test":"join"},{"letters":["ع","ز","ي","ز"],"idx":1,"diac":["َ","ِ","","ْ"],"test":"detach"},{"letters":["إ","و","ز","ة"],"idx":2,"diac":["ِ","َ","َّ","ْ"],"test":"detach"},{"letters":["م","ز","ح","ة"],"idx":1,"diac":["َ","ْ","َ","ْ"],"test":"detach"}],"idWords":[{"letters":["ز","ج","ا","ج","ة"],"idx":0,"diac":["ُ","َ","","َ","ْ"]},{"letters":["ز","ر","ا","ف","ة"],"idx":0,"diac":["َ","َ","","َ","ْ"]},{"letters":["ز","ه","ر","ة"],"idx":0,"diac":["َ","ْ","َ","ْ"]},{"letters":["ز","ي","ت"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["ز","ل","ز","ا","ل"],"idx":0,"diac":["ِ","ْ","َ","","ْ"]},{"letters":["م","ز","ر","ع","ة"],"idx":1,"diac":["َ","ْ","َ","َ","ْ"]},{"letters":["خ","ز","ا","ن","ة"],"idx":1,"diac":["ِ","َ","","َ","ْ"]},{"letters":["إ","و","ز","ة"],"idx":2,"diac":["ِ","َ","َّ","ْ"]},{"letters":["م","ز","ح","ة"],"idx":1,"diac":["َ","ْ","َ","ْ"]},{"letters":["غ","ز","ا","ل"],"idx":1,"diac":["َ","َ","","ْ"]},{"letters":["ع","ز","ي","ز"],"idx":3,"diac":["َ","ِ","","ْ"]},{"letters":["ك","ن","ز"],"idx":2,"diac":["َ","ْ","ْ"]},{"letters":["ل","غ","ز"],"idx":2,"diac":["ُ","ْ","ْ"]},{"letters":["ف","و","ز"],"idx":2,"diac":["َ","ْ","ْ"]},{"letters":["ر","م","ز"],"idx":2,"diac":["َ","ْ","ْ"]}]},{"char":"و","name":"الْوَاو","color":"#576574","shadow":"#38414b","words":[{"letters":["ن","و","ر"],"idx":1,"diac":["ُ","","ْ"],"test":"join"},{"letters":["ل","و","ن"],"idx":1,"diac":["َ","ْ","ْ"],"test":"join"},{"letters":["ث","و","ب"],"idx":1,"diac":["َ","ْ","ْ"],"test":"join"},{"letters":["د","و","د","ة"],"idx":1,"diac":["ُ","","َ","ْ"],"test":"detach"},{"letters":["ض","و","ء"],"idx":1,"diac":["َ","ْ","ْ"],"test":"detach"},{"letters":["ح","ل","و","ى"],"idx":2,"diac":["َ","ْ","َ",""],"test":"detach"}],"idWords":[{"letters":["و","ر","د","ة"],"idx":0,"diac":["َ","ْ","َ","ْ"]},{"letters":["و","ر","ق","ة"],"idx":0,"diac":["َ","َ","َ","ْ"]},{"letters":["و","ل","د"],"idx":0,"diac":["َ","َ","ْ"]},{"letters":["و","ع","د"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["و","ز","ن"],"idx":0,"diac":["َ","ْ","ْ"]},{"letters":["ن","و","ر"],"idx":1,"diac":["ُ","","ْ"]},{"letters":["ل","و","ن"],"idx":1,"diac":["َ","ْ","ْ"]},{"letters":["ث","و","ب"],"idx":1,"diac":["َ","ْ","ْ"]},{"letters":["د","و","د","ة"],"idx":1,"diac":["ُ","","َ","ْ"]},{"letters":["ض","و","ء"],"idx":1,"diac":["َ","ْ","ْ"]},{"letters":["د","ل","و"],"idx":2,"diac":["َ","ْ","ْ"]},{"letters":["ح","ل","و"],"idx":2,"diac":["ُ","ْ","ْ"]},{"letters":["ع","ف","و"],"idx":2,"diac":["َ","ْ","ْ"]},{"letters":["ج","و"],"idx":1,"diac":["َ","ّ"]},{"letters":["ص","ح","و"],"idx":2,"diac":["َ","ْ","ْ"]}]}];
 /* ── STATE ── */
 let CL=null, RI=0, score=0, lives=3, answered=false;
@@ -3129,6 +3329,7 @@ function doRegister(){
       document.getElementById('regPass').value = '';
       document.getElementById('regConfirm').value = '';
       errEl.style.color = '#2d8653';
+      if (isAndroidApp()) sendTrialVerification(true);
       errEl.textContent = wasAnonymous
         ? 'تم حفظ حسابك بنجاح! ✅ تقدّم أطفالك محفوظ كما هو'
         : 'تم إنشاء الحساب بنجاح! ✅';
@@ -3257,6 +3458,8 @@ function buildAccountScreen(){
     : sd.subscriptionPlan === 'monthly' ? ' — اشتراك شهري' : '';
   const subTxt = isSubscribed
     ? `<span style="color:#2d8653;font-weight:800">مُفعَّل ✅${planTxt}</span>`
+    : isTrialActive()
+    ? `<span style="color:#2d8653;font-weight:800">🎁 شهر مجاني — باقي ${trialDaysText()}</span>`
     : '<span style="color:#c73030;font-weight:800">غير مُفعَّل</span>';
   let childrenHTML = '';
   if (CHILDREN.length){
@@ -4012,6 +4215,10 @@ async function playWordAudio(key){
 function nav(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  if (id === 'game' && typeof CL !== 'undefined' && CL) applyLetterWorld(CL);
+  if (id === 'home' && _plantGrewPending) setTimeout(celebratePlant, 400);
+  /* «اِخْتَرْ حَرْفًا!» عند فتح شبكة الحروف (audio/prompts/، 19.11.2026) */
+  if (id === 'letters' && soundEnabled) playStaticMP3(`audio/prompts/choose_letter_${PROFILE.gender === 'female' ? 'f' : 'm'}.mp3`).catch(()=>{});
   window.scrollTo(0,0);
   // إخفاء زر كتم الصوت العام في هذه الشاشات فقط (يبقى ظاهراً في بقية الشاشات)
   const gm = document.getElementById('globalMuteBtn');
@@ -4128,9 +4335,10 @@ function buildWordSwarm(){
 }
 function buildHome(){
   buildWordSwarm();
+  renderTrialBanner();
   const total = CONNECTING_LETTERS.length + NONCONNECTING_LETTERS.length;
   document.getElementById('progressSummary').innerHTML =
-    `أتقنتَ <strong>${completedLetters.size}</strong> من <strong>${total}</strong> حرفاً`;
+    `${plantSVG(completedLetters.size)}<span>أتقنتَ <strong>${completedLetters.size}</strong> من <strong>${total}</strong> حرفاً</span>`;
   const greet = document.getElementById('homeGreeting');
   if (greet && PROFILE.name){
     const nisba = PROFILE.gender==='female' ? PROFILE.nisba_f : PROFILE.nisba_m;
@@ -4149,6 +4357,108 @@ const ALPHABET_ORDER = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','
    والكتابة مباشرة، بينما الباء متّصل فيُفتح باختيار المستوى (مبتدئ/متوسط/متقدّم). */
 const FREE_LETTERS = ['ا','ب'];
 let isSubscribed = false;
+/* ── تصميم الورق المقصوص: درجات كل حرف وعالمه (19.11.2026) ──
+   من لون الحرف الأصلي نشتقّ: tile (مربع يُقرأ عليه الحرف الأبيض بتباين ≥ 3)، deep (نص على الكرافت
+   بتباين ≥ 4.5)، tint (فاتح للبطاقات)، wash (خلفية شاشة التمرين). الحساب نفسه في design/letter-palette.json */
+const _toneCache = {};
+function letterTones(color){
+  if (_toneCache[color]) return _toneCache[color];
+  const rgb = c => [1,3,5].map(i => parseInt(c.substr(i,2),16));
+  const hex = a => '#' + a.map(x => Math.round(Math.max(0,Math.min(255,x))).toString(16).padStart(2,'0')).join('');
+  const lum = c => { const v = rgb(c).map(x => x/255).map(x => x <= .03928 ? x/12.92 : ((x+.055)/1.055)**2.4); return .2126*v[0]+.7152*v[1]+.0722*v[2]; };
+  const cr = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const mix = (c,d,t) => { const A = rgb(c), B = rgb(d); return hex(A.map((x,i) => x + (B[i]-x)*t)); };
+  let tile = color, t = 0; while (cr('#ffffff', tile) < 3 && t < 1){ t += .02; tile = mix(color, '#1A1035', t); }
+  let deep = color; t = 0; while (cr(deep, '#F3E6D2') < 4.5 && t < 1){ t += .02; deep = mix(color, '#1A1035', t); }
+  return (_toneCache[color] = { tile, deep, tint: mix(color,'#ffffff',.82), wash: mix(color,'#ffffff',.93) });
+}
+function applyLetterTones(el, L){
+  if (!el || !L || !L.color) return;
+  const T = letterTones(L.color);
+  el.style.setProperty('--lt', T.tile); el.style.setProperty('--ldeep', T.deep);
+  el.style.setProperty('--ltint', T.tint); el.style.setProperty('--lwash', T.wash);
+}
+/* مربع في شبكة الحروف: المفتوح بدرجة «المربع» وحرف أبيض، والمقفل فاتح بحرف عميق */
+function paperTile(t, L, free){
+  const T = letterTones(L.color);
+  t.style.background = free ? T.tile : T.tint;
+  t.style.setProperty('--tfg', free ? '#ffffff' : T.deep);
+  t.style.setProperty('--ldeep', T.deep);
+}
+/* رسوم عالم كل حرف أسفل شاشة التمرين؛ الحروف التي لا رحلة لها بعدُ تأخذ الحديقة */
+const _W = (body) => `<svg viewBox="0 0 390 130" preserveAspectRatio="xMidYMax slice">${body}</svg>`;
+/* شريط «السيارة»: كل طبقة تُرسم ثلاث مرات متجاورة (عرض البلاط 390) وتنزلق 390 وحدة ثم تتكرر بلا قطع.
+   الأبعد أبطأ والأقرب أسرع (l0 غيوم، l1 بعيد، l2 وسط، l3 قريب، l4 أقرب) فيظهر عمق حقيقي. كل مسار أفقي دوريّ بطول 390. */
+const _lay = (cls, tile) => `<g class="lay ${cls}">${[0, 390, 780].map(o => `<g transform="translate(${o} 0)">${tile()}</g>`).join('')}</g>`;
+const _hill = (c, y, a) => `<path d="M0 ${y}q97.5-${a} 195 0t195 0V140H0z" fill="${c}"/>`;
+const _wv = (c, y) => `<path d="M0 ${y}q32.5-14 65 0t65 0 65 0 65 0 65 0 65 0V140H0z" fill="${c}"/>`;
+const _gr = (c, y) => `<path d="M0 ${y}l65-6 65 6 65-6 65 6 65-6 65 6V140H0z" fill="${c}"/>`;
+const _CLOUDS = () => _lay('l0', () => '<g fill="#fff" opacity=".85"><ellipse cx="60" cy="18" rx="30" ry="9"/><ellipse cx="82" cy="12" rx="20" ry="9"/><ellipse cx="270" cy="28" rx="26" ry="8"/></g>');
+const _SUN = '<g transform="translate(330 22)"><g class="bob"><circle r="14" fill="#FFD27A"/></g></g>';
+const _PALM = (x) => `<g transform="translate(${x} 24)"><g class="sway"><path d="M10 106L18 14" stroke="#B98352" stroke-width="8"/><path d="M18 14L-24 22l16-8-18-10 26 5-6-18 18 22 10-20-3 24 30-8-24 14 24 6z" fill="#6DAA5E"/></g></g>`;
+const _FLOWER = (x, y, c, d) => `<g transform="translate(${x} ${y})"><g class="sway" style="animation-delay:${d}s"><path d="M8 30V10" stroke="#5E9B5B" stroke-width="3"/><circle cx="8" cy="8" r="7" fill="${c}"/><circle cx="8" cy="8" r="3" fill="#FFD93D"/></g></g>`;
+const _PAPY = (x) => `<g transform="translate(${x} 30)"><g class="sway"><path d="M10 80V30M22 80V20M34 80V36" stroke="#6FA968" stroke-width="3"/><path d="M10 30l-10-14 10 3 3-12 3 12 10-3zM22 20l-10-14 10 3 3-12 3 12 10-3zM34 36l-10-14 10 3 3-12 3 12 10-3z" fill="#8CC07F"/></g></g>`;
+const _CACT = (x) => `<g transform="translate(${x} 46)"><g class="sway"><path d="M14 70V20" stroke="#5E9B5B" stroke-width="8"/><path d="M14 40h-12v-14M14 34h12v-14" stroke="#5E9B5B" stroke-width="7" fill="none"/></g></g>`;
+const _OLIVE = (x) => `<g transform="translate(${x} 22)"><g class="sway"><path d="M30 92V46" stroke="#8A6A4A" stroke-width="8"/><ellipse cx="30" cy="34" rx="34" ry="26" fill="#8FA86B"/><ellipse cx="14" cy="44" rx="16" ry="12" fill="#A3BC7E"/><circle cx="40" cy="30" r="3" fill="#4B5A2A"/><circle cx="22" cy="38" r="3" fill="#4B5A2A"/></g></g>`;
+const _PYR = (x) => `<g transform="translate(${x} 0)"><path d="M0 106l44-60 44 60z" fill="#EBC98D"/><path d="M44 46l44 60H44z" fill="#D9B176"/></g>`;
+const _FLAM = (x) => `<g transform="translate(${x} 56)"><g class="sway slow"><path d="M14 66V36M22 66V36" stroke="#E07A8E" stroke-width="3"/><path d="M2 32l14-12 22 2 6 14-20 6z" fill="#F59AAE"/><path d="M10 22L6 0l8-6 4 8" stroke="#F59AAE" stroke-width="5" fill="none"/></g></g>`;
+const _GRASS2 = () => _gr('#A9D19E', 100) + _gr('#7FB77E', 116);
+const WORLD_DECO = {
+  garden: _W(_CLOUDS() + _lay('l1', () => _hill('#CFE6C4', 74, 26)) + _lay('l2', () => _FLOWER(40, 70, '#FF8FB1', 0) + _FLOWER(190, 66, '#FFB86B', .8) + _FLOWER(310, 72, '#9EC9F5', .4)) + _lay('l3', _GRASS2)),
+  'خ': _W(_CLOUDS() + _lay('l2', () => _wv('#A7DCE3', 84)) + _lay('l3', () => _wv('#6FC3CF', 100)) + _lay('l4', () => _gr('#F1D7A6', 114) + _PALM(60) + _FLAM(170) + _PALM(300))),
+  'ض': _W(_CLOUDS() + _lay('l1', () => _PYR(40) + _PYR(250)) + _lay('l2', () => _wv('#9FD0E8', 98) + _PAPY(40) + _PAPY(250)) + _lay('l3', () => _wv('#7DBEDD', 114))),
+  'ح': _W(_lay('l1', () => _hill('#EBC98D', 84, 30)) + _lay('l2', () => '<g transform="translate(220 54)"><path d="M0 50V14h70v36z" fill="#C99A68"/><path d="M0 14l6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 4 8" fill="#C99A68"/><rect x="28" y="30" width="14" height="20" fill="#8A5A30"/></g>' + _PALM(60)) + _lay('l3', () => _gr('#D9B176', 110) + _PALM(300))),
+  'ج': _W(_lay('l1', () => '<path d="M0 100l50-50 40 30 50-46 60 56 60-40 50 50 80 0V140H0z" fill="#C78A5C"/>') + _lay('l2', () => _CACT(90) + _CACT(280)) + _lay('l3', () => _gr('#E7C49A', 112))),
+  'ث': _W(_CLOUDS() + _lay('l1', () => _hill('#CFE6C4', 74, 26)) + _lay('l2', () => _OLIVE(70) + '<g transform="translate(240 50)"><path d="M0 46V26h44v20z" fill="#E8DCC2"/><path class="pulse" d="M4 26a18 18 0 0 1 36 0z" fill="#E8B400"/></g>') + _lay('l3', _GRASS2)),
+  'ت': _W(_CLOUDS() + _lay('l1', () => _hill('#A9D19E', 78, 26)) + _lay('l2', () => _gr('#C9A97A', 102) + '<g transform="translate(190 60)"><g class="rollwheel"><circle r="40" fill="none" stroke="#A9744A" stroke-width="6"/><path d="M0-40v80M-40 0h80M-28-28l56 56M28-28l-56 56" stroke="#A9744A" stroke-width="3"/><circle r="6" fill="#8A5A30"/></g></g>') + _lay('l3', () => _wv('#8FC9D9', 118))),
+  'ب': _W(_SUN + _lay('l1', () => _hill('#EBC98D', 90, 24) + _PYR(250)) + _lay('l2', () => '<g fill="#E8DCC2"><rect x="30" y="40" width="14" height="64"/><rect x="60" y="40" width="14" height="64"/><rect x="90" y="40" width="14" height="64"/><rect x="24" y="30" width="86" height="12"/></g>') + _lay('l3', () => _gr('#E7C49A', 108))),
+  'ا': _W(_CLOUDS() + _lay('l1', () => _hill('#9AA6A0', 72, 30) + '<path class="fall" d="M300 66v44" stroke="#BFE6F5" stroke-width="14"/><path class="fall" d="M300 66v44" stroke="#E6F7FC" stroke-width="5"/>') + _lay('l2', () => _FLOWER(60, 72, '#FF8FB1', .4) + _FLOWER(220, 68, '#FFB86B', 0)) + _lay('l3', _GRASS2)),
+};
+/* الحروف التي سُجّلت لها جملة «هَيَّا إِلَى عَالَمِ …» (audio/worlds/، النصوص في audio/lines.json) */
+const WORLD_LINE_LETTERS = ['ا','ب','ت','ث','ج','ح','خ','ض'];
+/* النبتة في الرئيسية: ورقة لكل خمسة حروف متقنة تقريباً (حتى ست)، وتكبر بحركة وصوت عند إتقان حرف جديد */
+let _plantGrewPending = false;
+function plantSVG(n){
+  const leaves = Math.min(6, 1 + Math.floor(n / 5));
+  const L = [
+    '<path d="M30 52L10 46l5-12 15 8z" fill="#7FB77E"/>', '<path d="M30 44l20-9-2 14-18 4z" fill="#8CC07F"/>',
+    '<path d="M30 36L12 28l6-11 12 9z" fill="#7FB77E"/>', '<path d="M30 30l18-10-1 13-17 5z" fill="#8CC07F"/>',
+    '<path d="M30 24l-12-10 8-8 4 10z" fill="#A8D5A2"/>', '<path d="M30 20l10-12 6 8-14 8z" fill="#A8D5A2"/>'];
+  return `<svg class="home-plant" width="54" height="66" viewBox="0 0 60 74" aria-hidden="true"><path d="M30 70V${54 - leaves * 6}" stroke="#5E9B5B" stroke-width="4"/>${L.slice(0, leaves).join('')}<path d="M12 62h36l-5 12H17z" fill="#D9A06B"/></svg>`;
+}
+function celebratePlant(){
+  _plantGrewPending = false;
+  const pl = document.querySelector('#progressSummary .home-plant');
+  if (pl){ pl.classList.remove('grow'); void pl.offsetWidth; pl.classList.add('grow'); }
+  if (soundEnabled) playStaticMP3(`audio/plant/plant_${PROFILE.gender === 'female' ? 'f' : 'm'}.mp3`).catch(()=>{});
+}
+/* شخصيتان في التمرين:
+   1) السفلية (#gameMascotWrap) تمشي فقط: تعبر الشريط من اليمين إلى اليسار بلا توقف (CSS وحده).
+   2) شخصية التفاعل (#fbMascot) في وسط الخيارات كما كانت: فرح عند الصواب، حزن عند الخطأ (showFB)،
+      وتفكير بعلامة استفهام إن مرّت 20 ثانية بلا إجابة — تختفي عند أي لمسة. */
+let _mascotTimer = null;
+function mascotThinkOff(){
+  const m = document.getElementById('fbMascot');
+  if (m && m.classList.contains('show-think')){ m.className = 'fb-mascot'; }
+}
+function mascotArm(){
+  clearTimeout(_mascotTimer);
+  mascotThinkOff();
+  _mascotTimer = setTimeout(() => {
+    const m = document.getElementById('fbMascot');
+    if (!m || !document.querySelector('#gbody .igrid') || /show-(ok|err)/.test(m.className)) return;
+    m.src = 'mascot/mascot_happy.png';
+    m.className = 'fb-mascot show-think';
+  }, 20000);
+}
+function mascotOnRound(){ mascotArm(); }
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#game')) mascotArm(); }, true);
+function applyLetterWorld(L){
+  const game = document.getElementById('game');
+  applyLetterTones(game, L);
+  const deco = document.getElementById('worldDeco');
+  if (deco) deco.innerHTML = WORLD_DECO[L.char] || WORLD_DECO.garden;
+}
 function buildLetterGrid(){
   const gc=document.getElementById('lgridConnecting');
   const gs=document.getElementById('lgridSpecial');
@@ -4166,8 +4476,7 @@ function buildLetterGrid(){
     const free = isLetterFree(L.char);
     const t=mk('div','ltile');
     if (!free) t.classList.add('locked');
-    t.style.background=L.color;
-    t.style.boxShadow=`0 5px 0 ${L.shadow}`;
+    paperTile(t, L, free);
     let badge = completedLetters.has(L.char) ? `<div class="ldone">✅</div>` : '';
     let lockEl = free ? '' : `<div class="ltile-lock">🔒</div>`;
     t.innerHTML=`${badge}${lockEl}<div class="lchar">${L.char}</div><div class="lname">${L.name}</div>`;
@@ -4183,8 +4492,7 @@ function buildLetterGrid(){
     const free = isLetterFree(L.char);
     const t=mk('div','ltile');
     if (!free) t.classList.add('locked');
-    t.style.background=L.color;
-    t.style.boxShadow=`0 5px 0 ${L.shadow}`;
+    paperTile(t, L, free);
     let badge = completedLetters.has(L.char) ? `<div class="ldone">✅</div>` : '';
     let lockEl = free ? '' : `<div class="ltile-lock">🔒</div>`;
     t.innerHTML=`${badge}${lockEl}<div class="lchar">${L.char}</div><div class="lname">${L.name}</div>`;
@@ -4202,8 +4510,7 @@ function buildLetterGrid(){
     const free = isLetterFree(L.char);
     const t=mk('div','ltile');
     if (!free) t.classList.add('locked');
-    t.style.background=L.color;
-    t.style.boxShadow=`0 5px 0 ${L.shadow}`;
+    paperTile(t, L, free);
     const lockEl = free ? '' : `<div class="ltile-lock">🔒</div>`;
     t.innerHTML=`${lockEl}<div class="lchar">${L.char}</div><div class="lname">${L.name}</div>`;
     t.onclick = free ? (()=>startWritingOnly(L)) : (()=>showSubscriptionPage());
@@ -4219,7 +4526,7 @@ function buildLetterGrid(){
     - 6 rounds: target at END  (3 after-connecting-letter + 3 after-nonconnecting-letter)
   Total: 15 identify-type rounds, each with 1 correct + 3 wrong forms.
 */
-function buildRoundsForConnecting(L){
+function buildRoundsForConnecting(L, perPos){
   const rounds = [];
   const char = L.char;
 
@@ -4272,11 +4579,11 @@ function buildRoundsForConnecting(L){
   // (22.10.2026) لأن ربعها بلا صوت ولم يعد يقرؤها أي مسار.
   const src = (L.levels && (L.levels[CURRENT_LEVEL] || L.levels.beginner)) || L;
 
-  (src.start||[]).forEach((w,i) => rounds.push(makeRound(w, 'فِي بِدَايَة الْكَلِمَة', src.startD[i], true, 'start')));
-  (src.mid_c||[]).forEach((w,i) => rounds.push(makeRound(w, 'فِي وَسَط الْكَلِمَة، بَعْدَ حَرْفٍ مُتَّصِل', src.mid_cD[i], false, 'mid_c')));
-  (src.mid_n||[]).forEach((w,i) => rounds.push(makeRound(w, 'فِي وَسَط الْكَلِمَة، بَعْدَ حَرْفٍ مُنْفَصِل', src.mid_nD[i], false, 'mid_n')));
-  (src.end_c||[]).forEach((w,i) => rounds.push(makeRound(w, 'فِي آخِر الْكَلِمَة، بَعْدَ حَرْفٍ مُتَّصِل', src.end_cD[i], false, 'end_c')));
-  (src.end_n||[]).forEach((w,i) => rounds.push(makeRound(w, 'فِي آخِر الْكَلِمَة، بَعْدَ حَرْفٍ مُنْفَصِل', src.end_nD[i], false, 'end_n')));
+  (src.start||[]).slice(0, perPos || undefined).forEach((w,i) => rounds.push(makeRound(w, 'فِي بِدَايَة الْكَلِمَة', src.startD[i], true, 'start')));
+  (src.mid_c||[]).slice(0, perPos || undefined).forEach((w,i) => rounds.push(makeRound(w, 'فِي وَسَط الْكَلِمَة، بَعْدَ حَرْفٍ مُتَّصِل', src.mid_cD[i], false, 'mid_c')));
+  (src.mid_n||[]).slice(0, perPos || undefined).forEach((w,i) => rounds.push(makeRound(w, 'فِي وَسَط الْكَلِمَة، بَعْدَ حَرْفٍ مُنْفَصِل', src.mid_nD[i], false, 'mid_n')));
+  (src.end_c||[]).slice(0, perPos || undefined).forEach((w,i) => rounds.push(makeRound(w, 'فِي آخِر الْكَلِمَة، بَعْدَ حَرْفٍ مُتَّصِل', src.end_cD[i], false, 'end_c')));
+  (src.end_n||[]).slice(0, perPos || undefined).forEach((w,i) => rounds.push(makeRound(w, 'فِي آخِر الْكَلِمَة، بَعْدَ حَرْفٍ مُنْفَصِل', src.end_nD[i], false, 'end_n')));
 
   return rounds; // ترتيب تعليمي ثابت: بداية→وسط→نهاية
 }
@@ -4304,7 +4611,9 @@ function buildRoundsForNonConnecting(L){
 
 /* Separate 4-option exercise for special letters, used only via their entry in the connecting-letters grid */
 function buildRoundsForSpecialIdentify(L){
-  const rounds = L.idWords.map(w => ({
+  // بمفتاح الرحلات وللحرف رحلة: كلمات الرحلة تخرج من الدرس فيصير 10 جولات (journeyActive يشترطها)
+  const skip = (journeyOn() && JOURNEY_LETTERS.includes(L.char) && SPECIAL_JOURNEY_IDX[L.char]) || [];
+  const rounds = L.idWords.filter((w, i) => !skip.includes(i)).map(w => ({
     kind:'specialIdentify', pos:'الشكل الصحيح',
     tip:`${L.name} حَرْفٌ خَاصّ — لَا تَتَّصِلُ أَبَداً بِالْحَرْفِ الَّذِي يَأْتِي بَعْدَهَا`,
     letters: w.letters, targetIdx: w.idx, diac: w.diac,
@@ -4317,15 +4626,15 @@ function openLevelSelect(L){
   PENDING_LETTER = L;
   _refreshLevelResume(L);
   const badge = document.getElementById('levelLetterBadge');
-  if (badge) badge.textContent = L.char;
+  if (badge){ badge.textContent = L.char; applyLetterTones(document.getElementById('levelSelect'), L); }
   document.querySelectorAll('.level-btn.lvl-int,.level-btn.lvl-adv').forEach(btn=>{
-    btn.classList.toggle('locked', !isSubscribed);
+    btn.classList.toggle('locked', !hasFullAccess());
   });
   nav('levelSelect');
 }
 function chooseLevel(level, fresh){
   if (!PENDING_LETTER) return;
-  if (!isSubscribed && level !== 'beginner'){ showSubscriptionPage(); return; }
+  if (!hasFullAccess() && level !== 'beginner'){ showSubscriptionPage(); return; }
   CURRENT_LEVEL = level;
   startConnectingLetter(PENDING_LETTER, fresh);
 }
@@ -4820,7 +5129,8 @@ function nextWriteRound(){
   WRI++;
   if (WRI>=WROUNDS.length || lives===0){
     // نفحص شارتي الكتابة فقط إن أُنهيت المرحلة فعلاً (لا عند فقدان القلوب في المنتصف)
-    if (WRI>=WROUNDS.length && lives>0) checkWritingBadges(()=>showDone());
+    // رحلة الحرف، الجزء الثالث (الختام): بعد الكتابة وقبل النتيجة النهائية
+    if (WRI>=WROUNDS.length && lives>0) checkWritingBadges(()=> journeyActive() ? playJourney(3).then(showDone) : showDone());
     else showDone();
   }
   else { buildWriteRound(); window.scrollTo(0,0); }
@@ -4900,10 +5210,13 @@ function _tryResume(mode, L, level){
   score = st.score; lives = st.lives; streak = st.streak; wrongStreak = st.wrongStreak;
   [_writeGlyphTotal, _writeGlyphCorrect, _writeWordTotal, _writeWordCorrect] = st.wc;
   answered = false;
-  if (st.stage === 'between'){ showRound1Result(); return true; }
-  if (st.stage === 'done'){ showDone(); return true; }
+  // الحفظ يقع بعد الإجابة وقبل الرحلة، فإن أُغلق التطبيق عند جزء من الرحلة يُعاد ذلك الجزء
+  if (st.stage === 'between'){ (journeyActive() ? playJourney(2) : Promise.resolve()).then(showRound1Result); return true; }
+  if (st.stage === 'done'){ (journeyActive() && WROUNDS && WRI >= WROUNDS.length ? playJourney(3) : Promise.resolve()).then(showDone); return true; }
   nav('game');
-  if (st.stage === 'writing') buildWriteRound(); else buildRound();
+  if (st.stage === 'writing') buildWriteRound();
+  else if (RI === 5 && journeyActive()) playJourney(1).then(buildRound);
+  else buildRound();
   window.scrollTo(0,0);
   return true;
 }
@@ -4948,7 +5261,7 @@ function startConnectingLetter(L, fresh){
   recordSession();
   CL=L; CL.kind='connecting'; RI=0; score=0; lives=3; streak=0; wrongStreak=0; specialIdentifyMode=false; WROUNDS=null; WRI=0;
   WRITING_ONLY = false;
-  ROUNDS = buildRoundsForConnecting(L);
+  ROUNDS = buildRoundsForConnecting(L, journeyOn() && JOURNEY_LETTERS.includes(L.char) ? 2 : 0);
   nav('game');
   buildRound();
 }
@@ -4992,7 +5305,7 @@ function startWritingOnly(L, fresh){
    القوائم القديمة في جذر الحرف: كل كلمات المستويات لها صوت مُتحقَّق منه، بينما كانت 235
    كلمة من القوائم القديمة بلا صوت. */
 function writingOnlyRoundsFor(L){
-  const levels = isSubscribed ? ['beginner','intermediate','advanced'] : ['beginner'];
+  const levels = hasFullAccess() ? ['beginner','intermediate','advanced'] : ['beginner'];
   const rounds = [];
   levels.forEach(lv=>{
     if (!(L.levels && L.levels[lv])) return;
@@ -5312,6 +5625,7 @@ function recordStat(correct, letterChar, wordText){
 /* ── BUILD ROUND ── */
 function buildRound(){
   answered=false;
+  if (RI === 0 && journeyActive()) prefetchJourney(CL.char);
   _updateRestartLink();
   _syncPointsBar();
   const R=ROUNDS[RI], T=ROUNDS.length;
@@ -5328,21 +5642,26 @@ function buildRound(){
   else if (R.kind==='detachcheck') buildDetachCheck(R,body);
   else if (R.kind==='specialIdentify') buildSpecialIdentify(R,body);
 
+  /* صف التفاعل: الشخصية بجانب رسالة التعليق. حالاتها: انتظار (تتنفّس) ← تفكير (بعد 20ث بلا إجابة) ← فرح (صواب) / حزن (خطأ) */
   const _grid = body.querySelector('.igrid');
   if (_grid){
     _grid.classList.add('igrid-mascot-host');
-    _grid.insertAdjacentHTML('beforeend', '<div class="fb-mascot-wrap"><img id="fbMascot" class="fb-mascot" alt=""></div>');
+    _grid.insertAdjacentHTML('beforeend', '<div class="fb-mascot-wrap"><img id="fbMascot" class="fb-mascot" alt=""><span class="fb-q" aria-hidden="true">؟</span></div>');
   }
   body.appendChild(mk('div','fb',''));
   const nb=mk('button','btn-next', RI+1<T?'التالي ←':'اعرض نتيجتي 🏆');
   nb.onclick=nextRound;
   body.appendChild(nb);
+  mascotOnRound();
 
   const lbl = body.querySelector('.tlabel');
   if (lbl){
     if (soundEnabled) {
       lockAnswers(true);
-      playQuestionAudio(R).then(()=> lockAnswers(false));
+      /* أول جولة في درس حرف له عالم: «هَيَّا إِلَى عَالَمِ …» ثم السؤال (audio/worlds/، 19.11.2026) */
+      const worldIntro = RI === 0 && WORLD_LINE_LETTERS.includes(CL.char)
+        ? playStaticMP3(`audio/worlds/${CL.char}.mp3`).catch(()=>{}) : Promise.resolve();
+      worldIntro.then(()=> playQuestionAudio(R)).then(()=> lockAnswers(false));
     } else {
       lockAnswers(false);
     }
@@ -5521,9 +5840,81 @@ function renderTwoOptionGrid(correctWord, wrongWord, tip, body, hlLetters, hlTar
   body.appendChild(grid);
 }
 
+/* ── رحلة الحرف (مفعّلة للجميع من الإصدار 23/13، 19.11.2026) ──
+   فيلم واحد لكل حرف بست وقفات عند معالم، مقسوم ثلاثة أجزاء: بعد الجولة 5، وبعد الجولة 10، وبعد الكتابة.
+   الدرس يصير 10 جولات (كلمتان لكل موضع) والكلمة الثالثة تنتقل إلى الرحلة. الصفحة والوسائط في prototypes/
+   (المحرّك: prototypes/forest-cine/journey.html، وملف كل حرف: prototypes/assets/journeys/<الحرف>.json).
+   مفعّلة افتراضياً؛ للتطوير والاختبار: ?journeys=0 يوقفها (يُحفظ) و?journeys=1 يعيدها — راجع docs/letter-journeys-plan.md */
+const JOURNEY_LETTERS = ['ا','ب','ت','ث','ج','ح','خ','ض'];
+/* الحروف غير المتصلة (الألف أولاً، 08.11): كلماتها 15 فقط، فكلمات الرحلة أرقام ثابتة من idWords تُستبعد من الدرس
+   (يبقى 10 جولات)، والرحلة تأخذها ومعها كلمة واحدة من الدرس — المطابق في prototypes/assets/journeys/ا.json (keys) */
+const SPECIAL_JOURNEY_IDX = {'ا': [3, 4, 8, 9, 14]};
+function journeyOn(){
+  try {
+    const q = new URLSearchParams(location.search).get('journeys');
+    if (q === '1') localStorage.removeItem('horofi_journeys');
+    if (q === '0') localStorage.setItem('horofi_journeys','0');
+    return localStorage.getItem('horofi_journeys') !== '0';
+  } catch(e){ return true; }
+}
+/* الدرس الحالي درس رحلة: حرف متصل له رحلة، بُنيت جولاته بعشر جولات (دروس الحفظ القديمة بـ15 تبقى كما هي) */
+function journeyActive(){
+  if (!journeyOn() || !CL || WRITING_ONLY || !JOURNEY_LETTERS.includes(CL.char) || !Array.isArray(ROUNDS) || ROUNDS.length !== 10) return false;
+  // الحرف غير المتصل: درس التمييز من الحروف الرئيسية فقط (القسم الخاص بلا رحلة)
+  return specialIdentifyMode ? CL.kind === 'nonconnecting' : CL.kind === 'connecting';
+}
+/* مقاطع الرحلات ليست داخل التطبيق (09.11): تُنزَّل مرة واحدة من الخادم وتُحفظ في الجهاز. نبدأ التنزيل بصمت مع
+   أول جولة من الدرس فتكون جاهزة عند الجولة الخامسة؛ إن تأخّر، تعرض الرحلة نفسها نسبة التنزيل */
+const _journeyPrefetched = new Set();
+function prefetchJourney(ch){
+  if (_journeyPrefetched.has(ch)) return; _journeyPrefetched.add(ch);
+  try { import('./prototypes/forest-cine/journey-cache.js').then(m => m.prefetch(ch)).catch(() => {}); } catch(e){}
+}
+function playJourney(part){
+  return new Promise(resolve => {
+    stopAllAudio();
+    const ov = document.createElement('div');
+    ov.id = 'journeyOverlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#15130c';
+    const fr = document.createElement('iframe');
+    fr.allow = 'autoplay; fullscreen';
+    fr.setAttribute('scrolling', 'no');
+    fr.style.cssText = 'border:0;width:100%;height:100%;display:block';
+    fr.src = 'prototypes/forest-cine/journey.html?l=' + encodeURIComponent(CL.char) + '&ch=' + part
+      + '&lv=' + encodeURIComponent(CURRENT_LEVEL || 'beginner') + '&embed=1';
+    const close = () => { removeEventListener('message', onMsg); ov.remove(); resolve(); };
+    const onMsg = e => { if (e.source === fr.contentWindow && e.data && e.data.type === 'horofi-journey-done') close(); };
+    addEventListener('message', onMsg);
+    /* زرّ خروج للوالد — لا يجوز أن يعلق الدرس إن فشل تحميل الفيلم. يعمل بضغطة مطوّلة (ثانيتان)
+       تملأ حلقة حوله، كي لا يُخرج الطفلُ نفسه من الرحلة بلمسة عابرة (08.11) */
+    const skip = document.createElement('button');
+    skip.textContent = '✕';
+    skip.setAttribute('aria-label', 'تخطّي الرحلة: اضغط مطوّلاً');
+    skip.style.cssText = 'position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;z-index:2;border:0;border-radius:999px;width:40px;height:40px;background:#0008;color:#fff;font-size:16px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none';
+    const HOLD = 2000; let t0 = 0, raf = 0;
+    const paint = f => { skip.style.background = f > 0
+      ? `radial-gradient(#000a 58%, transparent 60%), conic-gradient(#fff ${f*360}deg, #fff3 0)` : '#0008'; };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; paint(0); };
+    const tick = () => { const f = (performance.now() - t0) / HOLD;
+      if (f >= 1){ stop(); close(); return; } paint(f); raf = requestAnimationFrame(tick); };
+    skip.addEventListener('pointerdown', e => { e.preventDefault(); if (raf) return; t0 = performance.now(); tick(); });
+    for (const ev of ['pointerup','pointerleave','pointercancel']) skip.addEventListener(ev, stop);
+    skip.addEventListener('contextmenu', e => e.preventDefault());
+    ov.append(fr, skip);
+    document.body.appendChild(ov);
+  });
+}
+
 /* ── NEXT ── */
 function nextRound(){
+  // ضغطة ثانية على «التالي» بعد أن فُتحت الرحلة لا تحرّك الدرس تحتها
+  if (document.getElementById('journeyOverlay')) return;
   RI++;
+  // رحلة الحرف، الجزء الأول: بعد الجولة الخامسة
+  if (RI === 5 && RI < ROUNDS.length && lives > 0 && journeyActive()){
+    playJourney(1).then(()=>{ buildRound(); window.scrollTo(0,0); });
+    return;
+  }
   if(RI>=ROUNDS.length||lives===0){
     // الجولة الأخيرة — انتظر انتهاء الصوت ثم أظهر النتيجة
     const nb = document.querySelector('.btn-next');
@@ -5537,7 +5928,8 @@ function nextRound(){
       }
       // بعد إتمام جولات التمييز تظهر نتيجتها أولاً (شاشة منفصلة، بلا أي ادّعاء إتقان)،
       // ثم يضغط الطفل ليبدأ مرحلة الكتابة — لا انتقال تلقائي مباشر بعد الآن
-      if (lives > 0 && WROUNDS === null) showRound1Result();
+      // رحلة الحرف، الجزء الثاني: بعد الجولة العاشرة وقبل نتيجة التمييز
+      if (lives > 0 && WROUNDS === null) (journeyActive() ? playJourney(2) : Promise.resolve()).then(showRound1Result);
       else showDone();
     };
     waitAndShow();
@@ -5582,6 +5974,13 @@ function showDone(){
     btns.innerHTML = `
       <button class="btn" onclick="playAgain()">🔄 العب مرة أخرى</button>
       <button class="btn2" onclick="stopAllAudio();nav('letters')">اختر حرفاً آخر</button>`;
+    // الطفل الذي أحبّ الرحلة يعيدها كاملة بأسئلتها (تمرين إضافي، لا يغيّر نتيجة الدرس)
+    if (journeyActive()){
+      const rb = document.createElement('button');
+      rb.className = 'btn2'; rb.id = 'journeyReplayBtn'; rb.textContent = '🎬 أعد الرحلة';
+      rb.onclick = () => { if (!document.getElementById('journeyOverlay')) playJourney(0); };
+      btns.insertBefore(rb, btns.children[1]);
+    }
   }
   // جولات الاختيار من متعدد بـ10 نقاط، وجولات الكتابة بـ15 (أصعب) — راجع evaluateTraceAnswer.
   // في المسار المباشر لم يلعب الطفل جولات التمييز أصلاً (وُلِّدت كمصدر كلمات فقط)،
@@ -5629,9 +6028,11 @@ function showDone(){
   let _newLetterMastered = false;
   if(pct>=50 && !WRITING_ONLY){
     _newLetterMastered = !completedLetters.has(CL.char);
+    if (_newLetterMastered) _plantGrewPending = true;
     completedLetters.add(CL.char); saveProgress();
   }
   nav('done');
+  { const dm = document.getElementById('doneMascot'); if (dm) dm.style.display = pct >= 80 ? 'block' : 'none'; }
   if(pct>=80) confetti(80);
   const isF = PROFILE.gender === 'female';
   let _masteryAudio;
@@ -6020,6 +6421,7 @@ auth.onAuthStateChanged(async function(user){
     if (_subscriptionUnsub) { _subscriptionUnsub(); _subscriptionUnsub = null; }
     _subDoc = {};
     isSubscribed = false;
+    _trialCheckedUid = null;
     // الذاكرة المؤقتة تخصّ الحساب الذي خرج: لا يرثها الحساب التالي فيبدو مفتوحاً ثم يُقفل
     try { localStorage.removeItem('horofiSubscribed'); } catch(e){}
     // إعادة شاشة الدخول لهيئتها الطبيعية (قد تكون بقيت على هيئة "ترقية ضيف")
@@ -6027,6 +6429,7 @@ auth.onAuthStateChanged(async function(user){
     if (backBtn) backBtn.style.display = 'none';
     var guestSec = document.getElementById('guestSection');
     if (guestSec) guestSec.style.display = '';
+    renderTrialBanner();
     nav('login');
   }
 });
@@ -6536,11 +6939,15 @@ function loadSubscription(){
 
   _subscriptionUnsub = db.collection('users').doc(CURRENT_UID).onSnapshot(
     doc => {
-      const wasSubscribed = isSubscribed;
+      const wasSubscribed = isSubscribed, wasTrial = isTrialActive();
       _subDoc = (doc.exists && doc.data()) || {};
       isSubscribed = !!(doc.exists && doc.data().subscribed === true);
       try { localStorage.setItem('horofiSubscribed', isSubscribed ? '1' : '0'); } catch(e){}
-      if (isSubscribed !== wasSubscribed) {
+      renderTrialBanner();
+      const trialKey = CURRENT_UID + '|' + !!(auth.currentUser && auth.currentUser.emailVerified);
+      if (_trialCheckedUid !== trialKey && _trialIntent()){ _trialCheckedUid = trialKey; maybeClaimTrial(false, true); }
+      _scheduleTrialExpiry();
+      if (isSubscribed !== wasSubscribed || isTrialActive() !== wasTrial) {
         buildLetterGrid();
         if (isSubscribed && document.getElementById('subscription')?.classList.contains('active')) {
           nav('letters');
@@ -6550,8 +6957,155 @@ function loadSubscription(){
     err => console.warn('تعذّر التحقق من حالة الاشتراك:', err.message)
   );
 }
+/* ══════════════════════════════════
+   الشهر المجاني — أندرويد فقط (22.11.2026)
+   ────────────────────────────────
+   الخادم وحده يكتب trialUntil (claimAndroidTrial في horofi/index.js، مرة لكل بريد
+   مؤكَّد). iOS يتجاهله كلياً: Apple 3.1.1 تشترط فتح المحتوى المدفوع عبر IAP،
+   وتجربة آبل «عرض تمهيدي» داخل StoreKit نفسه.
+   ══════════════════════════════════ */
+let _trialCheckedUid = null;
+let _trialBusy = false;
+function isAndroidApp(){ return _currentPlatform() === 'android'; }
+/* «الآن» للشهر المجاني لا يثق بساعة الجهاز وحدها: إرجاع التاريخ لا يمدّ الشهر.
+   أكبر قيمة من: ساعة الجهاز، وأعلى وقت رآه التطبيق على هذا الجهاز، ووقتَي الخادم في
+   المستند (trialStartedAt يكتبه الخادم، وchildrenUpdatedAt يتجدد بوقت الخادم مع كل مزامنة تقدّم). */
+function _trialNow(){
+  const d = _subDoc || {};
+  let t = Date.now();
+  for (const ts of [d.trialStartedAt, d.childrenUpdatedAt]){
+    const ms = ts && typeof ts.toMillis === 'function' ? ts.toMillis() : 0;
+    if (ms > t) t = ms;
+  }
+  const k = 'horofiTrialClock_' + (CURRENT_UID || '');
+  try {
+    const hw = Number(localStorage.getItem(k)) || 0;
+    if (hw > t) t = hw;
+    else if (t - hw > 6e4) localStorage.setItem(k, String(t));
+  } catch(e){ console.warn('horofiTrialClock:', e && e.message); }
+  return t;
+}
+function isTrialActive(){
+  return isAndroidApp() && typeof (_subDoc || {}).trialUntil === 'number' && _trialNow() < _subDoc.trialUntil;
+}
+function hasFullAccess(){ return isSubscribed || isTrialActive(); }
+function trialDaysLeft(){
+  if (!isTrialActive()) return 0;
+  return Math.max(1, Math.ceil((_subDoc.trialUntil - _trialNow()) / 864e5));
+}
+/* التفعيل التلقائي (عند الإقلاع أو العودة من رابط البريد) فقط لمن بدأ مسار الشهر بنفسه
+   من زرّ خلف parentalGate؛ مفتاح على مستوى الجهاز لأن تسجيل الضيف بـGoogle قد يغيّر الـuid. */
+function _markTrialIntent(){ try { localStorage.setItem('horofiTrialIntent', '1'); } catch(e){ console.warn('horofiTrialIntent:', e && e.message); } }
+function _trialIntent(){ try { return localStorage.getItem('horofiTrialIntent') === '1'; } catch(e){ return false; } }
+function trialDaysText(){
+  const d = trialDaysLeft();
+  return d === 1 ? 'يوم واحد' : d === 2 ? 'يومان' : d <= 10 ? d + ' أيام' : d + ' يوماً';
+}
+function _trialUsedKey(){ return 'horofiTrialUsed_' + (CURRENT_UID || ''); }
+function _trialUsed(){ try { return localStorage.getItem(_trialUsedKey()) === '1'; } catch(e){ return false; } }
+function _trialEligibleUser(){
+  const u = auth.currentUser;
+  return !!(isAndroidApp() && u && !u.isAnonymous && u.email && !isSubscribed
+    && typeof (_subDoc || {}).trialUntil !== 'number' && !_trialUsed());
+}
+function sendTrialVerification(silent){
+  const u = auth.currentUser;
+  if (!u || u.emailVerified) return;
+  if (!silent) _markTrialIntent();
+  u.sendEmailVerification()
+    .then(() => { if (!silent) _trialMsg('أرسلنا رابط التأكيد إلى ' + u.email + ' 📧', false); })
+    .catch(err => { console.warn('sendEmailVerification:', err && (err.code || err.message)); if (!silent) _trialMsg(err && err.code === 'auth/too-many-requests' ? 'أُرسل الرابط قبل قليل — انتظر دقائق ثم أعد المحاولة' : 'تعذّر إرسال الرابط — حاول لاحقاً', true); });
+}
+function _trialMsg(text, isErr){
+  const el = document.getElementById('trialMsg');
+  if (el){ el.textContent = text; el.style.color = isErr ? '#c73030' : '#2d8653'; }
+}
+/* userAsked: زر «أكّدتُ بريدي». reload: العودة للتطبيق بعد فتح رابط البريد.
+   كلاهما يُحدّث emailVerified من Firebase قبل الطلب. */
+async function maybeClaimTrial(userAsked, reload){
+  if (userAsked) _markTrialIntent();
+  if (_trialBusy || !_trialEligibleUser() || !_trialIntent()) return;
+  _trialBusy = true;
+  const uid = CURRENT_UID;
+  try {
+    if ((userAsked || reload) && !auth.currentUser.emailVerified) await auth.currentUser.reload();
+    const u = auth.currentUser;
+    if (!u || u.uid !== uid) return;
+    if (!u.emailVerified){
+      if (userAsked) _trialMsg('لم يُؤكَّد البريد بعد — افتح الرابط في رسالتنا ثم عُد إلى هنا', true);
+      return;
+    }
+    await u.getIdToken(true); // كي يصل email_verified:true إلى الخادم
+    if (userAsked) _trialMsg('جارٍ تفعيل الشهر المجاني...', false);
+    await functionsApi.httpsCallable('claimAndroidTrial')({ platform: 'android' });
+    // مستمع المستند (loadSubscription) يلتقط trialUntil ويعيد رسم الحروف والشارة
+  } catch(err){
+    const reason = err && err.details && err.details.reason;
+    if (reason === 'used' || reason === 'subscribed'){
+      try { localStorage.setItem('horofiTrialUsed_' + uid, '1'); } catch(e){}
+      if (userAsked) alert(reason === 'used' ? 'استُخدم الشهر المجاني لهذا البريد من قبل.' : 'حسابك مشترك بالفعل.');
+    } else {
+      console.warn('claimAndroidTrial:', err && (err.code || err.message), reason || '');
+      if (userAsked) _trialMsg('تعذّر التفعيل الآن — تحقّق من الاتصال وحاول مجدداً', true);
+    }
+  } finally { _trialBusy = false; renderTrialBanner(); }
+}
+function renderTrialBanner(){
+  const promo = document.getElementById('trialPromo');
+  if (promo) promo.style.display = isAndroidApp() ? '' : 'none';
+  const el = document.getElementById('trialBanner');
+  if (!el) return;
+  const u = auth.currentUser;
+  let html = '';
+  if (isAndroidApp() && !isSubscribed && u){
+    if (isTrialActive()){
+      const soon = trialDaysLeft() <= 3;
+      html = `<div class="tb-row${soon ? ' tb-soon' : ''}">🎁 شهرك المجاني: باقي <b>${trialDaysText()}</b>${soon ? ' — ينتهي قريباً' : ''}</div>`
+        + (soon ? `<button class="tb-btn" onclick="parentalGate(showSubscriptionPage)">اختر اشتراكاً كي تبقى الحروف مفتوحة</button>` : '');
+      _trialEndingNotice();
+    } else if ((u.isAnonymous || !u.email) && !_trialUsed()){
+      html = `<button class="tb-btn tb-main" onclick="parentalGate(()=>{_markTrialIntent();upgradeGuestAccount();})">🎁 سجّل بريدك واحصل على شهر مجاني لكل الحروف</button>`;
+    } else if (_trialEligibleUser() && u.emailVerified){
+      html = `<button class="tb-btn tb-main" onclick="parentalGate(()=>maybeClaimTrial(true))">🎁 فعّل الشهر المجاني الآن</button>
+        <div id="trialMsg" class="tb-msg"></div>`;
+    } else if (_trialEligibleUser() && !u.emailVerified){
+      html = `<div class="tb-row">📧 أكّد بريدك لتفعيل الشهر المجاني</div>
+        <div class="tb-acts"><button class="tb-btn tb-main" onclick="parentalGate(()=>maybeClaimTrial(true))">أكّدتُ بريدي ✅</button>
+        <button class="tb-btn" onclick="parentalGate(()=>sendTrialVerification(false))">أعد إرسال الرابط</button></div>
+        <div id="trialMsg" class="tb-msg"></div>`;
+    }
+  }
+  if (el.dataset.html === html) return; // لا نمحو رسالة trialMsg مع كل لقطة من المستمع
+  el.dataset.html = html;
+  el.innerHTML = html;
+  el.style.display = html ? '' : 'none';
+}
+/* انتهاء الشهر والتطبيق مفتوح: نعيد رسم الحروف والشارة في لحظته (setTimeout يتحمّل ~24 يوماً كحدّ أقصى) */
+let _trialExpiryTimer = null;
+function _scheduleTrialExpiry(){
+  if (_trialExpiryTimer){ clearTimeout(_trialExpiryTimer); _trialExpiryTimer = null; }
+  if (!isTrialActive()) return;
+  const ms = Math.min(_subDoc.trialUntil - _trialNow() + 1000, 2e9);
+  _trialExpiryTimer = setTimeout(() => {
+    _trialExpiryTimer = null;
+    if (isTrialActive()){ _scheduleTrialExpiry(); return; }
+    renderTrialBanner();
+    if (!isSubscribed) buildLetterGrid();
+  }, ms);
+}
+/* تنبيه مرة واحدة حين يبقى ٣ أيام أو أقل (لكل trialUntil) */
+function _trialEndingNotice(){
+  if (trialDaysLeft() > 3) return;
+  const k = 'horofiTrialWarned_' + CURRENT_UID + '_' + _subDoc.trialUntil;
+  try { if (localStorage.getItem(k) === '1') return; } catch(e){ return; }
+  setTimeout(() => {
+    if (!document.getElementById('home')?.classList.contains('active') || !isTrialActive()) return;
+    try { if (localStorage.getItem(k) === '1') return; localStorage.setItem(k, '1'); } catch(e){ return; }
+    alert('🎁 ينتهي الشهر المجاني بعد ' + trialDaysText() + '.\nبعدها يبقى حرفا الألف والباء مفتوحين، ويمكنك الاشتراك لتبقى كل الحروف مفتوحة.');
+  }, 900);
+}
 function isLetterFree(char){
-  if (isSubscribed) return true;
+  if (hasFullAccess()) return true;
   return FREE_LETTERS.includes(char);
 }
 /* ══════════════════════════════════
@@ -6864,6 +7418,7 @@ async function recoverStorePurchase(){
 document.addEventListener('visibilitychange', () => { if (!document.hidden) silentSubscriptionCheck(); });
 if (window.Capacitor?.isNativePlatform() && window.Capacitor.Plugins?.App) {
   window.Capacitor.Plugins.App.addListener('resume', silentSubscriptionCheck);
+  window.Capacitor.Plugins.App.addListener('resume', () => { if (_trialIntent()) maybeClaimTrial(false, true); });
   window.Capacitor.Plugins.App.addListener('backButton', handleHardwareBack);
   /* فحص التحديث مرة واحدة عند الإقلاع، ومؤجَّل كي لا يزاحم الإقلاع نفسه.
      قراءة واحدة من Firestore لا أكثر — والفشل صامت (لا شريط). */
@@ -6880,6 +7435,9 @@ const BACK_TARGETS = {
   done: 'letters', subscription: 'letters'
 };
 function handleHardwareBack(){
+  /* أثناء رحلة الحرف لا يفعل الرجوع شيئاً: كان يُخرج الدرس من تحت الرحلة وهي مستمرة، فتبني الرحلة
+     عند انتهائها جولة على شاشة أخرى (التجربة على الهاتف 08.11). للخروج زرّ ✕ في الرحلة نفسها. */
+  if (document.getElementById('journeyOverlay')) return;
   /* النوافذ فوق الشاشة تُغلَق أولاً: بدونها كان الرجوع يغادر شاشة اللعب وتبقى نافذة
      الشارة ظاهرة، ثم يُكمِل إغلاقها تدفّق اللعبة من شاشة أخرى */
   const pg = document.getElementById('pgOverlay');

@@ -1,6 +1,11 @@
 apply plugin: 'com.android.application'
 
-def keystorePropertiesFile = rootProject.file("keystore.properties")
+// Signing secrets live outside the project: ~/Secure/horofi-android/keystore.properties
+// (override with HOROFI_KEYSTORE). Falls back to android/keystore.properties. storeFile is relative to the properties file.
+def keystorePropertiesFile = file(System.getenv("HOROFI_KEYSTORE") ?: "${System.getProperty('user.home')}/Secure/horofi-android/keystore.properties")
+if (!keystorePropertiesFile.exists()) {
+    keystorePropertiesFile = rootProject.file("keystore.properties")
+}
 def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
@@ -25,7 +30,7 @@ android {
     signingConfigs {
         release {
             if (keystorePropertiesFile.exists()) {
-                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storeFile keystorePropertiesFile.parentFile.toPath().resolve(keystoreProperties['storeFile']).toFile()
                 storePassword keystoreProperties['storePassword']
                 keyAlias keystoreProperties['keyAlias']
                 keyPassword keystoreProperties['keyPassword']

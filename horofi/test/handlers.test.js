@@ -61,7 +61,7 @@ const fakeFunctions = {
     onRequest: (a, b) => (typeof a === "function" ? a : b),
   },
   "firebase-functions/v2/pubsub": { onMessagePublished: (opts, fn) => fn },
-  "firebase-functions/params": { defineSecret: () => ({ value: () => "secret" }) },
+  "firebase-functions/params": { defineSecret: () => ({ value: () => "secret-pepper-0123456789abcdef" }) },
   "firebase-functions/logger": silent,
 };
 
@@ -343,4 +343,36 @@ test("Apple إشعارات: ربط قديم (uid فقط، قبل هذا التغ
   store.set("appleTransactions/orig_old", { uid: "old" });
   await appleNotify("EXPIRED", "com.Horofi.monthly2eur", "orig_old");
   assert.equal(user("old").subscribed, false);
+});
+
+/* ── الشهر المجاني ── */
+const trialCall = (uid, email, extra = {}) => fns.claimAndroidTrial({
+  auth: { uid, token: { email, email_verified: true, firebase: { sign_in_provider: "password" }, ...extra } },
+  data: { platform: "android" },
+});
+
+test("الشهر المجاني: يُمنح مرة لكل بريد ولا يتكرر بحساب جديد", async () => {
+  const r = await trialCall("t1", "Kid.Mom@gmail.com");
+  assert.ok(r.trialUntil > Date.now() + 29 * 864e5);
+  assert.equal(user("t1").trialUntil, r.trialUntil);
+  assert.equal(user("t1").subscribed, undefined); // لا يمسّ الاشتراك
+  const claims = [...store.keys()].filter((k) => k.startsWith("trialClaims/"));
+  assert.equal(claims.length, 1);
+  assert.ok(!JSON.stringify(store.get(claims[0])).includes("kid"));
+  // نفس الحساب مرة ثانية ⇒ التاريخ نفسه
+  assert.equal((await trialCall("t1", "kidmom@gmail.com")).trialUntil, r.trialUntil);
+  // حساب جديد ببريد مكافئ ⇒ مرفوض
+  await assert.rejects(trialCall("t2", "kidmom+2@gmail.com"), (e) => e.code === "already-exists");
+  assert.equal(user("t2").trialUntil, undefined);
+});
+
+test("الشهر المجاني: بريد غير مؤكَّد أو منصة أخرى ⇒ رفض بلا كتابة", async () => {
+  await assert.rejects(trialCall("t3", "x@y.com", { email_verified: false }), (e) => e.code === "failed-precondition");
+  await assert.rejects(fns.claimAndroidTrial({ auth: { uid: "t3", token: { email: "x@y.com", email_verified: true } }, data: { platform: "ios" } }),
+    (e) => e.code === "failed-precondition");
+  await assert.rejects(fns.claimAndroidTrial({ auth: null, data: {} }), (e) => e.code === "unauthenticated");
+  // بريد فارغ بعد التطبيع ⇒ no-email، لا خطأ داخلي
+  await assert.rejects(trialCall("t3", "+x@gmail.com"), (e) => e.code === "failed-precondition" && e.message === "سجّل ببريدك الإلكتروني أولاً");
+  assert.equal(user("t3").trialUntil, undefined);
+  assert.equal([...store.keys()].filter((k) => k.startsWith("trialClaims/")).length, 0);
 });
