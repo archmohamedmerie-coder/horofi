@@ -1,0 +1,24 @@
+{
+  "letter": "س",
+  "title": "🇸🇩 رحلة السودان",
+  "film": "س/film.mp4",
+  "stage": [
+    768,
+    1364
+  ],
+  "speed": 0.75,
+  "exclude": ["وسخ", "حبس", "نحس"],
+  "breaks": {
+    "1": "هنا في التطبيق: 5 جولات من الدرس",
+    "3": "هنا في التطبيق: الكتابة"
+  },
+  "stops": [
+    {"at": 10.03,"keys": ["start","start"],"name": "جِسْرُ تُوتِي","place": "فِي الْخَرْطُوم","sad": "س/sad_1.mp4","happy": "س/happy_1.mp4","voice": "/audio/landmarks/س_1.mp3","pads": [[460,1000],[605,1120],[460,1240]]},
+    {"at": 20.15,"keys": ["mid_c","mid_c"],"name": "مَسْجِدُ النِّيلَيْن","place": "فِي أُمِّ دُرْمَان","sad": "س/sad_2.mp4","happy": "س/happy_2.mp4","voice": "/audio/landmarks/س_2.mp3","pads": [[460,1000],[605,1120],[460,1240]]},
+    {"at": 30.28,"keys": ["end_c","end_c"],"name": "مَعْبَدُ الْأَسَد","place": "فِي النَّقْعَة","sad": "س/sad_3.mp4","happy": "س/happy_3.mp4","voice": "/audio/landmarks/س_3.mp3","pads": [[460,1000],[605,1120],[460,1240]]},
+    {"at": 40.4,"keys": ["mid_n","end_n"],"name": "أَهْرَامَاتُ مَرَوِي","place": "فِي الْبَجْرَاوِيَّة","sad": "س/sad_4.mp4","happy": "س/happy_4.mp4","voice": "/audio/landmarks/س_4.mp3","pads": [[460,1000],[605,1120],[460,1240]]},
+    {"at": 50.53,"keys": ["mid_n","start"],"name": "جَبَلُ الْبَرْكَل","place": "فِي كَرِيمَة","sad": "س/sad_5.mp4","happy": "س/happy_5.mp4","voice": "/audio/landmarks/س_5.mp3","pads": [[460,1000],[605,1120],[460,1240]]},
+    {"at": 60.66,"keys": ["end_c","end_n"],"name": "بَوَّابَةُ سَوَاكِن","place": "فِي شَرْقِ السُّودَان","sad": "س/sad_6.mp4","happy": "س/happy_6.mp4","voice": "/audio/landmarks/س_6.mp3","pads": [[460,1000],[605,1120],[460,1240]]}
+  ],
+  "v": 1
+}
