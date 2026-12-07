@@ -20,5 +20,5 @@
     {"at": 50.53,"keys": ["mid_n","start"],"name": "جَبَلُ الْبَرْكَل","place": "فِي كَرِيمَة","sad": "س/sad_5.mp4","happy": "س/happy_5.mp4","voice": "/audio/landmarks/س_5.mp3","pads": [[460,1000],[605,1120],[460,1240]]},
     {"at": 60.66,"keys": ["end_c","end_n"],"name": "بَوَّابَةُ سَوَاكِن","place": "فِي شَرْقِ السُّودَان","sad": "س/sad_6.mp4","happy": "س/happy_6.mp4","voice": "/audio/landmarks/س_6.mp3","pads": [[460,1000],[605,1120],[460,1240]]}
   ],
-  "v": 1
+  "v": "b4c19334a3"
 }

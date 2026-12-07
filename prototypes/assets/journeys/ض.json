@@ -20,5 +20,5 @@
     {"at": 50.53,"keys": ["mid_n","start"],"name": "مَعْبَدُ الْكَرْنَك","place": "فِي الْأُقْصُر","sad": "ض/sad_5.mp4","happy": "ض/happy_5.mp4","voice": "/audio/landmarks/ض_5.mp3","pads": [[460,1000],[605,1120],[460,1240]]},
     {"at": 60.66,"keys": ["end_c","end_n"],"name": "مَعْبَدُ فِيلَة","place": "فِي أَسْوَان","sad": "ض/sad_6.mp4","happy": "ض/happy_6.mp4","voice": "/audio/landmarks/ض_6.mp3","pads": [[460,1000],[605,1120],[460,1240]]}
   ],
-  "v": 1
+  "v": "7f3f1b6e23"
 }

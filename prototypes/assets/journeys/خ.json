@@ -20,5 +20,5 @@
     {"at":50.53,"keys":["mid_n","start"],"name":"بُرْجُ الْعَرَب","place":"فِي دُبَيّ","sad":"خ/sad_5.mp4","happy":"خ/happy_5.mp4","voice":"/audio/landmarks/خ_5.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
     {"at":60.66,"keys":["end_c","end_n"],"name":"بُرْجُ خَلِيفَة","place":"فِي دُبَيّ","sad":"خ/sad_6.mp4","happy":"خ/happy_6.mp4","voice":"/audio/landmarks/خ_6.mp3","pads":[[460,1000],[605,1120],[460,1240]]}
   ],
-  "v": 1
+  "v": "6b10c9a39b"
 }

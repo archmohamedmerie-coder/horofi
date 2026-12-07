@@ -253,7 +253,7 @@ async function ask(s, q, last){
         gap.textContent = String.fromCodePoint(ARFORMS[J.letter][form]) + right.slice(1); gap.classList.add('bad');
         // الخيارات تختفي أثناء الحزن كي لا تغطّي الطفل والطائر، وتعود بعده
         nodes.forEach(m => m.classList.remove('show'));
-        await Promise.all([react(s.sadV), W(1000).then(() => say('/audio/wrong/wrong_m_1_full.mp3'))]);
+        await react(s.sadV); await say('/audio/wrong/wrong_m_1_full.mp3');  // بعد انتهاء تعبير الطفل عن حزنه، لا فوقه (05.12)
         gap.classList.remove('bad'); gap.textContent = right;
         nodes.forEach(m => m.classList.add('show'));
         locked = false;
@@ -299,7 +299,7 @@ async function askSpecial(s, q, last){
         e.classList.add('bad');
         const gap = sign.querySelector('.gap'); gap.classList.add('bad');
         nodes.forEach(m => m.classList.remove('show'));
-        await Promise.all([react(s.sadV), W(1000).then(() => say('/audio/wrong/wrong_m_1_full.mp3'))]);
+        await react(s.sadV); await say('/audio/wrong/wrong_m_1_full.mp3');  // بعد انتهاء تعبير الطفل عن حزنه، لا فوقه (05.12)
         gap.classList.remove('bad');
         nodes.forEach(m => m.classList.add('show'));
         locked = false;

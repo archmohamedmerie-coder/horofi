@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الفرح والحزن</title>
+<style>
+  /* أداة مراجعة فقط (05.12): تعرض مقطعَي الفرح والحزن لكل وقفة متتاليَين، لاتخاذ القرار دون المرور بالأسئلة */
+  body{margin:0;background:#1d1a16;color:#f3ead8;font:16px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+  button,select{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #6b5a3e;background:#2d2720;color:inherit;cursor:pointer}
+  #lbl{font-size:20px;font-weight:600;min-height:1.4em}
+  #lbl .happy{color:#9be29b} #lbl .sad{color:#f19a9a}
+  video{height:min(72vh,900px);aspect-ratio:768/1364;background:#000;border-radius:10px}
+  #list{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:760px}
+  #list button{padding:4px 10px;font-size:14px} #list button.on{background:#6b5a3e}
+</style>
+</head>
+<body>
+<div class="bar">
+  <select id="letter"></select>
+  <label><input type="checkbox" id="auto" checked> تشغيل متتالٍ</label>
+  <label><input type="checkbox" id="only"> <select id="kind"><option value="happy">الفرح فقط</option><option value="sad">الحزن فقط</option></select></label>
+</div>
+<div id="lbl">اختر الحرف ثم اضغط تشغيل</div>
+<video id="v" playsinline controls></video>
+<div class="bar">
+  <button id="prev">→ السابق</button>
+  <button id="play">▶ تشغيل</button>
+  <button id="next">التالي ←</button>
+</div>
+<div id="list"></div>
+<script type="module">
+const JD = '/prototypes/assets/journeys/';
+const LETTERS = ['ا','ب','ت','ث','ج','ح','خ','س','ش','ص','ض','ط'];
+const QS = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const v = $('v'), sel = $('letter');
+let items = [], i = 0;
+
+for (const l of LETTERS){ const o = document.createElement('option'); o.value = o.textContent = l; sel.appendChild(o); }
+sel.value = LETTERS.includes(QS.get('l')) ? QS.get('l') : 'ش';
+
+async function load(){
+  const J = await (await fetch(JD + encodeURIComponent(sel.value) + '.json')).json();
+  const kinds = $('only').checked ? [$('kind').value] : ['happy', 'sad'];
+  items = J.stops.flatMap((s, n) => kinds.map(k => ({k, n: n + 1, name: s.name, f: s[k]})));
+  $('list').innerHTML = '';
+  items.forEach((it, j) => { const b = document.createElement('button');
+    b.textContent = `${it.n} ${it.k === 'happy' ? 'فرح' : 'حزن'}`; b.onclick = () => show(j, true); $('list').appendChild(b); });
+  show(0, false);
+}
+function show(j, play){
+  i = (j + items.length) % items.length; const it = items[i];
+  v.src = JD + it.f.split('/').map(encodeURIComponent).join('/');
+  $('lbl').innerHTML = `المعلم ${it.n}: ${it.name} — <span class="${it.k}">${it.k === 'happy' ? 'الفرح' : 'الحزن'}</span>`;
+  [...$('list').children].forEach((b, n) => b.classList.toggle('on', n === i));
+  if (play) v.play().catch(e => { $('lbl').textContent = 'تعذّر التشغيل: ' + e.message; });
+}
+v.onended = () => { if ($('auto').checked && i < items.length - 1) setTimeout(() => show(i + 1, true), 600); };
+v.onerror = () => { $('lbl').textContent = 'المقطع غير موجود: ' + items[i].f; };
+$('play').onclick = () => show(i, true);
+$('next').onclick = () => show(i + 1, true);
+$('prev').onclick = () => show(i - 1, true);
+sel.onchange = $('only').onchange = $('kind').onchange = () => { history.replaceState(null, '', '?l=' + encodeURIComponent(sel.value)); load(); };
+load();
+</script>
+</body>
+</html>

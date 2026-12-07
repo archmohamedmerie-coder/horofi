@@ -20,5 +20,5 @@
     {"at":50.53,"keys":["mid_n","start"],"name":"قَرْيَةُ تِيشِيت","place":"فِي تَكَانْت","sad":"ش/sad_5.mp4","happy":"ش/happy_5.mp4","voice":"/audio/landmarks/ش_5.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
     {"at":60.66,"keys":["end_c","end_n"],"name":"مَدِينَةُ وَلَاتَة","place":"فِي الْحَوْضِ الشَّرْقِيّ","sad":"ش/sad_6.mp4","happy":"ش/happy_6.mp4","voice":"/audio/landmarks/ش_6.mp3","pads":[[460,1000],[605,1120],[460,1240]]}
   ],
-  "v": 1
+  "v": "434e6d37f3"
 }
