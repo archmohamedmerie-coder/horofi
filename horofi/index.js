@@ -53,6 +53,9 @@ const appleIssuerId   = defineSecret("APPLE_ISSUER_ID");
 const appleKeyId      = defineSecret("APPLE_KEY_ID");
 const applePrivateKey = defineSecret("APPLE_PRIVATE_KEY"); // محتوى ملف .p8 كاملاً (بما فيه أسطر BEGIN/END)
 const APPLE_BUNDLE_ID = "com.horofi.app";
+// Apple ID الرقمي للتطبيق (App Store Connect → App Information؛ وهو رقم رابط المتجر apps.apple.com/app/id…).
+// إلزامي لمتحقّق Production في @apple/app-store-server-library، وبدونه يرمي فتُرفض كل مشتريات الإنتاج وإشعاراته.
+const APPLE_APP_ID = 6795959824;
 // معرّفات منتجات آبل الثلاثة في APPLE_PRODUCTS (entitlements.js)
 
 /*
@@ -91,7 +94,8 @@ function appleApiClient(environment) {
   );
 }
 function appleVerifier(environment) {
-  return new SignedDataVerifier([appleRootCA], true, environment, APPLE_BUNDLE_ID);
+  return new SignedDataVerifier([appleRootCA], true, environment, APPLE_BUNDLE_ID,
+    environment === Environment.PRODUCTION ? APPLE_APP_ID : undefined);
 }
 
 /*

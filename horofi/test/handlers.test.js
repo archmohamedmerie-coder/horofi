@@ -96,7 +96,11 @@ const fakeApple = {
     }
   },
   SignedDataVerifier: class {
-    constructor(...a) { this.env = a[2]; }
+    // كالمكتبة الحقيقية (3.x): Production بلا appAppleId يرمي عند الإنشاء
+    constructor(...a) {
+      this.env = a[2];
+      if (this.env === "Production" && a[4] === undefined) throw new Error("appAppleId is required when the environment is Production");
+    }
     async verifyAndDecodeTransaction(s) { return JSON.parse(s); }
     async verifyAndDecodeNotification(s) {
       if (this.env !== "Production") throw new Error("env");
