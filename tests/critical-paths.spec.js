@@ -1182,3 +1182,29 @@ test('32) رحلة الألف (غير متصل): موقوفة 15 جولة؛ اف
   await page.evaluate(() => startNonConnectingLetter(NONCONNECTING_LETTERS.find((l) => l.char === 'ا'), true));
   expect(await page.evaluate(() => journeyActive())).toBe(false);
 });
+
+/* 33) الحروف الـ16 التي تعيد أفلام الرحلات (08.12): كل جزء من كل رحلة يُحمَّل بلا خطأ ولا ملف مفقود،
+   وخطته بعدد محطاته، وأول سؤال يظهر ببطاقاته */
+test('33) رحلات الحروف الـ16 المعادة: الأجزاء الثلاثة تُحمَّل بلا أخطاء، والخطة بعدد المحطات، وأول سؤال يظهر', async ({ page }) => {
+  test.setTimeout(600_000);
+  const LETTERS = ['د', 'ذ', 'ر', 'ز', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'];
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${decodeURIComponent(r.url())}`); });
+  for (const ch of LETTERS) {
+    for (const part of [1, 2, 3]) {
+      await page.goto(`/prototypes/forest-cine/journey.html?l=${encodeURIComponent(ch)}&ch=${part}&lv=beginner&speed=8`);
+      await page.waitForFunction(() => !!document.querySelector('#start button') && document.querySelectorAll('video').length === 3, null, { timeout: 15000 });
+      expect(await page.evaluate(() => document.querySelector('#start h1').textContent), ch).toContain(`الجزء ${part}`);
+      const [plan, stops] = await page.evaluate(async (c) => [JSON.parse(localStorage.getItem(`horofi_journey_plan_${c}_beginner`)),
+        (await (await fetch(`/prototypes/assets/journeys/${encodeURIComponent(c)}.json`)).json()).stops.length], ch);
+      expect(plan.length, ch).toBe(stops);
+      expect(plan.flat().every((w) => w !== undefined && w !== null && w !== ''), ch).toBe(true);
+      if (part === 1) {
+        await page.evaluate(() => document.querySelector('#start button').click());
+        await page.waitForFunction(() => document.querySelectorAll('.pad.show').length >= 2, null, { timeout: 60000 });
+      }
+      expect(errors, `${ch} ${part}`).toEqual([]);
+    }
+  }
+});

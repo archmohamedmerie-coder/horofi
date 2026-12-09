@@ -79,12 +79,13 @@ export async function ensure(J, onProgress = () => {}){
   return p => urls[p] || JD + p;
 }
 
-// تنزيل مسبق صامت (يستدعيه التطبيق عند بدء درس فيه رحلة) — لا يرمي أبداً
+// تنزيل مسبق (يستدعيه التطبيق عند بدء درس فيه رحلة) — لا يرمي، ويسجّل الفشل ويعيد false كي يُعاد المحاولة لاحقاً
 export async function prefetch(ch){
   try {
-    if (!useRemote()) return;
+    if (!useRemote()) return true;
     const J = await (await fetch(JD + encodeURIComponent(ch) + '.json')).json();
     J.letter = J.letter || ch;
     const u = await ensure(J); for (const p of mediaList(J)){ const s = u(p); if (s.startsWith('blob:')) URL.revokeObjectURL(s); }
-  } catch (e){}
+    return true;
+  } catch (e){ console.warn('journey prefetch failed', ch, e); return false; }
 }

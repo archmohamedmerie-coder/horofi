@@ -5870,7 +5870,9 @@ function journeyActive(){
 const _journeyPrefetched = new Set();
 function prefetchJourney(ch){
   if (_journeyPrefetched.has(ch)) return; _journeyPrefetched.add(ch);
-  try { import('./prototypes/forest-cine/journey-cache.js').then(m => m.prefetch(ch)).catch(() => {}); } catch(e){}
+  import('./prototypes/forest-cine/journey-cache.js').then(m => m.prefetch(ch))
+    .then(ok => { if (!ok) _journeyPrefetched.delete(ch); })
+    .catch(e => { _journeyPrefetched.delete(ch); console.warn('journey prefetch import failed', e); });
 }
 function playJourney(part){
   return new Promise(resolve => {

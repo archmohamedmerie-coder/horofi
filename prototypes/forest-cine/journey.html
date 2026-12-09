@@ -146,9 +146,9 @@ function makePlan(){ if (SPECIAL) return J.stops.map(s => s.keys.slice());
     const pool = allOf(key).filter(x => !lesson.has(x.w) && !used.has(x.w));
     const {w} = pool[Math.floor(Math.random() * pool.length)]; used.add(w); return w; })); }
 let plan = null;
-try { if (PART > 1) plan = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); } catch(e){}
+try { if (PART > 1) plan = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); } catch(e){ console.warn('journey plan read failed', e); }
 if (!Array.isArray(plan) || plan.length !== J.stops.length) plan = makePlan();
-try { if (PART) localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch(e){}
+try { if (PART) localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); } catch(e){ console.warn('journey plan save failed', e); }
 function question(w, key){
   if (SPECIAL){ const iw = LETTER.idWords[w], word = iw.letters.join('');
     return {special: true, ...specialPair(iw), g: glyphs(iw.letters, iw.diac), ti: iw.idx, pos: 'اِقْرَأْ وَاخْتَرِ الْكَلِمَةَ الصَّحِيحَة', audio: `/audio/questions/${J.letter}_special.mp3`,
