@@ -2,6 +2,15 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
+      // حدود الحقول التي يكتبها العميل: الطول والنوع (القواعد لا تقيس الحجم بالبايت؛
+      // سقف المستند الواحد 1 MiB تفرضه Firestore). الأرقام سخيّة: الواجهة بلا حدّ للأطفال.
+      function clientFieldsValid(d) {
+        return (!('childrenData' in d) || (d.childrenData is list && d.childrenData.size() <= 50))
+          && (!('deletedChildIds' in d) || (d.deletedChildIds is list && d.deletedChildIds.size() <= 500))
+          && (!('platform' in d) || d.platform in ['web', 'android', 'ios'])
+          && (!('childrenUpdatedAt' in d) || d.childrenUpdatedAt is timestamp);
+      }
+
       // كل مستخدم يقرأ فقط وثيقته الخاصة.
       allow read: if request.auth != null && request.auth.uid == uid;
 
@@ -13,10 +22,12 @@ service cloud.firestore {
       // حقل بيانات عادي لا حدث تتبّع) — راجع pullChildrenFromCloud/syncChildrenToCloud
       // في horofi-v11-9-29.html.
       allow create: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['childrenData', 'childrenUpdatedAt', 'platform', 'deletedChildIds']);
+        && request.resource.data.keys().hasOnly(['childrenData', 'childrenUpdatedAt', 'platform', 'deletedChildIds'])
+        && clientFieldsValid(request.resource.data);
 
       allow update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['childrenData', 'childrenUpdatedAt', 'platform', 'deletedChildIds'])
+        && clientFieldsValid(request.resource.data)
         && (!('subscribed' in resource.data) || request.resource.data.subscribed == resource.data.subscribed)
         && (!('stripeCustomerId' in resource.data) || request.resource.data.stripeCustomerId == resource.data.stripeCustomerId)
         && (!('subscribedAt' in resource.data) || request.resource.data.subscribedAt == resource.data.subscribedAt)

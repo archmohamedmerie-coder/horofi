@@ -4,10 +4,13 @@
   "description": "اختبارات المسارات الحرجة لتطبيق صحّح حروفك — تشغّل horofi-v11-9-29.html في متصفح بلا واجهة مع محاكاة Firebase",
   "scripts": {
     "test": "playwright test",
-    "test:headed": "playwright test --headed"
+    "test:headed": "playwright test --headed",
+    "test:rules": "firebase emulators:exec --only firestore --project horofi-rules-test \"node --test rules-test/firestore.rules.test.cjs\""
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.49.0",
+    "firebase": "^13.4.0",
     "serve": "^14.2.4"
   }
 }
