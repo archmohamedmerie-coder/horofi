@@ -1,0 +1,24 @@
+{
+  "letter": "ش",
+  "title": "🇲🇷 رحلة موريتانيا",
+  "film": "ش/film.mp4",
+  "stage": [
+    768,
+    1364
+  ],
+  "speed": 0.75,
+  "exclude": ["بطش", "جحش", "توحش", "تفحش"],
+  "breaks": {
+    "1": "هنا في التطبيق: 5 جولات من الدرس",
+    "3": "هنا في التطبيق: الكتابة"
+  },
+  "stops": [
+    {"at":10.03,"keys":["start","start"],"name":"حَوْضُ آرْغِين","place":"فِي سَاحِلِ مُورِيتَانْيَا","sad":"ش/sad_1.mp4","happy":"ش/happy_1.mp4","voice":"/audio/landmarks/ش_1.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":20.15,"keys":["mid_c","mid_c"],"name":"عَيْنُ الصَّحْرَاء","place":"فِي أَدْرَار","sad":"ش/sad_2.mp4","happy":"ش/happy_2.mp4","voice":"/audio/landmarks/ش_2.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":30.28,"keys":["end_c","end_c"],"name":"مَدِينَةُ وَادَان","place":"فِي أَدْرَار","sad":"ش/sad_3.mp4","happy":"ش/happy_3.mp4","voice":"/audio/landmarks/ش_3.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":40.4,"keys":["mid_n","end_n"],"name":"مَسْجِدُ شِنْقِيط","place":"فِي أَدْرَار","sad":"ش/sad_4.mp4","happy":"ش/happy_4.mp4","voice":"/audio/landmarks/ش_4.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":50.53,"keys":["mid_n","start"],"name":"قَرْيَةُ تِيشِيت","place":"فِي تَكَانْت","sad":"ش/sad_5.mp4","happy":"ش/happy_5.mp4","voice":"/audio/landmarks/ش_5.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":60.66,"keys":["end_c","end_n"],"name":"مَدِينَةُ وَلَاتَة","place":"فِي الْحَوْضِ الشَّرْقِيّ","sad":"ش/sad_6.mp4","happy":"ش/happy_6.mp4","voice":"/audio/landmarks/ش_6.mp3","pads":[[460,1000],[605,1120],[460,1240]]}
+  ],
+  "v": "434e6d37f3"
+}

@@ -1,0 +1,25 @@
+{
+  "v": "1df94854a2",
+  "letter": "د",
+  "title": "🏺 رحلة التراث",
+  "mode": "special",
+  "film": "ب/film.mp4",
+  "stage": [
+    768,
+    1364
+  ],
+  "speed": 0.85,
+  "breaks": {
+    "1": "هنا في التطبيق: 5 جولات من الدرس",
+    "3": "هنا في التطبيق: الكتابة"
+  },
+  "source": "ب",
+  "stops": [
+    {"at":5.8,"keys":[3],"name":"الْأَهْرَامَات","place":"فِي مِصْر","sad":"ب/sad_1.mp4","happy":"ب/happy_1.mp4","voice":"/audio/landmarks/ب_1.mp3","pads":[[170,900,105],[650,1010,105]]},
+    {"at":20,"keys":[4],"name":"بَابِل","place":"فِي الْعِرَاق","sad":"ب/sad_3.mp4","happy":"ب/happy_3.mp4","voice":"/audio/landmarks/ب_3.mp3","pads":[[560,991,112],[560,1239,112]]},
+    {"at":30.05,"keys":[8],"name":"الْبَتْرَاء","place":"فِي الْأُرْدُنّ","sad":"ب/sad_4.mp4","happy":"ب/happy_4.mp4","voice":"/audio/landmarks/ب_4.mp3","pads":[[560,994,112],[560,1242,112]]},
+    {"at":40.17,"keys":[9],"name":"قَلْعَةُ بَعْلَبَكّ","place":"فِي لُبْنَان","sad":"ب/sad_5.mp4","happy":"ب/happy_5.mp4","voice":"/audio/landmarks/ب_5.mp3","pads":[[560,870,112],[560,1235,112]]},
+    {"at":50.3,"keys":[13],"name":"الْجَامِعُ الْأُمَوِيّ","place":"فِي دِمَشْق","sad":"ب/sad_6.mp4","happy":"ب/happy_6.mp4","voice":"/audio/landmarks/ب_6.mp3","pads":[[560,994,112],[560,1242,112]]},
+    {"at":60.42,"keys":[14],"name":"قَلْعَةُ حَلَب","place":"فِي سُورِيَا","sad":"ب/sad_7.mp4","happy":"ب/happy_7.mp4","voice":"/audio/landmarks/ب_7.mp3","pads":[[560,860,112],[560,1225,112]]}
+  ]
+}

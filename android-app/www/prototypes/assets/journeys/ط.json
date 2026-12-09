@@ -1,0 +1,24 @@
+{
+  "letter": "ط",
+  "title": "🇱🇾 رحلة ليبيا",
+  "film": "ط/film.mp4",
+  "stage": [
+    768,
+    1364
+  ],
+  "speed": 0.75,
+  "exclude": ["ورط"],
+  "breaks": {
+    "1": "هنا في التطبيق: 5 جولات من الدرس",
+    "3": "هنا في التطبيق: الكتابة"
+  },
+  "stops": [
+    {"at":10.03,"keys":["start","start"],"name":"السَّرَايَا الْحَمْرَاء","place":"فِي طَرَابُلُس","sad":"ط/sad_1.mp4","happy":"ط/happy_1.mp4","voice":"/audio/landmarks/ط_1.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":20.15,"keys":["mid_c","mid_c"],"name":"الْمَسْرَحُ الرُّومَانِيّ","place":"فِي صَبْرَاتَة","sad":"ط/sad_2.mp4","happy":"ط/happy_2.mp4","voice":"/audio/landmarks/ط_2.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":30.28,"keys":["end_c","end_c"],"name":"لَبْدَةُ الْكُبْرَى","place":"فِي الْخُمْس","sad":"ط/sad_3.mp4","happy":"ط/happy_3.mp4","voice":"/audio/landmarks/ط_3.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":40.4,"keys":["mid_n","end_n"],"name":"الْمَدِينَةُ الْقَدِيمَة","place":"فِي غَدَامِس","sad":"ط/sad_4.mp4","happy":"ط/happy_4.mp4","voice":"/audio/landmarks/ط_4.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":50.53,"keys":["mid_n","start"],"name":"جِبَالُ أَكَاكُوس","place":"فِي جَنُوبِ لِيبْيَا","sad":"ط/sad_5.mp4","happy":"ط/happy_5.mp4","voice":"/audio/landmarks/ط_5.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":60.66,"keys":["end_c","end_n"],"name":"بُحَيْرَاتُ أُوبَارِي","place":"فِي الصَّحْرَاءِ اللِّيبِيَّة","sad":"ط/sad_6.mp4","happy":"ط/happy_6.mp4","voice":"/audio/landmarks/ط_6.mp3","pads":[[460,1000],[605,1120],[460,1240]]}
+  ],
+  "v": "25f36c6fcb"
+}
