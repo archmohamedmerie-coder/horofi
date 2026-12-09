@@ -295,20 +295,30 @@ test("Apple: الشهري (نسخة قديمة) والسنوي والدائم ك
   assert.deepEqual(store.get("appleTransactions/orig_com.horofi.lifetime").uids, ["u3"]);
 });
 
-test("حدّ الحسابات: الشراء نفسه يفتح 5 حسابات، السادس يُرفض بلا فتح، والمرتبط يعيد التحقق", async () => {
+test("حدّ الحسابات: الشراء نفسه يفتح 20 حساباً، الـ21 يُرفض بلا فتح، والمرتبط يعيد التحقق", async () => {
   googleRoutes[`GET purchases/products/horofi_lifetime/tokens/${TOKEN_L}`] = { purchaseState: 0, acknowledgementState: 1 };
   appleTransactions.l = appleTx("com.horofi.lifetime", { type: "Non-Consumable" });
-  for (const n of [1, 2, 3, 4, 5]) {
+  for (let n = 1; n <= 20; n++) {
     await call(fns.verifyGoogleSubscription, `g${n}`, { purchaseToken: TOKEN_L, productId: "horofi_lifetime" });
     await call(fns.verifyAppleSubscription, `a${n}`, { transactionId: "l" });
   }
-  await rejects(call(fns.verifyGoogleSubscription, "g6", { purchaseToken: TOKEN_L, productId: "horofi_lifetime" }), "resource-exhausted");
-  await rejects(call(fns.verifyAppleSubscription, "a6", { transactionId: "l" }), "resource-exhausted");
-  assert.equal(store.has("users/g6"), false);
-  assert.equal(store.has("users/a6"), false);
-  assert.equal(store.get("appleTransactions/orig_com.horofi.lifetime").uids.length, 5);
+  await rejects(call(fns.verifyGoogleSubscription, "g21", { purchaseToken: TOKEN_L, productId: "horofi_lifetime" }), "resource-exhausted");
+  await rejects(call(fns.verifyAppleSubscription, "a21", { transactionId: "l" }), "resource-exhausted");
+  assert.equal(store.has("users/g21"), false);
+  assert.equal(store.has("users/a21"), false);
+  assert.equal(store.get("appleTransactions/orig_com.horofi.lifetime").uids.length, 20);
   assert.equal((await call(fns.verifyGoogleSubscription, "g3", { purchaseToken: TOKEN_L, productId: "horofi_lifetime" })).plan, "lifetime");
   assert.equal((await call(fns.verifyAppleSubscription, "a1", { transactionId: "l" })).plan, "lifetime");
+});
+
+test("حدّ الحسابات: حساب محذوف لا يُحتسب، فيُقبل حساب جديد مكانه", async () => {
+  appleTransactions.l = appleTx("com.horofi.lifetime", { type: "Non-Consumable" });
+  for (let n = 1; n <= 20; n++) await call(fns.verifyAppleSubscription, `a${n}`, { transactionId: "l" });
+  await rejects(call(fns.verifyAppleSubscription, "a21", { transactionId: "l" }), "resource-exhausted");
+  store.delete("users/a7"); // حذف الحساب من التطبيق يحذف مستنده
+  assert.equal((await call(fns.verifyAppleSubscription, "a21", { transactionId: "l" })).plan, "lifetime");
+  assert.equal(user("a21").lifetime, true);
+  await rejects(call(fns.verifyAppleSubscription, "a22", { transactionId: "l" }), "resource-exhausted");
 });
 
 test("Apple: منتج غريب / منتهٍ / مُسترَدّ مرفوض", async () => {

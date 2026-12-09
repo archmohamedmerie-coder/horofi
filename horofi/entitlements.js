@@ -94,12 +94,15 @@ function mappedUids(data) {
   return [...new Set(all.filter((u) => typeof u === "string" && u.length > 0))];
 }
 
-/* حدّ الحسابات لكل شراء: الاستعادة الصامتة ونقل الجهاز تحتاج بضعة حسابات، لا عدداً
-   بلا نهاية (مشترٍ يوزّع رمزه). حساب مرتبط مسبقاً يُقبل دائماً حتى لا تُكسر إعادة التحقق. */
-const MAX_UIDS_PER_PURCHASE = 5;
-function purchaseLinkAllowed(data, uid, max = MAX_UIDS_PER_PURCHASE) {
+/* حدّ الحسابات لكل شراء: الاستعادة الصامتة تربط الشراء بكل حساب ضيف جديد على الجهاز
+   (إعادة تثبيت، خروج ثم دخول)، فالحدّ سخيّ كي لا يُقفَل مشترٍ حقيقي عبر السنين، ويبقى
+   مانعاً لتوزيع الرمز بلا نهاية. حساب مرتبط مسبقاً يُقبل دائماً حتى لا تُكسر إعادة التحقق،
+   والحسابات المحذوفة (deadUids: لا مستند لها) لا تُحتسب. */
+const MAX_UIDS_PER_PURCHASE = 20;
+function purchaseLinkAllowed(data, uid, deadUids = [], max = MAX_UIDS_PER_PURCHASE) {
   const uids = mappedUids(data);
-  return uids.includes(uid) || uids.length < max;
+  if (uids.includes(uid)) return true;
+  return uids.filter((u) => !deadUids.includes(u)).length < max;
 }
 
 module.exports = {

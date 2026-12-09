@@ -44,11 +44,19 @@ async function applyEntitlement(uid, patch, { onlyExisting = false } = {}) {
 }
 
 /* يحجز مكان الحساب في فهرس الشراء ذرّياً قبل الفتح: حساب جديد بعد بلوغ الحدّ يُرفض.
-   الحجز قبل الفتح عمداً: إن فشل الفتح بعده فإعادة المحاولة تُقبل لأن الحساب مرتبط. */
+   الحجز قبل الفتح عمداً: إن فشل الفتح بعده فإعادة المحاولة تُقبل لأن الحساب مرتبط.
+   عند بلوغ الحدّ فقط تُقرأ مستندات الحسابات المرتبطة، كي لا تُحتسب المحذوفة منها. */
 async function linkPurchase(ref, uid, fields) {
   await db.runTransaction(async (tx) => {
     const snap = await tx.get(ref);
-    if (!purchaseLinkAllowed(snap.exists ? snap.data() : null, uid)) {
+    const data = snap.exists ? snap.data() : null;
+    let deadUids = [];
+    if (!purchaseLinkAllowed(data, uid)) {
+      const linked = mappedUids(data);
+      const docs = await Promise.all(linked.map((u) => tx.get(db.collection("users").doc(u))));
+      deadUids = linked.filter((u, i) => !docs[i].exists);
+    }
+    if (!purchaseLinkAllowed(data, uid, deadUids)) {
       logger.warn(`⛔ شراء ${ref.id} بلغ حدّ ${MAX_UIDS_PER_PURCHASE} حسابات؛ رُفض الحساب ${uid}`);
       throw new HttpsError("resource-exhausted", "هذا الشراء مفعَّل على أقصى عدد من الحسابات");
     }

@@ -8,6 +8,7 @@ const {
   appleNotificationPatch,
   mappedUids,
   purchaseLinkAllowed,
+  MAX_UIDS_PER_PURCHASE,
 } = require("../entitlements");
 
 const BUNDLE = "com.horofi.app";
@@ -133,12 +134,16 @@ test("mappedUids: يجمع الحسابات بلا تكرار ويتجاهل ا�
   assert.deepEqual(mappedUids(undefined), []);
 });
 
-test("purchaseLinkAllowed: 5 حسابات لكل شراء، والحساب المرتبط يُقبل دائماً", () => {
-  const four = { uids: ["a", "b", "c", "d"] };
-  const five = { uid: "e", uids: ["a", "b", "c", "d"] };
+test("purchaseLinkAllowed: 20 حساباً لكل شراء، والمرتبط يُقبل دائماً، والمحذوف لا يُحتسب", () => {
+  const ids = (n) => Array.from({ length: n }, (_, i) => `u${i}`);
+  const nineteen = { uids: ids(19) };
+  const twenty = { uid: "u19", uids: ids(19) };
+  assert.equal(MAX_UIDS_PER_PURCHASE, 20);
   assert.equal(purchaseLinkAllowed(undefined, "a"), true);
-  assert.equal(purchaseLinkAllowed(four, "x"), true);
-  assert.equal(purchaseLinkAllowed(five, "x"), false);
-  assert.equal(purchaseLinkAllowed(five, "c"), true);
-  assert.equal(purchaseLinkAllowed(five, "e"), true);
+  assert.equal(purchaseLinkAllowed(nineteen, "x"), true);
+  assert.equal(purchaseLinkAllowed(twenty, "x"), false);
+  assert.equal(purchaseLinkAllowed(twenty, "u3"), true);
+  assert.equal(purchaseLinkAllowed(twenty, "u19"), true);
+  assert.equal(purchaseLinkAllowed(twenty, "x", ["u5"]), true);
+  assert.equal(purchaseLinkAllowed(twenty, "x", ["not-linked"]), false);
 });
