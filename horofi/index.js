@@ -543,6 +543,8 @@ exports.claimAndroidTrial = onCall({ secrets: [trialPepper] }, async (request) =
   if (!request.auth) throw new HttpsError("unauthenticated", "يجب تسجيل الدخول أولاً");
   const uid = request.auth.uid;
   const token = request.auth.token || {};
+  // platform يرسله العميل: ليس حدّاً أمنياً (لا Play Integrity). من يزوّره يستهلك شهر بريده فقط،
+  // وiOS والويب يتجاهلان trialUntil، فلا يفتح شيئاً خارج أندرويد.
   const platform = request.data && request.data.platform;
   // بريد لا يبقى منه شيء بعد التطبيع (مثل "+x@gmail.com") ليس عطلاً في المفتاح السرّي
   if (token.email && !normalizeEmail(token.email)) {
