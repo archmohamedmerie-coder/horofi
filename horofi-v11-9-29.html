@@ -3412,6 +3412,7 @@ function logoutUser(){
 
 /* تصفير كل أثر للحساب السابق في الذاكرة والجهاز وشاشة الدخول — بعد الخروج وبعد حذف الحساب */
 function clearSessionState(){
+    _clearTrialIntent(); // نية الشهر تخصّ من بدأها: لا يرثها الحساب التالي على الجهاز
     CURRENT_UID = null; CHILDREN = []; ACTIVE_CHILD_ID = null; DELETED_CHILD_IDS = [];
     /* تصفير بيانات الطفل السابق أيضاً — بدونه يبقى PROFILE محمّلاً باسم الطفل
        السابق، فيعرضه buildHome() للمستخدم أو الضيف التالي على نفس الجهاز
@@ -5845,10 +5846,11 @@ function renderTwoOptionGrid(correctWord, wrongWord, tip, body, hlLetters, hlTar
    الدرس يصير 10 جولات (كلمتان لكل موضع) والكلمة الثالثة تنتقل إلى الرحلة. الصفحة والوسائط في prototypes/
    (المحرّك: prototypes/forest-cine/journey.html، وملف كل حرف: prototypes/assets/journeys/<الحرف>.json).
    مفعّلة افتراضياً؛ للتطوير والاختبار: ?journeys=0 يوقفها (يُحفظ) و?journeys=1 يعيدها — راجع docs/letter-journeys-plan.md */
-const JOURNEY_LETTERS = ['ا','ب','ت','ث','ج','ح','خ','س','ش','ص','ض','ط'];
+// الحروف الـ16 الأخيرة (08.12) تعيد أفلام الرحلات الـ12 بكلماتها هي (الفيلم في ملف JSON الحرف: "source")
+const JOURNEY_LETTERS = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
 /* الحروف غير المتصلة (الألف أولاً، 08.11): كلماتها 15 فقط، فكلمات الرحلة أرقام ثابتة من idWords تُستبعد من الدرس
    (يبقى 10 جولات)، والرحلة تأخذها ومعها كلمة واحدة من الدرس — المطابق في prototypes/assets/journeys/ا.json (keys) */
-const SPECIAL_JOURNEY_IDX = {'ا': [3, 4, 8, 9, 14]};
+const SPECIAL_JOURNEY_IDX = {'ا': [3, 4, 8, 9, 14], 'د': [3, 4, 8, 9, 14], 'ذ': [3, 4, 8, 9, 14], 'ر': [3, 4, 8, 9, 14], 'ز': [3, 4, 8, 9, 14], 'و': [3, 4, 8, 9, 14]};
 function journeyOn(){
   try {
     const q = new URLSearchParams(location.search).get('journeys');
@@ -6949,7 +6951,7 @@ function loadSubscription(){
       _scheduleTrialExpiry();
       if (isSubscribed !== wasSubscribed || isTrialActive() !== wasTrial) {
         buildLetterGrid();
-        if (isSubscribed && document.getElementById('subscription')?.classList.contains('active')) {
+        if (hasFullAccess() && document.getElementById('subscription')?.classList.contains('active')) {
           nav('letters');
         }
       }
@@ -6969,19 +6971,24 @@ let _trialBusy = false;
 function isAndroidApp(){ return _currentPlatform() === 'android'; }
 /* «الآن» للشهر المجاني لا يثق بساعة الجهاز وحدها: إرجاع التاريخ لا يمدّ الشهر.
    أكبر قيمة من: ساعة الجهاز، وأعلى وقت رآه التطبيق على هذا الجهاز، ووقتَي الخادم في
-   المستند (trialStartedAt يكتبه الخادم، وchildrenUpdatedAt يتجدد بوقت الخادم مع كل مزامنة تقدّم). */
+   المستند (trialStartedAt يكتبه الخادم، وchildrenUpdatedAt يتجدد بوقت الخادم مع كل مزامنة تقدّم).
+   الوقت المحفوظ محليّاً لا يتجاوز آخر وقت خادم + يومين: ساعة جهاز تقدّمت خطأً مرة واحدة
+   لا تُنهي الشهر إلى الأبد بعد تصحيحها. */
+const _TRIAL_CLOCK_SLACK = 2 * 864e5;
 function _trialNow(){
   const d = _subDoc || {};
-  let t = Date.now();
+  let server = 0;
   for (const ts of [d.trialStartedAt, d.childrenUpdatedAt]){
     const ms = ts && typeof ts.toMillis === 'function' ? ts.toMillis() : 0;
-    if (ms > t) t = ms;
+    if (ms > server) server = ms;
   }
+  let t = Math.max(Date.now(), server);
+  const cap = server ? server + _TRIAL_CLOCK_SLACK : Infinity;
   const k = 'horofiTrialClock_' + (CURRENT_UID || '');
   try {
-    const hw = Number(localStorage.getItem(k)) || 0;
+    const hw = Math.min(Number(localStorage.getItem(k)) || 0, cap);
     if (hw > t) t = hw;
-    else if (t - hw > 6e4) localStorage.setItem(k, String(t));
+    else if (t - hw > 6e4) localStorage.setItem(k, String(Math.min(t, cap)));
   } catch(e){ console.warn('horofiTrialClock:', e && e.message); }
   return t;
 }
@@ -6997,6 +7004,8 @@ function trialDaysLeft(){
    من زرّ خلف parentalGate؛ مفتاح على مستوى الجهاز لأن تسجيل الضيف بـGoogle قد يغيّر الـuid. */
 function _markTrialIntent(){ try { localStorage.setItem('horofiTrialIntent', '1'); } catch(e){ console.warn('horofiTrialIntent:', e && e.message); } }
 function _trialIntent(){ try { return localStorage.getItem('horofiTrialIntent') === '1'; } catch(e){ return false; } }
+function _clearTrialIntent(){ try { localStorage.removeItem('horofiTrialIntent'); } catch(e){ console.warn('horofiTrialIntent:', e && e.message); } }
+let _trialLastReload = 0; // إعادة تحميل الحساب التلقائية (عند العودة للتطبيق) مرة كل دقيقة على الأكثر
 function trialDaysText(){
   const d = trialDaysLeft();
   return d === 1 ? 'يوم واحد' : d === 2 ? 'يومان' : d <= 10 ? d + ' أيام' : d + ' يوماً';
@@ -7028,7 +7037,11 @@ async function maybeClaimTrial(userAsked, reload){
   _trialBusy = true;
   const uid = CURRENT_UID;
   try {
-    if ((userAsked || reload) && !auth.currentUser.emailVerified) await auth.currentUser.reload();
+    if ((userAsked || reload) && !auth.currentUser.emailVerified){
+      if (!userAsked && Date.now() - _trialLastReload < 6e4) return;
+      _trialLastReload = Date.now();
+      await auth.currentUser.reload();
+    }
     const u = auth.currentUser;
     if (!u || u.uid !== uid) return;
     if (!u.emailVerified){
@@ -7038,11 +7051,13 @@ async function maybeClaimTrial(userAsked, reload){
     await u.getIdToken(true); // كي يصل email_verified:true إلى الخادم
     if (userAsked) _trialMsg('جارٍ تفعيل الشهر المجاني...', false);
     await functionsApi.httpsCallable('claimAndroidTrial')({ platform: 'android' });
+    _clearTrialIntent(); // مُنح: لا محاولات تلقائية بعد الآن
     // مستمع المستند (loadSubscription) يلتقط trialUntil ويعيد رسم الحروف والشارة
   } catch(err){
     const reason = err && err.details && err.details.reason;
     if (reason === 'used' || reason === 'subscribed'){
       try { localStorage.setItem('horofiTrialUsed_' + uid, '1'); } catch(e){}
+      _clearTrialIntent();
       if (userAsked) alert(reason === 'used' ? 'استُخدم الشهر المجاني لهذا البريد من قبل.' : 'حسابك مشترك بالفعل.');
     } else {
       console.warn('claimAndroidTrial:', err && (err.code || err.message), reason || '');

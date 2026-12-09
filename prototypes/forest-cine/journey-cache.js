@@ -13,6 +13,8 @@ const remoteDir = ch => 'L' + ch.codePointAt(0).toString(16);
 const remoteUrl = path => { const i = path.indexOf('/'); return REMOTE + remoteDir(path.slice(0, i)) + path.slice(i); };
 
 export const mediaList = J => [...new Set([J.film, ...J.stops.flatMap(s => [s.sad, s.happy])])];
+// مجلد المقاطع: الحروف الـ16 الأخيرة تعيد أفلام غيرها ("ص/film.mp4" في ف.json)، فالقفل والتنظيف باسم المجلد لا الحرف
+const mediaDir = J => J.film.slice(0, J.film.indexOf('/'));
 const key = (J, p) => (J.v || 1) + ':' + p;
 
 let dbp = null;
@@ -29,9 +31,9 @@ const tx = async (mode, fn) => { const d = await db(); return new Promise((res, 
 const getBlob = k => tx('readonly', s => s.get(k));
 const putBlob = (k, b) => tx('readwrite', s => s.put(b, k));
 
-// بعد اكتمال الرحلة: حذف مقاطعها المحفوظة بإصدار آخر (المفتاح "v:الحرف/ملف"، و v بصمة محتوى من build-journey-hosting.cjs)
+// بعد اكتمال الرحلة: حذف مقاطعها المحفوظة بإصدار آخر (المفتاح "v:المجلد/ملف"، و v بصمة محتوى من build-journey-hosting.cjs)
 async function dropOld(J){
-  const cur = (J.v || 1) + ':', pre = ':' + J.letter + '/';
+  const cur = (J.v || 1) + ':', pre = ':' + mediaDir(J) + '/';
   const keys = await tx('readonly', s => s.getAllKeys());
   const old = keys.filter(k => typeof k === 'string' && k.includes(pre) && !k.startsWith(cur) && k.indexOf(':') === k.indexOf(pre));
   if (old.length) await tx('readwrite', s => { old.forEach(k => s.delete(k)); });
@@ -72,7 +74,7 @@ export async function ensure(J, onProgress = () => {}){
     }
   };
   // التطبيق قد يبدأ التنزيل مسبقاً والرحلة تفتح أثناءه: قفل واحد لكل رحلة كي لا يُنزَّل الملف مرتين
-  if (navigator.locks) await navigator.locks.request('horofi-journey:' + J.letter, run); else await run();
+  if (navigator.locks) await navigator.locks.request('horofi-journey:' + mediaDir(J), run); else await run();
   await dropOld(J).catch(e => console.warn('journey cache cleanup failed', e));
   return p => urls[p] || JD + p;
 }

@@ -14,28 +14,37 @@ html,body{height:100%;overflow:hidden;background:#15130c;font-family:'Tajawal',s
 #stage video{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 #stage .on{opacity:1}
 
-.pad{position:absolute;transform:translate(-50%,-50%) scale(.2);opacity:0;cursor:pointer;
-  transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1),filter .4s}
-.pad.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.pad svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* ستايل الورق المقصوص كتمارين التطبيق (--paper/--psh/--tape/--ok/--bad نفسها): بطاقة كريمية بحافة بيضاء وظل مُزاح
+   وشريط لاصق ودوران خفيف؛ الصواب أخضر + ✓، والخطأ برتقالي منقّط (بالشكل لا باللون وحده) */
+.pad{position:absolute;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.2);opacity:0;cursor:pointer;
+  background:#FFF9EE;border:6px solid #fff;border-radius:8px;box-shadow:5px 7px 0 rgba(26,16,53,.32);
+  transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1),filter .4s,background .3s}
+.pad.show{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1)}
+.pad::before{content:"";position:absolute;top:-16px;left:50%;width:46%;height:26px;margin-left:-23%;background:rgba(255,226,110,.92);transform:rotate(-5deg)}
+.pad::after{content:"✓";position:absolute;top:-22px;right:-22px;width:52px;height:52px;border-radius:50%;border:4px solid #fff;background:#2F7D5B;color:#fff;
+  font:900 30px/44px Tajawal;text-align:center;opacity:0;transform:scale(.3);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
 .pad .l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;direction:rtl;
-  font-family:'Noto Naskh Arabic','Amiri',serif;font-weight:700;line-height:1;color:#3b2408;transition:color .4s}
-.pad.ok{filter:drop-shadow(0 0 18px rgba(255,236,140,.95)) brightness(1.15)}
-.pad.bad{filter:saturate(.25) brightness(.7);cursor:default}
-.pad.sink{opacity:0;transform:translate(-50%,-30%) scale(.7)}
+  font-family:'Noto Naskh Arabic','Amiri',serif;font-weight:700;line-height:1;color:#6D3DB5;transition:color .4s}
+.pad.ok{background:#E3F4EA;border:6px solid #2F7D5B}
+.pad.ok .l{color:#1F5A40}
+.pad.ok::after{opacity:1;transform:scale(1)}
+.pad.bad{background:#FDEBDD;border:6px dashed #C2571F;cursor:default}
+.pad.bad .l{color:#9A4418}
+.pad.sink{opacity:0;transform:translate(-50%,-30%) rotate(var(--rot,0deg)) scale(.7)}
 
 /* اللافتة مدمجة بين زرَّي الأعلى كي لا تغطّي قمة الهرم */
 #sign{position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-16px);opacity:0;z-index:4;
-  padding:2px 18px 6px;border-radius:14px;text-align:center;color:#fff1cf;background:linear-gradient(#8a5a2b,#6b421c);
-  box-shadow:inset 0 2px 0 #a8713a,inset 0 -3px 0 #4a2c10,0 8px 18px rgba(0,0,0,.45);transition:opacity .5s,transform .5s;pointer-events:none}
-#sign.show{opacity:1;transform:translate(-50%,0)}
+  padding:8px 22px 8px;border-radius:6px;text-align:center;color:#6D3DB5;background:#fff;border:4px solid #fff;
+  box-shadow:4px 6px 0 rgba(26,16,53,.3);transition:opacity .5s,transform .5s;pointer-events:none}
+#sign.show{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
+#sign::before{content:"";position:absolute;top:-10px;right:38%;width:64px;height:20px;background:rgba(255,226,110,.92);transform:rotate(5deg)}
 /* ألوان التطبيق نفسها: --sun #FFD93D (ذهبي)، --green #52C97A / --green-d #2d8653، --red #FF6B6B / --red-d #c73030 */
-#sign i{display:block;white-space:nowrap;font:800 12px/1.3 Tajawal;color:#FFD93D;font-style:normal}
-#sign .w{display:block;margin-top:20px;font:700 44px/1.2 'Noto Naskh Arabic','Amiri',serif;color:#fffbe8;text-shadow:0 3px 0 #3d250e}
-#sign .gap{display:inline-block;min-width:.55em;color:transparent;text-shadow:none;border:3px dashed #FFD93D;border-radius:10px;padding:0 4px;margin:0 3px;transition:color .3s}
+#sign i{display:block;white-space:nowrap;font:800 12px/1.3 Tajawal;color:#7A6A55;font-style:normal}
+#sign .w{display:block;margin-top:14px;font:700 44px/1.2 'Noto Naskh Arabic','Amiri',serif;color:#6D3DB5}
+#sign .gap{display:inline-block;min-width:.55em;color:transparent;text-shadow:none;border:3px dashed #D9B98A;border-radius:10px;padding:0 4px;margin:0 3px;transition:color .3s}
 /* الشكل الذي نقره الطفل يظهر داخل الكلمة: أحمر إن كان خطأً ثم يختفي، وأخضر إن كان صحيحاً */
-#sign .gap.bad{color:#FF6B6B;border:0;padding:0;margin:0;min-width:0;text-shadow:0 3px 0 #c73030,0 0 12px rgba(255,107,107,.7);animation:shake .4s}
-#sign .gap.fill{color:#52C97A;border:0;padding:0;margin:0;min-width:0;text-shadow:0 3px 0 #2d8653,0 0 14px rgba(82,201,122,.8)}
+#sign .gap.bad{color:#C2571F;border:0;padding:0;margin:0;min-width:0;text-shadow:none;animation:shake .4s}
+#sign .gap.fill{color:#2F7D5B;border:0;padding:0;margin:0;min-width:0;text-shadow:none}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
 /* معلومة المَعلم: الاسم بذهبي التطبيق (--sun: #FFD93D و--sun-d: #c9a700) */
@@ -50,9 +59,9 @@ html,body{height:100%;overflow:hidden;background:#15130c;font-family:'Tajawal',s
 #info .n{font:700 46px/1.3 'Noto Naskh Arabic','Amiri',serif;color:#FFD93D;text-shadow:0 3px 0 #c9a700,0 5px 10px rgba(0,0,0,.55),0 0 22px rgba(255,217,61,.45)}
 /* جملة المثال في أسفل الصفحة، بخلفية داكنة شفافة كمعلومة المَعلم */
 #ex{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;z-index:4;pointer-events:none;
-  width:min(92vw,560px);padding:12px 20px 14px;border-radius:18px;background:rgba(24,14,4,.62);backdrop-filter:blur(4px);text-align:center;direction:rtl;
-  font:700 26px/1.7 'Noto Naskh Arabic','Amiri',serif;color:#fff3d6;text-shadow:0 2px 4px rgba(0,0,0,.6);transition:opacity .5s,transform .5s}
-#ex.show{opacity:1;transform:translate(-50%,0)}
+  width:min(92vw,560px);padding:12px 20px 14px;border-radius:6px;background:#fff;border:4px solid #fff;box-shadow:4px 6px 0 rgba(26,16,53,.3);text-align:center;direction:rtl;
+  font:700 26px/1.7 'Noto Naskh Arabic','Amiri',serif;color:#3A2A5A;transition:opacity .5s,transform .5s}
+#ex.show{opacity:1;transform:translate(-50%,0) rotate(.8deg)}
 #replay{position:fixed;top:max(10px,env(safe-area-inset-top));right:8px;z-index:5;background:#0009;color:#fff;border:0;border-radius:999px;padding:6px 10px;font:800 .85rem Tajawal;cursor:pointer}
 .screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,8,3,.72);color:#fff;text-align:center;padding:24px}
 .screen h1{font:800 2rem Tajawal} .screen p{font:500 1.05rem Tajawal;opacity:.9}
@@ -69,7 +78,8 @@ html,body{height:100%;overflow:hidden;background:#15130c;font-family:'Tajawal',s
 <div class="screen" id="start"><h1>🏺 رحلة التراث</h1><p>رحلة حرف الباء: ثلاثة أجزاء، في كل جزء معلمان، وفي كل معلم سؤالان.</p><button>ابدأ</button></div>
 
 <script type="module">
-import { ARFORMS, LETTER_BA, LETTER_TA, LETTER_THA, LETTER_ALIF, LETTER_HAA, LETTER_JEEM, LETTER_DAD, LETTER_KHAA, LETTER_SEEN, LETTER_SHEEN, LETTER_SAAD, LETTER_TAH } from '/prototypes/forest-env/data.js';
+import { ARFORMS, LETTER_BA, LETTER_TA, LETTER_THA, LETTER_ALIF, LETTER_HAA, LETTER_JEEM, LETTER_DAD, LETTER_KHAA, LETTER_SEEN, LETTER_SHEEN, LETTER_SAAD, LETTER_TAH,
+  LETTER_DAL, LETTER_THAL, LETTER_RA, LETTER_ZAY, LETTER_ZAH, LETTER_AIN, LETTER_GHAIN, LETTER_FA, LETTER_QAF, LETTER_KAF, LETTER_LAM, LETTER_MEEM, LETTER_NOON, LETTER_HEH, LETTER_WAW, LETTER_YA } from '/prototypes/forest-env/data.js';
 import { WORD_SENTENCES } from '/prototypes/forest-env/sentences.js';
 import { specialPair } from '/prototypes/forest-env/special.js';
 import { JD, ensure } from '/prototypes/forest-cine/journey-cache.js';
@@ -79,7 +89,9 @@ import { JD, ensure } from '/prototypes/forest-cine/journey-cache.js';
 const QS = new URLSearchParams(location.search), CH = QS.get('l') || 'ب';
 const J = await (await fetch(JD + encodeURIComponent(CH) + '.json')).json();
 // بيانات كلمات الحرف: في التجربة الباء وحدها مستخرجة من التطبيق؛ في التطبيق تأتي من بيانات الحرف مباشرة
-const LETTER = {'ب': LETTER_BA, 'ت': LETTER_TA, 'ث': LETTER_THA, 'ج': LETTER_JEEM, 'ض': LETTER_DAD, 'س': LETTER_SEEN, 'ش': LETTER_SHEEN, 'ص': LETTER_SAAD, 'ط': LETTER_TAH, 'خ': LETTER_KHAA, 'ح': LETTER_HAA, 'ا': LETTER_ALIF}[J.letter];
+const LETTER = {'ب': LETTER_BA, 'ت': LETTER_TA, 'ث': LETTER_THA, 'ج': LETTER_JEEM, 'ض': LETTER_DAD, 'س': LETTER_SEEN, 'ش': LETTER_SHEEN, 'ص': LETTER_SAAD, 'ط': LETTER_TAH, 'خ': LETTER_KHAA, 'ح': LETTER_HAA, 'ا': LETTER_ALIF,
+  'د': LETTER_DAL, 'ذ': LETTER_THAL, 'ر': LETTER_RA, 'ز': LETTER_ZAY, 'ظ': LETTER_ZAH, 'ع': LETTER_AIN, 'غ': LETTER_GHAIN, 'ف': LETTER_FA,
+  'ق': LETTER_QAF, 'ك': LETTER_KAF, 'ل': LETTER_LAM, 'م': LETTER_MEEM, 'ن': LETTER_NOON, 'ه': LETTER_HEH, 'و': LETTER_WAW, 'ي': LETTER_YA}[J.letter];
 /* الحروف الستة غير المتصلة (الألف أولاً، 08.11): سؤال واحد في كل وقفة بكلمتين كتمرين التمييز في التطبيق.
    كلمات الرحلة أرقام ثابتة من idWords في ملف الحرف (keys)، والدرس في التطبيق يأخذ الباقي (SPECIAL_JOURNEY_IDX). */
 const SPECIAL = J.mode === 'special';
@@ -154,8 +166,8 @@ const FROM = PART > 1 ? ALL[2*PART - 3].at : 0;
 // داخل الدرس لا شاشات «هنا في التطبيق…»: هي للعرض التجريبي المستقل فقط
 const BREAKS = (PART || EMBED) ? {} : (J.breaks || {});
 
-const PAD_SVG = `<svg viewBox="-100 -100 200 200"><path d="M0 -94 L92 0 L0 94 L-92 0 Z" fill="#e8c98a" stroke="#fff6dc" stroke-width="5"/>
-  <path d="M0 -76 L74 0 L0 76 L-74 0 Z" fill="none" stroke="#a9772f" stroke-width="3"/></svg>`;
+const PAD_SVG = '';  // البطاقة نفسها ورقة (CSS)؛ كان معيّناً خشبياً
+const PAD_ROT = [-3, 2.5, -1.5];
 
 const stage = document.getElementById('stage'), sign = document.getElementById('sign');
 function fit(){ const S = Math.max(innerWidth/IW, innerHeight/IH);
@@ -228,7 +240,7 @@ async function ask(s, q, last){
   const finished = new Promise(r => done = r);
   const nodes = [q.correct, ...others].sort(() => Math.random() - .5).map((form, k) => {
     const p = s.pads[k], e = document.createElement('div'); e.className = 'pad';
-    e.style.cssText = `left:${p.x}px;top:${p.y}px;width:${p.r*2}px;height:${p.r*2}px`;
+    e.style.cssText = `left:${p.x}px;top:${p.y}px;width:${p.r*1.65}px;height:${p.r*1.65}px;--rot:${PAD_ROT[k]}deg`;  // المربع أعرض بصرياً من المعيّن القديم
     e.innerHTML = PAD_SVG + `<span class="l" style="font-size:${p.r*.78}px">${FORM_TXT[form]}</span>`;
     stage.appendChild(e);
     e.onclick = async () => {
@@ -279,7 +291,7 @@ async function askSpecial(s, q, last){
   const finished = new Promise(r => done = r);
   const nodes = [{html: q.correct, ok: true}, {html: q.wrong, ok: false}].sort(() => Math.random() - .5).map((o, k) => {
     const p = s.pads[k], e = document.createElement('div'); e.className = 'pad wide';
-    e.style.cssText = `left:${p.x}px;top:${p.y}px;width:${p.r*2}px;height:${p.r*2}px`;
+    e.style.cssText = `left:${p.x}px;top:${p.y}px;width:${p.r*2}px;height:${p.r*1.5}px;--rot:${PAD_ROT[k]}deg`;  // الكلمة الكاملة تحتاج عرضاً
     e.innerHTML = PAD_SVG + `<span class="l" style="font-size:${p.r*.56}px">${o.html}</span>`;
     stage.appendChild(e);
     e.onclick = async () => {

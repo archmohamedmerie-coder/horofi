@@ -1,0 +1,28 @@
+{
+  "v": "6b10c9a39b",
+  "letter": "ي",
+  "title": "🇧🇭🇦🇪 رحلة الخليج",
+  "film": "خ/film.mp4",
+  "stage": [
+    768,
+    1364
+  ],
+  "speed": 0.75,
+  "exclude": [
+    "يأس",
+    "شياطين"
+  ],
+  "breaks": {
+    "1": "هنا في التطبيق: 5 جولات من الدرس",
+    "3": "هنا في التطبيق: الكتابة"
+  },
+  "source": "خ",
+  "stops": [
+    {"at":10.03,"keys":["start","start"],"name":"بَابُ الْبَحْرَيْن","place":"فِي الْمَنَامَة","sad":"خ/sad_1.mp4","happy":"خ/happy_1.mp4","voice":"/audio/landmarks/خ_1.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":20.15,"keys":["mid_c","mid_c"],"name":"مَرْكَزُ الْبَحْرَيْنِ التِّجَارِيّ","place":"فِي الْمَنَامَة","sad":"خ/sad_2.mp4","happy":"خ/happy_2.mp4","voice":"/audio/landmarks/خ_2.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":30.28,"keys":["end_c","end_c"],"name":"جَامِعُ الشَّيْخِ زَايِد","place":"فِي أَبُو ظَبْي","sad":"خ/sad_3.mp4","happy":"خ/happy_3.mp4","voice":"/audio/landmarks/خ_3.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":40.4,"keys":["mid_n","end_n"],"name":"مُتْحَفُ اللُّوفَر","place":"فِي أَبُو ظَبْي","sad":"خ/sad_4.mp4","happy":"خ/happy_4.mp4","voice":"/audio/landmarks/خ_4.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":50.53,"keys":["mid_n","start"],"name":"بُرْجُ الْعَرَب","place":"فِي دُبَيّ","sad":"خ/sad_5.mp4","happy":"خ/happy_5.mp4","voice":"/audio/landmarks/خ_5.mp3","pads":[[460,1000],[605,1120],[460,1240]]},
+    {"at":60.66,"keys":["end_c","end_n"],"name":"بُرْجُ خَلِيفَة","place":"فِي دُبَيّ","sad":"خ/sad_6.mp4","happy":"خ/happy_6.mp4","voice":"/audio/landmarks/خ_6.mp3","pads":[[460,1000],[605,1120],[460,1240]]}
+  ]
+}
