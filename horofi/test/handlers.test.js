@@ -295,6 +295,22 @@ test("Apple: الشهري (نسخة قديمة) والسنوي والدائم ك
   assert.deepEqual(store.get("appleTransactions/orig_com.horofi.lifetime").uids, ["u3"]);
 });
 
+test("حدّ الحسابات: الشراء نفسه يفتح 5 حسابات، السادس يُرفض بلا فتح، والمرتبط يعيد التحقق", async () => {
+  googleRoutes[`GET purchases/products/horofi_lifetime/tokens/${TOKEN_L}`] = { purchaseState: 0, acknowledgementState: 1 };
+  appleTransactions.l = appleTx("com.horofi.lifetime", { type: "Non-Consumable" });
+  for (const n of [1, 2, 3, 4, 5]) {
+    await call(fns.verifyGoogleSubscription, `g${n}`, { purchaseToken: TOKEN_L, productId: "horofi_lifetime" });
+    await call(fns.verifyAppleSubscription, `a${n}`, { transactionId: "l" });
+  }
+  await rejects(call(fns.verifyGoogleSubscription, "g6", { purchaseToken: TOKEN_L, productId: "horofi_lifetime" }), "resource-exhausted");
+  await rejects(call(fns.verifyAppleSubscription, "a6", { transactionId: "l" }), "resource-exhausted");
+  assert.equal(store.has("users/g6"), false);
+  assert.equal(store.has("users/a6"), false);
+  assert.equal(store.get("appleTransactions/orig_com.horofi.lifetime").uids.length, 5);
+  assert.equal((await call(fns.verifyGoogleSubscription, "g3", { purchaseToken: TOKEN_L, productId: "horofi_lifetime" })).plan, "lifetime");
+  assert.equal((await call(fns.verifyAppleSubscription, "a1", { transactionId: "l" })).plan, "lifetime");
+});
+
 test("Apple: منتج غريب / منتهٍ / مُسترَدّ مرفوض", async () => {
   appleTransactions.x = appleTx("com.other");
   appleTransactions.e = appleTx("com.horofi.yearly", { expiresDate: Date.now() - 1000 });

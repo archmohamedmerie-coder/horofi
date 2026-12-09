@@ -7,6 +7,7 @@ const {
   appleTransactionVerdict,
   appleNotificationPatch,
   mappedUids,
+  purchaseLinkAllowed,
 } = require("../entitlements");
 
 const BUNDLE = "com.horofi.app";
@@ -130,4 +131,14 @@ test("mappedUids: يجمع الحسابات بلا تكرار ويتجاهل ا�
   assert.deepEqual(mappedUids({ uid: "a" }), ["a"]); // ربط قديم قبل حقل uids
   assert.deepEqual(mappedUids({ uids: ["a", "", null, 5] }), ["a"]);
   assert.deepEqual(mappedUids(undefined), []);
+});
+
+test("purchaseLinkAllowed: 5 حسابات لكل شراء، والحساب المرتبط يُقبل دائماً", () => {
+  const four = { uids: ["a", "b", "c", "d"] };
+  const five = { uid: "e", uids: ["a", "b", "c", "d"] };
+  assert.equal(purchaseLinkAllowed(undefined, "a"), true);
+  assert.equal(purchaseLinkAllowed(four, "x"), true);
+  assert.equal(purchaseLinkAllowed(five, "x"), false);
+  assert.equal(purchaseLinkAllowed(five, "c"), true);
+  assert.equal(purchaseLinkAllowed(five, "e"), true);
 });

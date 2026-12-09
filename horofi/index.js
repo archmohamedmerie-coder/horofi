@@ -25,6 +25,8 @@ const {
   appleTransactionVerdict,
   appleNotificationPatch,
   mappedUids,
+  purchaseLinkAllowed,
+  MAX_UIDS_PER_PURCHASE,
 } = require("./entitlements");
 
 /* كل كتابة تمسّ الوصول تمرّ من هنا: قراءة الحالة الحالية وكتابة subscribed المشتقّ
@@ -38,6 +40,19 @@ async function applyEntitlement(uid, patch, { onlyExisting = false } = {}) {
     const write = mergeEntitlement(snap.exists ? snap.data() : {}, patch);
     t.set(ref, write, { merge: true });
     return write;
+  });
+}
+
+/* يحجز مكان الحساب في فهرس الشراء ذرّياً قبل الفتح: حساب جديد بعد بلوغ الحدّ يُرفض.
+   الحجز قبل الفتح عمداً: إن فشل الفتح بعده فإعادة المحاولة تُقبل لأن الحساب مرتبط. */
+async function linkPurchase(ref, uid, fields) {
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    if (!purchaseLinkAllowed(snap.exists ? snap.data() : null, uid)) {
+      logger.warn(`⛔ شراء ${ref.id} بلغ حدّ ${MAX_UIDS_PER_PURCHASE} حسابات؛ رُفض الحساب ${uid}`);
+      throw new HttpsError("resource-exhausted", "هذا الشراء مفعَّل على أقصى عدد من الحسابات");
+    }
+    tx.set(ref, { uid, uids: admin.firestore.FieldValue.arrayUnion(uid), ...fields }, { merge: true });
   });
 }
 
@@ -164,13 +179,11 @@ exports.verifyAppleSubscription = onCall(
         appleOriginalTransactionId: decoded.originalTransactionId,
         appleEnvironment: environment,
       };
-    await applyEntitlement(uid, patch);
     // فهرس عكسي: يسمح لإشعارات آبل اللاحقة (تجديد/إلغاء/استرداد) بإيجاد كل الحسابات
     // المرتبطة عبر originalTransactionId فقط (لا تحمل الإشعارات uid الخاص بنا مطلقاً).
-    await db.collection("appleTransactions").doc(decoded.originalTransactionId).set(
-      { uid, uids: admin.firestore.FieldValue.arrayUnion(uid), productId: decoded.productId, kind: verdict.kind },
-      { merge: true }
-    );
+    await linkPurchase(db.collection("appleTransactions").doc(decoded.originalTransactionId), uid,
+      { productId: decoded.productId, kind: verdict.kind });
+    await applyEntitlement(uid, patch);
 
     logger.info(`✅ آبل: تفعيل ${verdict.plan} للمستخدم ${uid} (${environment})`);
     return { subscribed: true, plan: verdict.plan };
@@ -316,10 +329,7 @@ function isPermanentGoogleError(err) {
 /* فهرس عكسي كـappleTransactions: الإشعارات تحمل purchaseToken فقط، لا uid الخاص بنا.
    uids يحفظ كل حساب فُتح بهذا الشراء (الاستعادة الصامتة قد تفتحه لحساب ضيف جديد). */
 function linkGooglePurchase(key, uid, purchaseToken, kind, productId) {
-  return db.collection("googlePurchases").doc(key).set(
-    { uid, uids: admin.firestore.FieldValue.arrayUnion(uid), purchaseToken, kind, productId },
-    { merge: true }
-  );
+  return linkPurchase(db.collection("googlePurchases").doc(key), uid, { purchaseToken, kind, productId });
 }
 
 async function verifyGoogleLifetime(uid, purchaseToken) {
@@ -346,6 +356,7 @@ async function verifyGoogleLifetime(uid, purchaseToken) {
   }
 
   const key = googleTokenKey(purchaseToken);
+  await linkGooglePurchase(key, uid, purchaseToken, "lifetime", GOOGLE_LIFETIME_PRODUCT_ID);
   await applyEntitlement(uid, {
     lifetime: true,
     lifetimeAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -353,7 +364,6 @@ async function verifyGoogleLifetime(uid, purchaseToken) {
     googleLifetimeKey: key,
     googleTestPurchase: ent.test,
   });
-  await linkGooglePurchase(key, uid, purchaseToken, "lifetime", GOOGLE_LIFETIME_PRODUCT_ID);
 
   logger.info(`✅ Google: تفعيل الشراء الدائم للمستخدم ${uid}${ent.test ? " (شراء اختباري)" : ""}`);
   return { subscribed: true, plan: "lifetime" };
@@ -405,6 +415,7 @@ exports.verifyGoogleSubscription = onCall(async (request) => {
   }
 
   const key = googleTokenKey(purchaseToken);
+  await linkGooglePurchase(key, uid, purchaseToken, "subscription", ent.productId);
   await applyEntitlement(uid, {
     subscriptionActive: true,
     subscriptionPlan: ent.plan,
@@ -415,7 +426,6 @@ exports.verifyGoogleSubscription = onCall(async (request) => {
     googleTestPurchase: !!sub.testPurchase,
     paymentStatus: googleStatusLabel(ent.state),
   });
-  await linkGooglePurchase(key, uid, purchaseToken, "subscription", ent.productId);
 
   logger.info(`✅ Google: تفعيل ${ent.plan} للمستخدم ${uid}${sub.testPurchase ? " (شراء اختباري)" : ""}`);
   return { subscribed: true, plan: ent.plan };
