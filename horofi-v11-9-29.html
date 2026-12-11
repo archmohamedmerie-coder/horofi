@@ -3750,7 +3750,14 @@ async function deleteAccount(){
   stopAllAudio();
   clearTimeout(_childrenSyncTimer); // مزامنة مؤجّلة قد تعيد إنشاء المستند بعد حذفه
   var uid = CURRENT_UID;
-  try{ await db.collection('users').doc(uid).delete(); }catch(e){}
+  // إن فشل حذف البيانات لا نحذف الحساب، وإلا بقيت البيانات يتيمة بلا صاحب يستطيع حذفها.
+  // المهلة: بلا إنترنت ينتظر delete() في Firestore الاتصال إلى ما لا نهاية بلا أي رسالة
+  try{ await withTimeout(db.collection('users').doc(uid).delete(), 15000, 'انتهت مهلة الاتصال'); }
+  catch(e){
+    console.error('[account] deleting user data failed', e);
+    alert('تعذّر حذف بياناتك — تأكّد من الاتصال بالإنترنت وحاول مجدداً');
+    return;
+  }
   try{ localStorage.removeItem('horofiChildren_'+uid); }catch(e){}
   try{ localStorage.removeItem('horofiActiveChild_'+uid); }catch(e){}
   try{ localStorage.removeItem('horofiResume_'+uid); }catch(e){}
@@ -3759,7 +3766,7 @@ async function deleteAccount(){
   }catch(err){
     if (!user.isAnonymous){ alert('فشل الحذف: ' + err.message); return; }
     // حساب ضيف قديم الدخول: بياناته حُذفت ولا سبيل للعودة إليه، فيكفي الخروج منه
-    try{ await auth.signOut(); }catch(e){}
+    try{ await auth.signOut(); }catch(e){ console.warn('[account] sign-out after guest delete failed', e); }
   }
   clearSessionState();
 }
@@ -7284,10 +7291,15 @@ async function doPurchaseIOSSubscription(plan){
   if (!Sub){ _storeMsg('تعذّر الوصول لمتجر آبل', true); return; }
   _storeBusy(true); _storeMsg('');
   try{
-    const res = await Sub.purchaseProduct(planStoreArgs(plan));
+    // في iOS ينتظر purchaseProduct إكمال الدفع (Face ID / كلمة السر) — قد يستغرق دقائق
+    const res = await withTimeout(Sub.purchaseProduct(planStoreArgs(plan)), 15 * 60 * 1000);
+    if (!res){ throw new Error('لم يصل ردّ من App Store — حاول مجدداً'); }
     if (res.responseCode === 3){ _storeMsg('تم إلغاء عملية الشراء'); return; }
     if (res.responseCode === 4){ _storeMsg('بانتظار موافقة ولي الأمر (Ask to Buy)'); return; }
-    if (res.responseCode !== 0){ throw new Error('فشل الشراء (كود ' + res.responseCode + ')'); }
+    if (res.responseCode !== 0){
+      console.warn('[iap] iOS purchase failed', res.responseCode, res.responseMessage);
+      throw new Error(_appleErrorText(res.responseCode));
+    }
     await confirmAppleTransactionWithServer(plan);
   }catch(err){
     _storeMsg('تعذّر إتمام الشراء: ' + (err.message||err), true);
@@ -7297,11 +7309,18 @@ async function doPurchaseIOSSubscription(plan){
 }
 /* لا نُفعّل الوصول محلياً أبداً — نرسل transactionId فقط، والخادم يتحقق منه
    حقيقةً عبر App Store Server API قبل كتابة subscribed:true. */
+/* رموز الإضافة في iOS (Subscriptions.swift): 1 المنتج غير موجود، 2 فشل التحقق، 5 خطأ غير معروف */
+function _appleErrorText(code){
+  if (code === 1) return 'هذا الخيار غير متاح حالياً في App Store — حاول لاحقاً';
+  if (code === 2) return 'تعذّر التحقق من عملية الشراء لدى App Store — جرّب «استعادة مشترياتي السابقة»';
+  return 'حدث خطأ في App Store — تأكّد من الاتصال بالإنترنت وحاول مجدداً';
+}
+const NO_STORE_PURCHASE = 'لم يُعثر على معاملة صالحة';
 async function confirmAppleTransactionWithServer(plan){
   const Sub = window.Capacitor?.Plugins?.Subscriptions;
-  const tx = await Sub.getLatestTransaction(planStoreArgs(plan));
-  if (tx.responseCode !== 0 || !tx.data || !tx.data.transactionId){
-    throw new Error('لم يُعثر على معاملة صالحة');
+  const tx = await withTimeout(Sub.getLatestTransaction(planStoreArgs(plan)), 20000);
+  if (!tx || tx.responseCode !== 0 || !tx.data || !tx.data.transactionId){
+    throw new Error(NO_STORE_PURCHASE);
   }
   _storeMsg('⏳ جارٍ التحقق من الخادم...');
   const call = functionsApi.httpsCallable('verifyAppleSubscription');
@@ -7356,7 +7375,7 @@ async function confirmGoogleWithServer(plan){
   const Sub = window.Capacitor?.Plugins?.Subscriptions;
   const tx = await withTimeout(Sub.getLatestTransaction(planStoreArgs(plan)), 20000);
   if (!tx || tx.responseCode !== 0 || !tx.data || !tx.data.purchaseToken){
-    throw new Error('لم يُعثر على شراء صالح');
+    throw new Error(NO_STORE_PURCHASE);
   }
   _storeMsg('⏳ جارٍ التحقق من الخادم...');
   const call = functionsApi.httpsCallable('verifyGoogleSubscription');
@@ -7368,13 +7387,20 @@ async function confirmGoogleWithServer(plan){
    (Apple تشترط زرّ استعادة للشراء الدائم Non-Consumable — Guideline 3.1.1.) */
 async function restoreStorePurchases(){
   _storeMsg('⏳ جارٍ التحقق من مشتريات سابقة...');
+  let realError = null; // خطأ اتصال أو خادم — لا يعني «لا مشتريات»
   for (const plan of PLAN_ORDER){
     try{
       if (storePlatform() === 'android') await confirmGoogleWithServer(plan);
       else await confirmAppleTransactionWithServer(plan);
       return;
-    }catch(err){ /* الخيار التالي */ }
+    }catch(err){
+      if ((err && err.message) !== NO_STORE_PURCHASE){
+        console.warn('[iap] restore failed for', plan, err);
+        realError = realError || err;
+      }
+    }
   }
+  if (realError){ _storeMsg('تعذّر التحقق من المشتريات: ' + (realError.message || realError), true); return; }
   _storeMsg('لم نجد مشتريات سابقة على هذا الحساب', true);
 }
 
@@ -7390,7 +7416,7 @@ async function silentSubscriptionCheck(){
       if (document.getElementById('subscription')?.classList.contains('active')) nav('letters');
       return;
     }
-  } catch(e){}
+  } catch(e){ console.warn('[iap] subscription check failed', e); }
   recoverStorePurchase();
 }
 /* المشتريات مسجّلة على حساب المتجر في الجهاز (Google Play / Apple ID)، لا على حساب
@@ -7429,7 +7455,10 @@ async function recoverStorePurchase(){
         if (document.getElementById('subscription')?.classList.contains('active')) nav('letters');
         return;
       }
-    }catch(e){ /* صامت: الخيار التالي، والمحاولة التالية عند العودة للتطبيق */ }
+    }catch(e){
+      // بلا رسالة للمستخدم (فحص في الخلفية): الخيار التالي، والمحاولة التالية عند العودة للتطبيق
+      console.warn('[iap] background recovery failed for', plan, e);
+    }
   }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) silentSubscriptionCheck(); });
