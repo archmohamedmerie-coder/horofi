@@ -14,7 +14,7 @@ workflows:
       vars:
         BUNDLE_ID: com.horofi.app
       node: 20
-      xcode: latest
+      xcode: 26.5 # same SDK as live 1.2 (12); Xcode 27 SDK requires UIScene, without it the app crashes on launch
       cocoapods: default
     scripts:
       - name: تثبيت حزم npm
@@ -46,7 +46,7 @@ workflows:
     working_directory: android-app
     environment:
       node: 20
-      xcode: latest
+      xcode: 26.5 # same SDK as live 1.2 (12); Xcode 27 SDK requires UIScene, without it the app crashes on launch
     scripts:
       - name: تثبيت حزم npm
         script: npm install
