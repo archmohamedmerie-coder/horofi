@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>صحّح حروفك — تطبيق تعليم أشكال الحروف العربية للأطفال</title>
-<meta name="description" content="تطبيق تعليمي تفاعلي يعلّم طفلك شكل كل حرف عربي في بداية الكلمة ووسطها ونهايتها، بالصوت والصورة. 28 حرفاً، ثلاثة مستويات، بلا إعلانات.">
+<meta name="description" content="تطبيق تعليمي تفاعلي يعلّم طفلك شكل كل حرف عربي في بداية الكلمة ووسطها ونهايتها، بالصوت والصورة. 28 حرفاً، ورحلة مصوَّرة لكل حرف بين معالم البلاد العربية، وثلاثة مستويات، بلا إعلانات.">
 <meta property="og:title" content="صحّح حروفك — تعليم أشكال الحروف العربية للأطفال">
-<meta property="og:description" content="يعلّم طفلك شكل كل حرف في موضعه: بداية، وسط، نهاية. بالصوت والصورة وبلا إعلانات.">
+<meta property="og:description" content="يعلّم طفلك شكل كل حرف في موضعه: بداية، وسط، نهاية. ورحلة مصوَّرة لكل حرف بين معالم البلاد العربية، بلا إعلانات.">
 <meta property="og:image" content="img/icon.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#9B5DE5">
@@ -326,6 +326,64 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
 .price-divider::before,.price-divider::after{content:'';flex:1;height:1px;background:var(--border)}
 .price-support{font-size:var(--fs-lg);font-weight:800;color:var(--purple-d);margin-inline:auto;margin-bottom:var(--s6)}
 
+/* ═══════ رحلات الحروف — ورق التطبيق خلفيةً، ونص بجانب ثلاث لقطات من رحلة الباء ═══════ */
+.journeys{background:#FFF6E6;border-block:1px solid #F0E2C6}
+.jr-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--s12);align-items:center}
+.jr-text h2{margin-bottom:var(--s4)}
+.jr-text>p{color:var(--muted);font-size:var(--fs-lg);margin-bottom:var(--s6)}
+.jr-list{list-style:none;display:grid;gap:var(--s3);margin-bottom:var(--s6)}
+.jr-list li{padding-inline-start:var(--s4);border-inline-start:3px solid #E8A33D;color:var(--muted);font-size:.95rem}
+.jr-list strong{color:var(--ink)}
+.jr-places{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.jr-places span{
+  background:var(--surface);border:1px solid #F0E2C6;border-radius:999px;
+  padding:var(--s1) var(--s3);font-size:var(--fs-sm);font-weight:800;color:#7A4E12;
+}
+.jr-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);align-items:start}
+.jr-shots figure{text-align:center}
+.jr-shots figure:nth-child(2){margin-top:var(--s8)}
+.jr-shots img{
+  width:100%;aspect-ratio:608/1080;object-fit:cover;border-radius:18px;
+  border:4px solid #fff;box-shadow:var(--sh-lg);margin-bottom:var(--s3);
+}
+.jr-shots figure:nth-child(1) img{transform:rotate(-1.5deg)}
+.jr-shots figure:nth-child(3) img{transform:rotate(1.5deg)}
+.jr-shots figcaption{font-size:var(--fs-sm);font-weight:700;color:var(--muted)}
+@media(max-width:900px){
+  .jr-grid{grid-template-columns:1fr;gap:var(--s8)}
+  .jr-shots{gap:var(--s2)}
+  .jr-shots figure:nth-child(2){margin-top:var(--s4)}
+}
+
+/* ═══════ الخيارات الثلاثة في صندوق الأسعار ═══════ */
+.price-box.wide{max-width:680px}
+.trial{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-bottom:var(--s2);text-align:start;
+}
+.trial div{background:var(--purple-soft);border-radius:var(--radius);padding:var(--s4)}
+.trial strong{display:block;color:var(--purple-d);font-size:.95rem;margin-bottom:var(--s1)}
+.trial span{font-size:.9rem;color:var(--muted);font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-bottom:var(--s3)}
+.plan{
+  position:relative;border:1px solid var(--border);border-radius:var(--radius);
+  padding:var(--s6) var(--s3) var(--s4);background:var(--surface);
+}
+.plan.best{border:2px solid var(--green);background:#F3FBF6}
+.plan-badge{
+  position:absolute;top:-11px;inset-inline:0;margin-inline:auto;width:max-content;
+  background:var(--green);color:#fff;border-radius:999px;padding:0 var(--s3);
+  font-size:.72rem;font-weight:800;line-height:22px;
+}
+.plan-name{display:block;font-weight:800;margin-bottom:var(--s2)}
+.plan-price{display:block;font-size:var(--fs-h4);font-weight:900;color:var(--purple-d);line-height:1.1}
+.plan-unit{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--muted);margin-top:var(--s1)}
+.price-fine{font-size:var(--fs-sm);color:var(--muted);font-weight:600;margin:0 auto var(--s8)}
+@media(max-width:600px){
+  .trial{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .price-box{padding:var(--s8) var(--s4)}
+}
+
 /* ═══════ الحركة ═══════ */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
 .reveal.in{opacity:1;transform:none}
@@ -346,9 +404,10 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
     <div class="nav-links">
       <a href="#why">لماذا التطبيق</a>
       <a href="#features">المزايا</a>
+      <a href="#journeys">الرحلات</a>
       <a href="#parents">للأهل</a>
       <a href="#shots">لقطات</a>
-      <a href="#price">الاشتراك</a>
+      <a href="#price">الأسعار</a>
       <a href="#faq">أسئلة</a>
     </div>
     <a class="btn btn-primary is-live" href="#get">حمّل التطبيق</a>
@@ -375,7 +434,7 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
         <a class="btn btn-primary is-soon" href="#shots">شاهد التطبيق</a>
         <a class="btn btn-ghost is-live" href="#shots">شاهد التطبيق</a>
       </div>
-      <p class="hero-note">28 حرفاً · 4 أنواع تمارين · نطق احترافي · حرفان مجانيان بلا تسجيل · iOS وAndroid</p>
+      <p class="hero-note">28 حرفاً · رحلة مصوَّرة لكل حرف · 4 أنواع تمارين · نطق احترافي · حرفان مجانيان بلا تسجيل · iOS وAndroid</p>
     </div>
     <div class="hero-visual">
       <img class="phone" src="img/exercise.png" width="540" height="1080"
@@ -433,20 +492,20 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
       <div><strong>٢٨</strong><span>حرفاً</span></div>
       <div><strong>٤</strong><span>أنواع تمارين لكل حرف</span></div>
       <div><strong>٣</strong><span>مستويات</span></div>
-      <div><strong>١٥</strong><span>جولة في كل مستوى</span></div>
+      <div><strong>١٠</strong><span>جولات ورحلة في كل درس</span></div>
     </div>
     <ol class="steps">
       <li class="step reveal">
         <div class="step-head"><span class="step-num">١</span><h3>يميّز الشكل الصحيح</h3></div>
         <p>في كل جولة كلمة حقيقية وأربعة أشكال للحرف، يختار الطفل الصحيح منها — وأمامه دائماً «شجرة أشكال الحرف»: في البداية، والوسط بعد حرف متصل أو منفصل، والنهاية.</p>
         <img src="img/exercise.png" width="540" height="1080" loading="lazy"
-             alt="جولة تمييز الشكل: شجرة أشكال الباء في الأعلى، وأربع كتابات لكلمة بُحَيْرَة يختار الطفل الصحيحة منها">
+             alt="جولة تمييز الشكل: شجرة أشكال الباء في الأعلى، وأربع كتابات للكلمة يختار الطفل الصحيحة منها">
       </li>
       <li class="step reveal">
         <div class="step-head"><span class="step-num">٢</span><h3>يركّب الكلمة بنفسه</h3></div>
         <p>يبني الكلمة حرفاً حرفاً على لوح التركيب: لكل حرف صفّ بأشكاله كلها، ويختار الطفل الشكل الذي يناسب موضعه — فيرى بعينه كيف يتغيّر الحرف حين يلتصق بما قبله وما بعده.</p>
         <img src="img/exercise-assemble.png" width="540" height="1080" loading="lazy"
-             alt="لوح تركيب الكلمة: كلمة نسب، وقد وضع الطفل شكلَي النون والسين، وتحتها صفوف الأشكال لكل حرف">
+             alt="لوح تركيب الكلمة: وضع الطفل شكلَي الحرفين الأولين، وتحتها صفوف الأشكال لكل حرف">
       </li>
       <li class="step reveal">
         <div class="step-head"><span class="step-num">٣</span><h3>يكتب بإصبعه</h3></div>
@@ -458,7 +517,7 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
         <div class="step-head"><span class="step-num">٤</span><h3>تمرين خاص للحروف الستة</h3></div>
         <p>الألف والدال والذال والراء والزاي والواو لا تتصل بما بعدها — قاعدة يخطئ فيها معظم الأطفال، فلها تمرين مستقل يثبّتها.</p>
         <img src="img/exercise-special.png" width="540" height="1080" loading="lazy"
-             alt="تمرين الحروف غير المتصلة: حرف الدال، والسؤال يذكّر أنها لا تتصل بما بعدها، وخياران لكلمة دُبّ أحدهما موصول خطأً">
+             alt="تمرين الحروف غير المتصلة: حرف الدال، والسؤال يذكّر أنها لا تتصل بما بعدها، وخياران للكلمة أحدهما موصول خطأً">
       </li>
     </ol>
 
@@ -483,6 +542,44 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
           <span>المتقن الدقيق</span><span>مئة نقطة</span><span class="chip-gold">بطل حروفي</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- رحلات الحروف -->
+<section class="journeys" id="journeys">
+  <div class="wrap jr-grid">
+    <div class="jr-text reveal">
+      <h2>رحلة مصوَّرة لكل حرف</h2>
+      <p>في كل درس يخرج الطفل في رحلة مصوَّرة لحرفه بين معالم البلاد العربية. عند كل وقفة يكمل كلمة بالشكل الصحيح للحرف، فتتابع الرحلة طريقها.</p>
+      <ul class="jr-list">
+        <li><strong>٢٨ رحلة</strong>، لكل حرف رحلته، وفي كل رحلة ست وقفات عند معالم حقيقية.</li>
+        <li><strong>اسم كل معلَم وبلده بالصوت</strong>: الأهرامات في مصر، وبابل في العراق، والبتراء في الأردن…</li>
+        <li><strong>بعد كل إجابة صحيحة</strong> يسمع الطفل مدحاً، ثم جملة مثال فيها الكلمة.</li>
+        <li><strong>جزء من الدرس نفسه</strong>: بعد الجولة الخامسة، وبعد العاشرة، وبعد تمرين الكتابة.</li>
+      </ul>
+      <div class="jr-places" aria-label="من البلاد في الرحلات">
+        <span>مصر</span><span>العراق</span><span>الأردن</span><span>لبنان</span><span>سوريا</span>
+        <span>فلسطين</span><span>السعودية</span><span>الخليج</span><span>الجزائر</span><span>ليبيا</span>
+        <span>السودان</span><span>موريتانيا</span><span>جيبوتي</span>
+      </div>
+    </div>
+    <div class="jr-shots">
+      <figure class="reveal">
+        <img src="img/journey-question.jpg" width="608" height="1080" loading="lazy"
+             alt="رحلة الباء عند بابل: كلمة ينقصها حرف الباء في الأعلى، وثلاثة أشكال للباء على أوراق يختار الطفل منها">
+        <figcaption>سؤال عند بابل</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img/journey-landmark.jpg" width="608" height="1080" loading="lazy"
+             alt="رحلة الباء عند البتراء، وفي الأعلى: هنا البتراء في الأردن">
+        <figcaption>هنا البتراء في الأردن</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img/journey-sentence.jpg" width="608" height="1080" loading="lazy"
+             alt="رحلة الباء عند قلعة بعلبك، وفي الأسفل جملة المثال بعد الإجابة الصحيحة">
+        <figcaption>جملة مثال بعد الإجابة</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -558,17 +655,40 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
 <!-- الاشتراك -->
 <section id="price">
   <div class="wrap">
-    <div class="price-box reveal">
+    <div class="price-box wide reveal">
       <span class="price-eyebrow">ابدأ مجاناً</span>
       <h2 class="price-title">حرفان مجاناً، بلا حساب وبلا دفع</h2>
       <p class="price-sub">الألف بكل تمارينه، والباء بكل أنواع التمارين في المستوى المبتدئ — يكفيان لتعرف إن كان التطبيق مناسباً لطفلك.</p>
-      <div class="price-divider"><span>ثم</span></div>
-      <p class="price-support">اشتراك شهري رمزي جداً لدعم تطوير التطبيق</p>
+      <div class="price-divider"><span>ثم شهر مجاني لكل الحروف</span></div>
+      <div class="trial">
+        <div><strong>على أندرويد</strong><span>سجّل بريدك في التطبيق فتُفتح كل الحروف شهراً كاملاً.</span></div>
+        <div><strong>على iPhone وiPad</strong><span>أول شهر من الاشتراك الشهري أو السنوي مجاني.</span></div>
+      </div>
+      <div class="price-divider"><span>ثم اختر ما يناسبك</span></div>
+      <div class="plans">
+        <div class="plan best">
+          <span class="plan-badge">الأفضل قيمة</span>
+          <span class="plan-name">شراء دائم</span>
+          <span class="plan-price"><bdi dir="ltr">14.99 €</bdi></span>
+          <span class="plan-unit">مرة واحدة، بلا تجديد</span>
+        </div>
+        <div class="plan">
+          <span class="plan-name">اشتراك سنوي</span>
+          <span class="plan-price"><bdi dir="ltr">9.99 €</bdi></span>
+          <span class="plan-unit">في السنة</span>
+        </div>
+        <div class="plan">
+          <span class="plan-name">اشتراك شهري</span>
+          <span class="plan-price"><bdi dir="ltr">2.99 €</bdi></span>
+          <span class="plan-unit">في الشهر</span>
+        </div>
+      </div>
+      <p class="price-fine">يعرض المتجر السعر بعملة بلدك.</p>
       <ul class="price-list">
-        <li><span class="tick">✓</span><span>الحروف الـ٢٨ كاملة بكل مواضعها</span></li>
+        <li><span class="tick">✓</span><span>الحروف الـ٢٨ كاملة بكل مواضعها، ورحلة كل حرف</span></li>
         <li><span class="tick">✓</span><span>المستويان المتوسط والمتقدّم لكل حرف</span></li>
-        <li><span class="tick">✓</span><span>يفتح كل شيء لكل أطفالك باشتراك واحد</span></li>
-        <li><span class="tick">✓</span><span>إلغاء في أي وقت من داخل التطبيق — وتبقى مشتركاً حتى نهاية الشهر المدفوع</span></li>
+        <li><span class="tick">✓</span><span>شراء واحد يفتح كل شيء لكل أطفالك</span></li>
+        <li><span class="tick">✓</span><span>الاشتراك يُلغى في أي وقت من داخل التطبيق، ويبقى فعّالاً حتى نهاية المدة المدفوعة</span></li>
       </ul>
       <a class="btn btn-primary is-live" href="#get" style="width:100%">حمّل وجرّب مجاناً</a>
       <span class="btn btn-soon is-soon" style="width:100%">متاح عند الإطلاق</span>
@@ -599,7 +719,16 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
       <summary>هل يمكن تجربته قبل الدفع؟</summary>
       <p>
         نعم. حرفان (ا، ب) مفتوحان مجاناً: الألف بكل تمارينه، والباء في المستوى المبتدئ —
-        يكفيان لتعرف إن كان التطبيق مناسباً لطفلك.
+        يكفيان لتعرف إن كان التطبيق مناسباً لطفلك. ثم شهر مجاني لكل الحروف: على أندرويد بتسجيل بريدك في التطبيق،
+        وعلى iPhone وiPad مع أول شهر من الاشتراك الشهري أو السنوي.
+      </p>
+    </details>
+    <details>
+      <summary>ما رحلات الحروف؟ وهل تحتاج إنترنت؟</summary>
+      <p>
+        لكل حرف رحلة مصوَّرة بست وقفات عند معالم من البلاد العربية، تأتي في أثناء الدرس نفسه.
+        تُنزَّل مقاطع رحلة الحرف مرة واحدة عند أول درس له وتُحفظ في الجهاز، فيبقى حجم التطبيق صغيراً؛
+        لذلك يلزم اتصال بالإنترنت أول مرة.
       </p>
     </details>
     <details>
@@ -618,8 +747,8 @@ footer{padding-block:var(--s12);border-top:1px solid var(--border);background:va
     <details>
       <summary>كيف ألغي الاشتراك؟</summary>
       <p>
-        من داخل التطبيق: «حسابي» ثم «إدارة / إلغاء الاشتراك». يبقى الاشتراك فعّالاً
-        حتى نهاية الشهر المدفوع ثم يتوقف تلقائياً دون أي خصم إضافي.
+        من داخل التطبيق: «حسابي» ثم «إدارة / إلغاء الاشتراك». يبقى الاشتراك الشهري أو السنوي فعّالاً
+        حتى نهاية المدة المدفوعة ثم يتوقف تلقائياً دون أي خصم إضافي. والشراء الدائم يُدفع مرة واحدة فلا اشتراك فيه يُلغى.
       </p>
     </details>
     <details>
