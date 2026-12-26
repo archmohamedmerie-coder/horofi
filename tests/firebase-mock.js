@@ -60,7 +60,11 @@
         store[path] = (opts && opts.merge) ? Object.assign({}, store[path] || {}, data) : Object.assign({}, data);
         notify(path);
       },
-      async update(data) { store[path] = Object.assign({}, store[path] || {}, data); notify(path); },
+      async update(data) {
+        const d = Object.assign({}, store[path] || {}, data);
+        Object.keys(d).forEach(k => { if (d[k] === '__delete__') delete d[k]; });
+        store[path] = d; notify(path);
+      },
       async delete() { delete store[path]; notify(path); },
       onSnapshot(cb) {
         (snapListeners[path] = snapListeners[path] || []).push(cb);
@@ -76,7 +80,7 @@
   const authFn = () => auth;
   authFn.EmailAuthProvider = { credential: (email, password) => ({ email, password }) };
   const fsFn = () => db;
-  fsFn.FieldValue = { serverTimestamp: () => '__server_ts__' };
+  fsFn.FieldValue = { serverTimestamp: () => '__server_ts__', delete: () => '__delete__' };
 
   /* دوال الخادم (httpsCallable): تُسجَّل كل الاستدعاءات، والردّ الافتراضي { data: {} } كما كان.
      الاختبار يستطيع تحديد ردّ دالة بعينها عبر __fb.callables[name] = async (data) => ({ data: ... }) */

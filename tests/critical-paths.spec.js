@@ -304,6 +304,18 @@ async function openNative(page, platform, seed) {
       // يحاكي Google بعد أن يُكمل وليّ الأمر الدفع أو يلغيه
       finish(result, token) { if (token) sub.owned[sub.lastPurchase] = token; (listeners['ANDROID-PURCHASE-RESPONSE'] || []).forEach((cb) => cb(result)); },
     };
+    // يحاكي @capacitor/local-notifications: المعرّف نفسه يستبدل الموعد، والجدولة بلا إذن تُرفض
+    const ln = {
+      display: 'prompt', answer: 'granted', fail: false, requests: 0, schedules: 0, pending: {},
+      async checkPermissions() { return { display: ln.display }; },
+      async requestPermissions() { ln.requests++; if (ln.display === 'prompt') ln.display = ln.answer; return { display: ln.display }; },
+      async schedule(o) {
+        if (ln.fail || ln.display !== 'granted') throw new Error('Notifications not enabled on this device');
+        ln.schedules++; o.notifications.forEach((n) => { ln.pending[n.id] = n; });
+      },
+      async cancel(o) { o.notifications.forEach((n) => { delete ln.pending[n.id]; }); },
+    };
+    window.__ln = ln;
     window.__sub = sub;
     window.__opened = [];
     window.__alerts = [];
@@ -315,6 +327,7 @@ async function openNative(page, platform, seed) {
         App: { addListener: () => {}, exitApp: () => {}, getInfo: async () => ({ build: '999' }) },
         Browser: { open: (o) => { window.__opened.push(o.url); } },
         Subscriptions: sub,
+        LocalNotifications: ln,
       },
     };
   }, platform);
@@ -772,8 +785,9 @@ test('21) حذف الحساب: دخول قديم لا يحذف شيئاً؛ حد
   await login('guest_old', 600, { isAnonymous: true, email: null, failDelete: true });
   await waitForScreen(page, 'onboarding');
   await page.evaluate(() => skipOnboarding());
-  await page.waitForTimeout(2300); // تكتمل المزامنة السحابية فيوجد المستند
-  expect(await docExists('guest_old')).toBe(true);
+  await page.waitForTimeout(2300); // مهلة المزامنة 2000ms
+  expect(await docExists('guest_old')).toBe(false); // بيانات الضيف لا تُرفع
+  await page.evaluate(() => window.__fb.serverWrite('users/guest_old', { lifetime: true })); // مستند الشراء يكتبه الخادم
   await page.evaluate(() => deleteAccount());
   await waitForScreen(page, 'login');
   expect(await docExists('guest_old')).toBe(false);
@@ -1066,6 +1080,13 @@ test('30) عدّاد النجوم في اللعبة يعرض نقاط الطفل
   expect(await page.evaluate(() => document.querySelector('#pointsBar .pts-val').textContent)).toBe('37');
 });
 
+// إطار الرحلة: عنصر iframe يظهر قبل أن يُفتح عنوانه، فالبحث عنه فوراً كان يرجع undefined تحت الحمل
+async function journeyFrame(page, urlPart = 'journey.html') {
+  const find = () => page.frames().find((f) => f.url().includes(urlPart));
+  await expect.poll(() => !!find(), { timeout: 15000 }).toBe(true);
+  return find();
+}
+
 /* ─────────────────────────────────────────────────────────────
    31) رحلة الحرف (مفعّلة افتراضياً؛ ?journeys=0 يوقفها للتطوير)
    الخطأ الذي يمنعه: أن يغيّر المفتاح الدرس العادي، أو أن تتخطّى الرحلة جزءاً، أو أن تكرّر
@@ -1091,7 +1112,7 @@ test('31) رحلة الحرف: موقوفة الدرس 15 جولة بلا رحل
     await page.waitForSelector('#journeyOverlay iframe');
     const src = await page.evaluate(() => document.querySelector('#journeyOverlay iframe').src);
     expect(decodeURIComponent(src)).toContain(`journey.html?l=ب&ch=${part}&lv=beginner&embed=1`);
-    const fr = page.frames().find((f) => f.url().includes('journey.html'));
+    const fr = await journeyFrame(page);
     await fr.waitForFunction(() => !!document.querySelector('#start h1') && document.querySelectorAll('video').length === 3, null, { timeout: 15000 });
     expect(await fr.evaluate(() => document.querySelector('#start h1').textContent)).toContain(`الجزء ${part}`);
     const plan = await fr.evaluate(() => JSON.parse(localStorage.getItem('horofi_journey_plan_ب_beginner')));
@@ -1128,7 +1149,7 @@ test('31) رحلة الحرف: موقوفة الدرس 15 جولة بلا رحل
   await page.click('#journeyReplayBtn');
   await page.waitForSelector('#journeyOverlay iframe');
   expect(decodeURIComponent(await page.evaluate(() => document.querySelector('#journeyOverlay iframe').src))).toContain('journey.html?l=ب&ch=0&lv=beginner&embed=1');
-  const fr = page.frames().find((f) => f.url().includes('ch=0'));
+  const fr = await journeyFrame(page, 'ch=0');
   await fr.waitForFunction(() => !!document.querySelector('#start button') && document.querySelectorAll('video').length === 3, null, { timeout: 15000 });
   expect(await fr.evaluate(() => [document.querySelector('#start p').textContent, document.querySelector('#start button').textContent])).toEqual(['نعيد الرحلة كاملة!', 'انطلق ←']);
 
@@ -1161,7 +1182,7 @@ test('32) رحلة الألف (غير متصل): موقوفة 15 جولة؛ اف
   for (let i = 0; i < 5; i++) { await answerRound(page, true); await nextBtn(page); }
   await page.waitForSelector('#journeyOverlay iframe');
   expect(decodeURIComponent(await page.evaluate(() => document.querySelector('#journeyOverlay iframe').src))).toContain('journey.html?l=ا&ch=1');
-  const fr = page.frames().find((f) => f.url().includes('journey.html'));
+  const fr = await journeyFrame(page);
   await fr.waitForFunction(() => !!document.querySelector('#start button') && document.querySelectorAll('video').length === 3, null, { timeout: 15000 });
   expect(await fr.evaluate(() => document.querySelector('#start h1').textContent)).toContain('الجزء 1');
   // الجزء الأول: محطتان، في كل منهما سؤال واحد بلوحتين عليهما كلمتان مختلفتان
@@ -1208,3 +1229,461 @@ test('33) رحلات الحروف الـ16 المعادة: الأجزاء الث
     }
   }
 });
+
+/* ─────────────────────────────────────────────────────────────
+   34–38) سجلّ الجلسات ch.log — مصدر تقرير الأهل (25.12.2026)
+   ───────────────────────────────────────────────────────────── */
+/* eslint-disable no-undef */
+const logOf = (page) => page.evaluate(() => JSON.parse(JSON.stringify(activeChild().log || [])));
+// ساعة الصفحة: تقديمها يحاكي مرور الوقت بلا انتظار
+const skipTime = (page, ms) => page.evaluate((add) => {
+  if (!window.__realNow) { window.__realNow = Date.now.bind(Date); window.__skew = 0; Date.now = () => window.__realNow() + window.__skew; }
+  window.__skew += add;
+}, ms);
+const MIN = 60 * 1000;
+const waitNext = (page) => page.waitForFunction(() => {
+  if (document.getElementById('badgePopup').classList.contains('show')) closeBadgePopup();
+  return !!document.querySelector('#gbody .btn-next.show');
+}, null, { timeout: 15000 });
+// يجيب جولات الكتابة كلها؛ أول تركيب خطأ مرتين، والثاني من المحاولة الثانية، والباقي من الأولى
+async function finishWriting(page) {
+  await page.evaluate(() => { window._hasTracedAllCells = () => true; });
+  const seen = { trace: 0, assemble: 0 };
+  while (await page.evaluate(() => WRI < WROUNDS.length)) {
+    if (await page.evaluate(() => WROUNDS[WRI].kind) === 'assemble') {
+      const n = seen.assemble++;
+      await page.evaluate(async (wrongs) => {
+        const right = () => _assembleExpected(WROUNDS[WRI].letters).slice();
+        for (let i = 0; i < wrongs; i++) { _aSelected = []; await evaluateAssembleAnswer(); }
+        if (wrongs < 2) { _aSelected = right(); await evaluateAssembleAnswer(); }
+      }, n === 0 ? 2 : n === 1 ? 1 : 0);
+    } else { seen.trace++; await page.evaluate(() => evaluateTraceAnswer()); }
+    await waitNext(page); await nextBtn(page);
+  }
+  await page.waitForFunction(() => { // شارات الكتابة تظهر قبل شاشة النتيجة
+    if (document.getElementById('badgePopup').classList.contains('show')) closeBadgePopup();
+    return document.querySelector('.screen.active').id === 'done';
+  });
+  return seen;
+}
+
+test('34) سجلّ درس متصل كامل: كل إجابة مرة واحدة، والتتبّع منفصل، وشكل الخطأ وكلمته، ولا يُرفع إلى السحابة', async ({ page }) => {
+  await openWithChild(page);
+  await openLevel(page, 'beginner');
+  expect(await logOf(page)).toEqual([]); // فتح الدرس وحده ليس جلسة
+  const wrong = await page.evaluate(() => ({ word: ROUNDS[0].letters.join(''), form: ROUNDS[0].correctForm }));
+  const total = await page.evaluate(() => ROUNDS.length);
+  for (let i = 0; i < total; i++) { await answerRound(page, i !== 0); await nextBtn(page); }
+  await waitForScreen(page, 'done');
+  expect((await logOf(page))[0].e).toBeUndefined(); // بقيت الكتابة
+  await page.evaluate(() => startWritingStage());
+  const seen = await finishWriting(page);
+  expect(seen.assemble).toBeGreaterThan(1);
+
+  const log = await logOf(page);
+  expect(log).toHaveLength(1);
+  const s = log[0];
+  expect(s).toMatchObject({ c: 'ب', m: 'connecting', v: 'beginner', e: 'done', j: 0, w: seen.trace });
+  expect(s.r).toEqual([total - 1, 1]);
+  expect(s.a).toEqual([seen.assemble - 2, 1, 1]);
+  expect(Object.values(s.x).reduce((a, b) => a + b, 0)).toBe(2);
+  expect(s.x[wrong.word]).toBeGreaterThan(0);
+  expect(Object.keys(s.f)).toHaveLength(1);
+  expect(Object.keys(s.f)[0]).toMatch(new RegExp(`^${wrong.form}>(ini|med|fin|iso)$`));
+
+  await page.waitForTimeout(2300); // مهلة المزامنة 2000ms
+  const cloud = await page.evaluate((p) => window.__fb.store[p].childrenData[0], `users/${UID}`);
+  expect(cloud.name).toBe('سارة'); // المزامنة تمّت
+  expect('log' in cloud).toBe(false);
+  // الدخول التالي يدمج نسخة السحابة (بلا سجلّ) ولا يُضيّع سجلّ الجهاز
+  await page.evaluate(() => pullChildrenFromCloud());
+  expect(await logOf(page)).toHaveLength(1);
+});
+
+/* الضيف: اسم الطفل وتقدّمه لا يصلان الخادم، وما رفعه إصدار سابق يُنقل إلى الجهاز ثم يُحذف منه */
+test('48) الضيف: بياناته على الجهاز وحده، والقديمة تُنقل ثم تُحذف من الخادم، وتُرفع بعد التسجيل فقط', async ({ page }) => {
+  const P = 'users/anon_9', store = () => page.evaluate((p) => window.__fb.store[p], P);
+  await openApp(page, { seed: { horofiChildren_anon_9: [child({ progress: ['ا'], log: [{ id: 's1', t: 1, u: 1, r: [1, 0], a: [0, 0, 0] }] })] } });
+  await page.evaluate(([p, d]) => window.__fb.serverWrite(p, d), [P, { childrenData: [child({ progress: ['ب'] }), child({ id: 'c2', name: 'عمر' }), child({ id: 'c3' })], deletedChildIds: ['c3'], platform: 'android', childrenUpdatedAt: 'x', lifetime: true }]);
+  // فشل الحفظ المحلي ⇒ لا حذف من الخادم
+  await page.evaluate(() => { window.__set = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error('QuotaExceededError'); }; });
+  await signInAs(page, { uid: 'anon_9', isAnonymous: true }, 'home');
+  expect((await store()).childrenData).toHaveLength(3);
+  await page.evaluate(() => { Storage.prototype.setItem = window.__set; });
+
+  await signInAs(page, { uid: 'anon_9', isAnonymous: true }, 'home');
+  await expect.poll(store).toEqual({ lifetime: true }); // الشراء باقٍ وحده
+  const kids = await page.evaluate(() => CHILDREN.map((c) => [c.id, [...c.progress].sort(), (c.log || []).length]));
+  expect(kids).toEqual([['c1', ['ا', 'ب'], 1], ['c2', ['ب', 'ت'], 0]]);
+
+  await page.evaluate(() => saveProgress());
+  await page.waitForTimeout(2300); // مهلة المزامنة 2000ms
+  expect(await store()).toEqual({ lifetime: true });
+
+  await page.evaluate(() => {
+    upgradeGuestAccount();
+    document.getElementById('regEmail').value = 'parent@example.com';
+    document.getElementById('regPass').value = document.getElementById('regConfirm').value = 'Strong#Pass1';
+    doRegister();
+  });
+  await expect.poll(async () => (await store()).childrenData?.map((c) => [c.id, 'log' in c]), { timeout: 6000 }).toEqual([['c1', false], ['c2', false]]);
+});
+
+test('35) الاستئناف القريب نفس الجلسة، وبعد 30 دقيقة أو «من البداية» جلسة جديدة، والتوقف لا يُحسب لعباً', async ({ page }) => {
+  await openWithChild(page);
+  await skipTime(page, 0);
+  await openLevel(page, 'beginner');
+  await answerRound(page); await nextBtn(page);
+  await back(page); await skipTime(page, 10 * MIN);
+  await openLevel(page, 'beginner');
+  await answerRound(page); await nextBtn(page);
+  let log = await logOf(page);
+  expect(log).toHaveLength(1);
+  expect(log[0].r).toEqual([2, 0]);
+  expect(log[0].d).toBeLessThan(MIN); // الدقائق العشر خارج الدرس لا تُحسب
+
+  await skipTime(page, 10 * MIN); // الشاشة مفتوحة والطفل غائب: 3 دقائق كحدّ أقصى
+  await answerRound(page); await nextBtn(page);
+  log = await logOf(page);
+  expect(log).toHaveLength(1);
+  expect(log[0].d).toBeGreaterThanOrEqual(3 * MIN);
+  expect(log[0].d).toBeLessThan(4 * MIN);
+
+  await back(page); await skipTime(page, 31 * MIN);
+  await openLevel(page, 'beginner');
+  await answerRound(page); await nextBtn(page);
+  log = await logOf(page);
+  expect(log.map((s) => s.r[0])).toEqual([3, 1]);
+
+  await back(page);
+  await openLevel(page, 'beginner', true); // من البداية
+  await answerRound(page, false);
+  log = await logOf(page);
+  expect(log.map((s) => s.r)).toEqual([[3, 0], [1, 0], [0, 1]]);
+  expect(new Set(log.map((s) => s.id)).size).toBe(3);
+});
+
+test('36) الحرف غير المتصل و«الكتابة فقط» ونفاد القلوب: كلها في السجلّ، وكلٌّ للطفل النشط', async ({ page }) => {
+  await openWithChild(page, [child({ progress: [] }), child({ id: 'c2', name: 'عمر', progress: [] })]);
+  await page.evaluate(() => startNonConnectingLetter(NONCONNECTING_LETTERS.find((l) => l.char === 'د')));
+  for (let i = 0; i < 3; i++) { await answerRound(page, false); await nextBtn(page); }
+  await waitForScreen(page, 'done');
+  let log = await logOf(page);
+  expect(log).toHaveLength(1);
+  expect(log[0]).toMatchObject({ c: 'د', m: 'nonconnecting', r: [0, 3], j: 3, f: {}, e: 'hearts' });
+  expect('v' in log[0]).toBe(false);
+
+  await page.evaluate(() => { switchChild('c2'); window._hasTracedAllCells = () => true; startWritingOnly(CONNECTING_LETTERS[0]); });
+  await page.evaluate(() => evaluateTraceAnswer());
+  log = await logOf(page);
+  expect(log).toHaveLength(1);
+  expect(log[0]).toMatchObject({ c: 'ب', m: 'writing', r: [0, 0], w: 1 });
+  expect(await page.evaluate(() => CHILDREN.find((c) => c.id === 'c1').log.length)).toBe(1);
+});
+
+test('37) دمج السجلّ: جلسات الجهازين تُجمع، والنسخة القديمة لا تُضيّعها، والأكمل يفوز، والنتيجة لا تتبع ترتيب الدمج', async ({ page }) => {
+  await openWithChild(page);
+  const r = await page.evaluate(() => {
+    const mk = (n, d) => Array.from({ length: n }, (_, i) => ({ id: d + i, t: 1000 + i, u: 1, r: [8, 2], a: [0, 0, 0], w: 0 }));
+    const ch = (log, lp) => ({ id: 'c1', progress: [], stats: { lastPlayed: lp }, ...(log ? { log } : {}) });
+    const ids = (c) => (c.log || []).map((s) => s.id).join();
+    const part = { id: 'z', t: 1, r: [3, 0], a: [0, 0, 0], w: 0 }, full = { id: 'z', t: 1, r: [7, 1], a: [0, 0, 0], w: 0 };
+    const A = ch(mk(100, 'a'), 1), B = ch(mk(100, 'b'), 2);
+    const AB = mergeChild(A, B);
+    return {
+      two: mergeChild(ch(mk(10, 'a'), 1), ch(mk(8, 'b'), 2)).log.length,
+      afterOldApp: mergeChild(ch(mk(10, 'a'), 1), ch(mk(5, 'a'), 9)).log.length, // السحابة أنقصتها نسخة قديمة
+      cloudWithout: mergeChild(ch(mk(4, 'a'), 1), ch(null, 9)).log.length,
+      none: 'log' in mergeChild(ch(null, 1), ch(null, 2)),
+      corrupt: mergeChild(ch(mk(2, 'a'), 1), ch({ 0: 'x' }, 9)).log.length,
+      fuller: [mergeChild(ch([part], 1), ch([full], 2)).log, mergeChild(ch([full], 1), ch([part], 2)).log].map((l) => l.map((s) => s.r[0])),
+      cap: AB.log.length, sameOrder: ids(AB) === ids(mergeChild(B, A)), stable: ids(AB) === ids(mergeChild(AB, A)),
+    };
+  });
+  expect(r).toEqual({ two: 18, afterOldApp: 10, cloudWithout: 4, none: false, corrupt: 2, fuller: [[7], [7]], cap: 120, sameOrder: true, stable: true });
+});
+
+test('38) ساعة جهاز متقدمة سنتين لا تمحو السجلّ، والسجلّ لا يتجاوز 120، وفشل الحفظ المحلي يُسجَّل', async ({ page }) => {
+  const old = (n) => Array.from({ length: n }, (_, i) => ({ id: 'o' + i, t: 1700000000000 + i, u: 1700000000000 + i, d: 1, c: 'ت', m: 'connecting', v: 'beginner', r: [1, 0], a: [0, 0, 0], w: 0, x: {}, f: {}, j: 0, e: 'done' }));
+  await openWithChild(page, [child({ progress: [], log: old(119) })]);
+  await skipTime(page, 730 * 24 * 60 * MIN);
+  await openLevel(page, 'beginner');
+  await answerRound(page);
+  expect(await logOf(page)).toHaveLength(120);
+  await skipTime(page, -730 * 24 * 60 * MIN); // عادت الساعة صحيحة
+  await openLevel(page, 'beginner', true);
+  await answerRound(page);
+  const log = await logOf(page);
+  expect(log).toHaveLength(120);
+  expect(log.filter((s) => s.c === 'ب')).toHaveLength(2);
+  expect(log.filter((s) => s.c === 'ت').map((s) => s.id)).toEqual(old(119).slice(1).map((s) => s.id)); // الأقدم وحدها خرجت
+
+  const warns = []; page.on('console', (m) => { if (m.type() === 'warning') warns.push(m.text()); });
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('QuotaExceededError'); }; saveChildren(); });
+  await expect.poll(() => warns.some((w) => /local save failed/.test(w))).toBe(true);
+});
+
+/* ─────────────────────────────────────────────────────────────
+   39–43) تقرير الأهل من ch.log، و«شاراتي»، وبطاقة الرئيسية (25.12.2026)
+   ───────────────────────────────────────────────────────────── */
+const DAY = 24 * 60 * MIN;
+// جلسة مكتملة قبل عدد من الأيام؛ over يغيّر ما يلزم
+let sesN = 0;
+const ses = (daysAgo, over = {}) => { const t = Date.now() - daysAgo * DAY; return { id: 's' + (sesN++), t, u: t, d: 2 * MIN, c: 'ب', m: 'connecting', v: 'beginner', r: [0, 0], a: [0, 0, 0], w: 0, x: {}, f: {}, j: 0, e: 'done', ...over }; };
+const openReport = async (page) => { await page.evaluate(() => openParentReport()); await solveGate(page); await waitForScreen(page, 'parent'); return page.evaluate(() => document.getElementById('parentReport').innerText.replace(/\s+/g, ' ')); };
+const cardShown = (page) => page.evaluate(() => { const c = document.getElementById('reportCard'); return c.offsetParent ? c.innerText.replace(/\s+/g, ' ') : null; });
+
+test('39) التقرير خلف البوابة: إجابة خاطئة أو إلغاء لا يفتحانه، و«شاراتي» بلا بوابة وبلا أرقام التقرير', async ({ page }) => {
+  await openWithChild(page, [child({ progress: ['ب'], stats: { rewardsVersion: 2, earnedBadges: ['first_correct'] }, log: [ses(0, { r: [9, 1] })] })]);
+  await page.click('text=📊 تقرير الأهل');
+  expect((await state(page)).screen).toBe('home');
+  expect(await page.evaluate(() => document.getElementById('parentReport').innerHTML)).toBe('');
+  await page.evaluate(() => { document.getElementById('pgInput').value = String(PG_ANSWER + 1); pgConfirm(); });
+  expect((await state(page)).screen).toBe('home');
+  await page.evaluate(() => pgCancel());
+  expect((await state(page)).screen).toBe('home');
+  expect(await cardShown(page)).toContain('تقرير سارة جاهز'); // لم يُفتح، فالبطاقة باقية
+  // ظاهرة بلا تمرير على أصغر هاتف، ولا تدفع زر «نبدأ التعلم» إلى أسفل
+  await page.setViewportSize({ width: 320, height: 568 });
+  const pos = await page.evaluate(() => {
+    const y = (s) => document.querySelector(s).getBoundingClientRect();
+    window.scrollTo(0, 0); // نقر زر التقرير مرّر الصفحة
+    const out = { cardBottom: y('#reportCard').bottom, push: -Infinity };
+    const card = document.getElementById('reportCard'), html = card.innerHTML, swarm = document.getElementById('wordSwarm');
+    for (let i = 0; i < 50; i++){ // ترتيب الكلمات عشوائي، فيتغيّر ما يوفّره إخفاء بعضها
+      delete swarm.dataset.built; buildWordSwarm();
+      const start = y('#home > .btn').top;
+      card.innerHTML = ''; card.style.display = 'none';
+      out.push = Math.max(out.push, start - y('#home > .btn').top);
+      card.innerHTML = html; card.style.display = '';
+    }
+    return out;
+  });
+  expect(pos.cardBottom).toBeGreaterThan(0);
+  expect(pos.cardBottom).toBeLessThanOrEqual(568);
+  expect(pos.push).toBeLessThanOrEqual(0);
+
+  await page.click('text=🏅 شاراتي');
+  await waitForScreen(page, 'badges');
+  expect(await page.evaluate(() => document.getElementById('pgOverlay').style.display)).toBe('none');
+  const b = await page.evaluate(() => ({ earned: document.querySelectorAll('#badgesBody .badge-item.earned').length, text: document.getElementById('badgesBody').innerText }));
+  expect(b.earned).toBe(1);
+  expect(b.text).not.toContain('الدقّة');
+  await page.evaluate(() => handleHardwareBack());
+  await waitForScreen(page, 'home');
+});
+
+test('40) أرقام الأسبوع: الأيام والدقائق والتمارين والدقة بلا تتبّع، والقديم والمستقبلي خارجها', async ({ page }) => {
+  await openWithChild(page, [child({ progress: ['ب', 'ت'], log: [
+    ses(0, { r: [7, 2], w: 8, x: { باب: 1, كتاب: 1 }, f: { 'fin>med': 2 } }),
+    ses(0, { a: [3, 1, 1], w: 4, x: { كتاب: 1 }, e: undefined }),
+    ses(6, { r: [4, 2], x: { كتاب: 1, لبن: 1 }, f: { 'fin>ini': 1, 'med>fin': 1 }, d: 5 * MIN }),
+    ses(8, { r: [0, 9], x: { قديمة: 9 }, f: { 'ini>iso': 9 } }),
+    ses(-3, { r: [0, 9], x: { مستقبل: 9 } }),
+  ].map((s) => JSON.parse(JSON.stringify(s))) })]);
+  const W = await page.evaluate(() => _weekSummary(activeChild()));
+  expect(W).toMatchObject({ sessions: 3, days: 2, minutes: 9, accuracy: 75, form: { need: 'fin', n: 3, picked: 'med' }, letter: { c: 'ب', n: 5 } }); // 15 من 20
+  expect(W.words).toHaveLength(3);
+  expect(W.words[0]).toEqual(['كتاب', 3]);
+  const t = await openReport(page);
+  expect(t).toContain('75%');
+  expect(t).toContain('نهاية الكلمة (3 أخطاء)، ويُختار بدلاً منه غالباً: وسط الكلمة');
+  expect(t).toContain('2/28 حروف أُنجزت');
+  expect(t).not.toMatch(/قديمة|مستقبل|أُتقنت|أتقن/);
+});
+
+test('41) الحدود: أقل من 10 إجابات بلا دقة، وخطأ واحد ليس نمطاً، وطفل بلا سجلّ، وسجلّ تالف، واسم بوسوم', async ({ page }) => {
+  await openWithChild(page, [
+    child({ progress: [], log: [ses(1, { r: [8, 1], x: { '<img src=x>': 1 }, f: { 'fin>med': 1 } })] }),
+    child({ id: 'c2', name: '<b id="evil">عمر</b>', progress: [], stats: { rewardsVersion: 2 } }),
+    child({ id: 'c3', name: '', progress: [], log: { 0: 'x' } }),
+    child({ id: 'c4', name: 'ليث', progress: [], log: [ses(0, { c: 'ا', m: 'special', v: undefined, r: [10, 3], j: 3, x: { نجاح: 3 } })].map((s) => JSON.parse(JSON.stringify(s))) }),
+  ]);
+  const t = await openReport(page);
+  expect(t).toContain('تظهر الدقّة بعد 10 إجابات');
+  expect(t).not.toContain('أكثر شكل');
+  expect(t.match(/لا تمارين مسجّلة/g)).toHaveLength(2);
+  expect(t).toContain('وصل الحرف وفصله مع ا (3 أخطاء)');
+  expect(await page.evaluate(() => [document.querySelectorAll('#evil, #parentReport img').length, document.querySelectorAll('#parentReport .pr-child').length])).toEqual([0, 4]);
+});
+
+test('42) الحرف المقترح: غير مقفل دائماً، والمراجعة تُلغى بدرس كامل بلا خطأ، ومعه نشاطه المنزلي وحده', async ({ page }) => {
+  await openWithChild(page);
+  const r = await page.evaluate((S) => {
+    const L = (c, wrong, i) => ({ ...S, id: c + i, t: Date.now() - 1000 + i, c, r: [15 - wrong, wrong] });
+    const pick = (progress, log) => { const x = _weekSummary({ progress, log }).letter; return x && x.c + x.n; };
+    const out = {
+      lockedErrors: pick([], [L('ت', 5, 1)]),            // ت مقفل ⇒ لا يُقترح رغم أخطائه
+      review: pick(['ا', 'ب'], [L('ب', 3, 1)]),
+      cleared: pick(['ا', 'ب'], [L('ب', 3, 1), L('ب', 0, 2)]),
+      otherLevel: pick(['ا', 'ب'], [{ ...L('ب', 3, 1), v: 'advanced' }, L('ب', 0, 2)]), // نظيف في مبتدئ لا يمحو أخطاء متقدّم
+      next: pick(['ا'], []),
+      allFreeDone: pick(['ا', 'ب'], []),
+    };
+    isSubscribed = true;
+    out.subscribed = pick(['ا', 'ب'], [L('ت', 5, 1)]); out.subscribedNext = pick(['ا', 'ب'], []);
+    return out;
+  }, ses(0));
+  expect(r).toEqual({ lockedErrors: 'ا0', review: 'ب3', cleared: null, otherLevel: 'ب3', next: 'ب0', allFreeDone: null, subscribed: 'ت5', subscribedNext: 'ت0' });
+  // النشاط المنزلي: نشاط الحرف المقترح وحده، ولكل حرف نشاط، وبلا حرف مقترح لا نشاط
+  const acts = await page.evaluate(() => ({ keys: Object.keys(HOME_ACTIVITIES), order: ALPHABET_ORDER, full: Object.values(HOME_ACTIVITIES).every((a) => a.length === 2 && a[0] && a[1]) }));
+  expect(acts.keys).toEqual(acts.order);
+  expect(acts.full).toBe(true);
+  const shown = await page.evaluate(() => {
+    isSubscribed = false;
+    const text = (progress) => { activeChild().progress = progress; activeChild().log = []; buildParentReport(); return document.getElementById('parentReport').textContent; };
+    return { ba: text(['ا']), none: text(['ا', 'ب']), title: HOME_ACTIVITIES['ب'] };
+  });
+  expect(shown.ba).toContain('نشاط منزلي: ' + shown.title[0] + shown.title[1]);
+  expect(shown.ba.match(/نشاط منزلي/g)).toHaveLength(1);
+  expect(shown.none).not.toContain('نشاط منزلي');
+});
+
+test('43) البطاقة: تظهر بعد درس فعلي، وتختفي بفتح التقرير وتبقى مخفية بعد إعادة الدخول، وتعود بدرس جديد أو جلسة من جهاز آخر', async ({ page }) => {
+  await openWithChild(page, [child({ progress: [] }), child({ id: 'c2', name: 'عمر', progress: [] })]);
+  expect(await cardShown(page)).toBeNull();
+  const fail = async () => { // نفاد القلوب ينهي الدرس
+    await page.evaluate(() => startNonConnectingLetter(NONCONNECTING_LETTERS.find((l) => l.char === 'ا'), true));
+    for (let i = 0; i < 3; i++) { await answerRound(page, false); await nextBtn(page); }
+    await waitForScreen(page, 'done');
+    await page.evaluate(() => nav('home'));
+  };
+  await fail();
+  expect(await cardShown(page)).toContain('تقرير سارة جاهز');
+  await page.click('#reportCard'); await solveGate(page); await waitForScreen(page, 'parent');
+  await page.evaluate(() => nav('home'));
+  expect(await cardShown(page)).toBeNull();
+
+  await signInAs(page, null, 'login');
+  await signInAs(page, { uid: UID, email: 'a@x.y' }, 'home');
+  expect(await cardShown(page)).toBeNull();
+
+  await fail();
+  expect(await cardShown(page)).toContain('تقرير سارة جاهز');
+  // قيمة تالفة محفوظة لا تُعطّل الرئيسية، والخروج لا يترك اسم الطفل في البطاقة
+  expect(await page.evaluate(() => { localStorage.setItem(_chKey('horofiReportSeen'), '{"a":1}'); buildHome(); return document.getElementById('reportCard').innerText; })).toContain('سارة');
+  await page.evaluate(() => logoutUser()); await waitForScreen(page, 'login');
+  expect(await page.evaluate(() => document.getElementById('reportCard').innerHTML)).toBe('');
+  await signInAs(page, { uid: UID, email: 'a@x.y' }, 'home');
+  await page.evaluate((s) => { CHILDREN.find((c) => c.id === 'c2').log = [s]; buildHome(); }, ses(0));
+  expect(await cardShown(page)).toContain('تقرير أطفالك جاهز');
+  // درس لم يكتمل لا يُظهرها
+  await openReport(page);
+  await page.evaluate(() => startNonConnectingLetter(NONCONNECTING_LETTERS.find((l) => l.char === 'ا'), true));
+  await answerRound(page); await page.evaluate(() => { gameBack(); nav('home'); });
+  expect(await cardShown(page)).toBeNull();
+});
+
+/* ─────────────────────────────────────────────────────────────
+   44–47) تذكير الأهل: إشعار من الجهاز بعد 3 و7 و14 يوماً بلا لعب (25.12.2026)
+   ───────────────────────────────────────────────────────────── */
+async function nativeWithChild(page, platform, at) {
+  if (at) await page.clock.setFixedTime(at);
+  await openNative(page, platform, { [`horofiChildren_${UID}`]: [child({ progress: [] })], [`horofiActiveChild_${UID}`]: 'c1', horofi_journeys: '0' });
+  await signInAs(page, { uid: UID, email: 'a@x.y' }, 'home');
+  await page.evaluate(() => { soundEnabled = false; });
+}
+const reminderBox = (page) => page.evaluate(() => document.getElementById('reminderBox').innerText.replace(/\s+/g, ' ').trim());
+const reminderFlag = (page) => page.evaluate(() => localStorage.getItem('horofiReminder'));
+// المواعيد المجدولة بالتوقيت المحلي؛ التاريخ المرسل نصاً يظهر هنا NOT-A-DATE (في iOS يُطلق الإشعار فوراً)
+const reminders = (page) => page.evaluate(() => Object.values(window.__ln.pending).map((n) => {
+  const d = n.schedule.at, p = (x) => String(x).padStart(2, '0');
+  return d instanceof Date ? `${n.id}: ${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}` : 'NOT-A-DATE';
+}));
+const enableReminder = async (page) => { await openReport(page); await page.click('#reminderBox button'); await page.waitForSelector('text=أوقف التذكير'); };
+const playOne = async (page) => { await page.evaluate(() => startNonConnectingLetter(NONCONNECTING_LETTERS.find((l) => l.char === 'ا'), true)); await answerRound(page); };
+
+for (const platform of ['android', 'ios']) {
+  test(`44) التذكير (${platform}): الإذن لا يُطلب إلا بزرّه خلف البوابة، ثلاثة مواعيد الساعة 17:00، ونص بلا اسم الطفل`, async ({ page }) => {
+    // بعد 7 و14 يوماً يكون التوقيت الصيفي في أوروبا قد بدأ (28.03.2027): الموعد يبقى 17:00 محلياً
+    await nativeWithChild(page, platform, new Date(2027, 2, 24, 21, 30));
+    await playOne(page);
+    await page.evaluate(() => { gameBack(); nav('home'); });
+    expect(await reminderBox(page)).toBe('');
+    await openReport(page);
+    expect(await reminderBox(page)).toContain('فعّل التذكير');
+    expect(await page.evaluate(() => [window.__ln.requests, window.__ln.schedules])).toEqual([0, 0]);
+
+    await page.click('#reminderBox button');
+    await page.waitForSelector('text=أوقف التذكير');
+    expect(await reminderBox(page)).toContain('(مفعّل)');
+    expect(await reminders(page)).toEqual(['3: 2027-03-27 17:00', '7: 2027-03-31 17:00', '14: 2027-04-07 17:00']);
+    const sent = await page.evaluate(() => Object.values(window.__ln.pending).map((n) => ({ text: n.title + ' ' + n.body, idle: n.schedule.allowWhileIdle })));
+    for (const n of sent) { expect(n.idle).toBe(true); expect(n.text.trim()).not.toBe(''); expect(n.text).not.toContain('سارة'); }
+  });
+}
+
+test('45) التذكير: كل تمرين جديد يؤجّل المواعيد مرة واحدة، وبلا تفعيل لا يُجدول شيء، وفي الويب لا يظهر', async ({ page, browser }) => {
+  await nativeWithChild(page, 'android', new Date(2026, 11, 28, 10, 0));
+  await enableReminder(page);
+  expect((await reminders(page))[0]).toBe('3: 2026-12-31 17:00');
+  await page.clock.setFixedTime(new Date(2026, 11, 30, 18, 0));
+  await playOne(page);
+  expect(await reminders(page)).toEqual(['3: 2027-01-02 17:00', '7: 2027-01-06 17:00', '14: 2027-01-13 17:00']);
+  await nextBtn(page); await answerRound(page); await nextBtn(page); await answerRound(page, false);
+  expect(await page.evaluate(() => window.__ln.schedules)).toBe(2); // التفعيل ثم أول إجابة
+
+  await page.evaluate(() => { gameBack(); nav('home'); });
+  await openReport(page);
+  await page.click('text=أوقف التذكير');
+  await page.waitForSelector('text=فعّل التذكير');
+  expect([await reminders(page), await reminderFlag(page)]).toEqual([[], null]);
+  await playOne(page);
+  expect(await reminders(page)).toEqual([]);
+
+  const web = await (await browser.newContext()).newPage();
+  await openWithChild(web);
+  await openReport(web);
+  expect(await web.evaluate(() => document.getElementById('reminderBox').innerHTML)).toBe('');
+  await playOne(web);
+  await web.context().close();
+});
+
+test('46) التذكير: رفض الإذن أو سحبه أو فشل الجدولة لا يُظهره مفعّلاً، والسبب مكتوب، والتمرين لا يتأثر', async ({ page }) => {
+  await nativeWithChild(page, 'android');
+  await page.evaluate(() => { window.__ln.answer = 'denied'; });
+  await openReport(page);
+  await page.click('#reminderBox button');
+  await page.waitForSelector('#reminderBox [role=alert]');
+  expect(await reminderBox(page)).toContain('إعدادات الجهاز');
+  expect([await reminders(page), await reminderFlag(page)]).toEqual([[], null]);
+
+  // سُمح به من الإعدادات، لكن الجدولة فشلت، ثم نجحت
+  await page.evaluate(() => { window.__ln.display = 'granted'; window.__ln.fail = true; });
+  await page.click('#reminderBox button');
+  await page.waitForSelector('text=تعذّر تغيير التذكير');
+  expect(await reminderFlag(page)).toBeNull();
+  await page.evaluate(() => { window.__ln.fail = false; });
+  await page.click('#reminderBox button');
+  await page.waitForSelector('text=أوقف التذكير');
+  expect(await page.evaluate(() => !!document.querySelector('#reminderBox [role=alert]'))).toBe(false);
+
+  // سُحب الإذن بعد التفعيل: التقرير لا يقول «مفعّل»، والتمرين يعمل ويُسجَّل
+  await page.evaluate(() => { window.__ln.display = 'denied'; nav('home'); });
+  await openReport(page);
+  expect(await reminderBox(page)).toContain('فعّل التذكير');
+  expect(await reminderBox(page)).not.toContain('(مفعّل)');
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  await playOne(page);
+  expect((await logOf(page)).length).toBe(1);
+  expect(errors).toEqual([]);
+});
+
+test('47) التذكير: الخروج وحذف الحساب يلغيانه، ولا يرثه الحساب التالي على الجهاز', async ({ page }) => {
+  await nativeWithChild(page, 'android');
+  for (const leave of ['logoutUser', 'deleteAccount']) {
+    await enableReminder(page);
+    expect((await reminders(page)).length).toBe(3);
+    await page.evaluate((fn) => window[fn](), leave);
+    await waitForScreen(page, 'login');
+    await expect.poll(async () => [await reminders(page), await reminderFlag(page)], leave).toEqual([[], null]);
+
+    const next = 'next_' + leave;
+    await page.evaluate(([uid, ch]) => { localStorage.setItem(`horofiChildren_${uid}`, JSON.stringify([ch])); localStorage.setItem(`horofiActiveChild_${uid}`, 'c1'); }, [next, child({ name: 'عمر', progress: [] })]);
+    await signInAs(page, { uid: next, email: next + '@x.y' }, 'home');
+    await playOne(page);
+    expect(await reminders(page), leave).toEqual([]);
+    await page.evaluate(() => { gameBack(); nav('home'); });
+  }
+});
+/* eslint-enable no-undef */

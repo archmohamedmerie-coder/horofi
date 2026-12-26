@@ -42,8 +42,11 @@ const fakeDb = {
     return fn({ get: (ref) => ref.get(), set: (ref, data, opts) => ref.set(data, opts) });
   },
 };
+let authUsers = [];
+const fakeAuth = { async listUsers() { return { users: authUsers }; } };
 const fakeAdmin = {
   initializeApp() {},
+  auth: () => fakeAuth,
   firestore: Object.assign(() => fakeDb, {
     FieldValue: { serverTimestamp: () => SERVER_TS, arrayUnion: (...xs) => ({ [ARRAY_UNION]: xs }) },
   }),
@@ -61,6 +64,7 @@ const fakeFunctions = {
     onRequest: (a, b) => (typeof a === "function" ? a : b),
   },
   "firebase-functions/v2/pubsub": { onMessagePublished: (opts, fn) => fn },
+  "firebase-functions/v2/scheduler": { onSchedule: (opts, fn) => Object.assign(fn, { opts }) },
   "firebase-functions/params": { defineSecret: () => ({ value: () => "secret-pepper-0123456789abcdef" }) },
   "firebase-functions/logger": silent,
 };
@@ -405,4 +409,10 @@ test("الشهر المجاني: بريد غير مؤكَّد أو منصة أخ
   await assert.rejects(trialCall("t3", "+x@gmail.com"), (e) => e.code === "failed-precondition" && e.message === "سجّل ببريدك الإلكتروني أولاً");
   assert.equal(user("t3").trialUntil, undefined);
   assert.equal([...store.keys()].filter((k) => k.startsWith("trialClaims/")).length, 0);
+});
+
+test("الحسابات المهجورة: الدالة المجدولة موصولة بـAuth وتعمل", async () => {
+  authUsers = [{ uid: "u1", metadata: { lastRefreshTime: new Date().toUTCString() } }];
+  await fns.deleteAbandonedAccounts({});
+  assert.equal(fns.deleteAbandonedAccounts.opts.schedule, "every monday 03:00");
 });

@@ -603,3 +603,18 @@ exports.claimAndroidTrial = onCall({ secrets: [trialPepper] }, async (request) =
   if (!verdict.already) logger.info(`🎁 شهر مجاني (أندرويد) للمستخدم ${uid} حتى ${new Date(verdict.trialUntil).toISOString()}`);
   return { trialUntil: verdict.trialUntil };
 });
+
+/*
+  ══════════════════════════════════════════════════════════════════════════
+  حذف الحسابات المهجورة منذ 24 شهراً، باستثناء من اشترى (retention.js)
+  ──────────────────────────────────────────────────────────────────────────
+  حالياً يعدّ ولا يحذف: DELETE_ENABLED في retention.js. النتيجة في سجلّ الدالة.
+  ══════════════════════════════════════════════════════════════════════════
+*/
+const { onSchedule } = require("firebase-functions/v2/scheduler");
+const { cleanupAbandonedAccounts } = require("./retention");
+
+exports.deleteAbandonedAccounts = onSchedule(
+  { schedule: "every monday 03:00", timeZone: "Etc/UTC", timeoutSeconds: 1800, retryCount: 0 },
+  async () => { await cleanupAbandonedAccounts({ auth: admin.auth(), db, logger }); }
+);
