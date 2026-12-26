@@ -696,8 +696,20 @@ body{background:var(--kraft)}
 .lgrid .ltile:active{transform:scale(.95)}
 .lchar,.lgrid.compact .lchar{font-family:'Noto Naskh Arabic','Amiri',serif;line-height:1.5;color:var(--tfg,#fff)}
 .lname,.lgrid.compact .lname{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ldeep);font-size:.58rem;font-weight:800;padding:1px 6px;margin:0;box-shadow:1px 2px 0 rgba(26,16,53,.10)}
+/* اسم رحلة الحرف (للأهالي) شريط أعلى المربع. المربعات بمقاس مربعات القسمين الآخرين، والأسماء كلها بخط صغير واحد */
+.lgrid.compact.with-journeys{row-gap:16px}
+.lgrid.with-journeys .ltile{padding:1px 0 0}
+.lgrid.compact.with-journeys .lchar{line-height:1}
+/* أضيق الهواتف (320): حرف أصغر كي لا تغطي بطاقة الاسم ذيول ج ع ل ي */
+@media(max-width:345px){.lgrid.compact.with-journeys .lchar{font-size:1.2rem}}
+.ljourney{display:flex;align-items:center;justify-content:center;width:100%;height:18px;font-size:.44rem;font-weight:800;line-height:1.1;text-align:center;color:var(--tfg,#fff)}
+/* الباء (خمس دول) والصاد (ثلاث): ثلاثة أسطر */
+.ljourney.long{font-size:.37rem;line-height:1.02}
 .ldone{top:-9px;left:50%;width:34px;height:12px;margin-left:-17px;border-radius:0;background:var(--tape);transform:rotate(-6deg);font-size:0;box-shadow:none}
 .ltile-lock{top:3px;left:3px;width:auto;height:auto;background:none;box-shadow:none;font-size:.6rem;opacity:.7}
+/* شريط الإتمام في الزاوية كي لا يغطي الاسم */
+.lgrid.with-journeys .ldone{top:-6px;left:auto;right:-9px;width:20px;height:7px;margin:0;transform:rotate(38deg)}
+.lgrid.with-journeys .ltile-lock{top:-8px;left:-5px;font-size:.5rem;line-height:1;opacity:1}
 .ltile.locked{filter:none;opacity:1}
 .lgrid.write .ltile{border:3px dashed #fff}
 /* المستوى */
@@ -1221,7 +1233,9 @@ body{background:var(--kraft)}
       <button class="btn-back" title="تسجيل الخروج" onclick="logoutUser()" style="background:rgba(255,107,107,.25)">خروج ←</button>
     </div>
   </div>
-  <div class="section-label">الحروف كاملة</div>
+  <div class="section-label">الحروف كاملة
+    <span class="sl-sub" id="journeysHint">فوق كل حرف اسم الرحلة التي يعيشها طفلك في درسه</span>
+  </div>
   <div class="lgrid compact" id="lgridConnecting"></div>
   <div class="section-label">⚠️ تمرين إضافي: حروف لا تتصل بما بعدها</div>
   <div class="lgrid special compact" id="lgridSpecial"></div>
@@ -4548,6 +4562,9 @@ function buildLetterGrid(){
   const gs=document.getElementById('lgridSpecial');
   const gw=document.getElementById('lgridWrite');
   gc.innerHTML=''; gs.innerHTML=''; if (gw) gw.innerHTML='';
+  const showJourneys = journeyOn();
+  gc.classList.toggle('with-journeys', showJourneys);
+  document.getElementById('journeysHint').style.display = showJourneys ? '' : 'none';
 
   const allByChar = {};
   CONNECTING_LETTERS.forEach(L=>{ allByChar[L.char] = {L, kind:'connecting'}; });
@@ -4563,7 +4580,8 @@ function buildLetterGrid(){
     paperTile(t, L, free);
     let badge = completedLetters.has(L.char) ? `<div class="ldone">✅</div>` : '';
     let lockEl = free ? '' : `<div class="ltile-lock">🔒</div>`;
-    t.innerHTML=`${badge}${lockEl}<div class="lchar">${L.char}</div><div class="lname">${L.name}</div>`;
+    const journeyEl = showJourneys && JOURNEY_NAMES[L.char] ? `<div class="ljourney${JOURNEY_NAMES[L.char].length > 20 ? ' long' : ''}">${JOURNEY_NAMES[L.char]}</div>` : '';
+    t.innerHTML=`${badge}${lockEl}${journeyEl}<div class="lchar">${L.char}</div><div class="lname">${L.name}</div>`;
     t.onclick = free
       ? (entry.kind==='connecting'
           ? (()=> (L.levels ? openLevelSelect(L) : startConnectingLetter(L)))
@@ -6150,6 +6168,16 @@ function renderTwoOptionGrid(correctWord, wrongWord, tip, body, hlLetters, hlTar
    مفعّلة افتراضياً؛ للتطوير والاختبار: ?journeys=0 يوقفها (يُحفظ) و?journeys=1 يعيدها — راجع docs/letter-journeys-plan.md */
 // الحروف الـ16 الأخيرة (08.12) تعيد أفلام الرحلات الـ12 بكلماتها هي (الفيلم في ملف JSON الحرف: "source")
 const JOURNEY_LETTERS = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+// اسم الرحلة في قائمة الحروف (طلب المستخدم 26.12): الدول وحدها بلا تفاصيل، والدولة المكررة تُرقَّم (الاختبار 49)
+const JOURNEY_NAMES = {
+  'ا':'الطبيعة', 'ب':'مصر والعراق والأردن ولبنان وسوريا', 'ت':'سوريا 1', 'ث':'فلسطين 1',
+  'ج':'الجزائر', 'ح':'السعودية 1', 'خ':'البحرين والإمارات', 'د':'سوريا 2',
+  'ذ':'السعودية 2', 'ر':'العراق 1', 'ز':'فلسطين 2', 'س':'السودان',
+  'ش':'موريتانيا', 'ص':'جيبوتي والصومال وجزر القمر', 'ض':'مصر 1', 'ط':'ليبيا',
+  'ظ':'عُمان 1', 'ع':'عُمان 2', 'غ':'المغرب', 'ف':'العراق 2',
+  'ق':'قطر', 'ك':'الكويت', 'ل':'لبنان', 'م':'مصر 2',
+  'ن':'تونس', 'ه':'الأردن', 'و':'المغرب والأندلس', 'ي':'اليمن',
+};
 /* الحروف غير المتصلة (الألف أولاً، 08.11): كلماتها 15 فقط، فكلمات الرحلة أرقام ثابتة من idWords تُستبعد من الدرس
    (يبقى 10 جولات)، والرحلة تأخذها ومعها كلمة واحدة من الدرس — المطابق في prototypes/assets/journeys/ا.json (keys) */
 const SPECIAL_JOURNEY_IDX = {'ا': [3, 4, 8, 9, 14], 'د': [3, 4, 8, 9, 14], 'ذ': [3, 4, 8, 9, 14], 'ر': [3, 4, 8, 9, 14], 'ز': [3, 4, 8, 9, 14], 'و': [3, 4, 8, 9, 14]};

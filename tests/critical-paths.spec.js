@@ -1686,4 +1686,34 @@ test('47) التذكير: الخروج وحذف الحساب يلغيانه، و
     await page.evaluate(() => { gameBack(); nav('home'); });
   }
 });
+test('49) قائمة الحروف: فوق كل حرف دولة رحلته بلا تكرار اسم وكما في ملفها، بلا خروج عن المربع ولا تغطية بالقفل، ولا يظهر عند إيقاف الرحلات', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openApp(page);
+  await page.evaluate(() => nav('letters'));
+  const tiles = await page.evaluate(async () => {
+    const box = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+    return Promise.all([...document.querySelectorAll('#lgridConnecting .ltile')].map(async (t) => {
+      const ch = t.querySelector('.lchar').textContent, j = t.querySelector('.ljourney');
+      const title = (await (await fetch(`/prototypes/assets/journeys/${encodeURIComponent(ch)}.json`)).json()).title;
+      const n = box(j), l = t.querySelector('.ltile-lock')?.getBoundingClientRect(), o = t.getBoundingClientRect();
+      return { ch, name: j.textContent, title, square: Math.abs(t.offsetWidth - t.offsetHeight) <= 1,
+        inside: n.left >= o.left && n.right <= o.right && n.top >= o.top && n.bottom <= t.querySelector('.lchar').getBoundingClientRect().top + 3 && j.scrollWidth <= j.clientWidth,
+        locked: !!l && l.left < n.right && l.right > n.left && l.top < n.bottom && l.bottom > n.top };
+    }));
+  });
+  expect(tiles.length).toBe(28);
+  expect(new Set(tiles.map((t) => t.name)).size).toBe(28);
+  for (const t of tiles) {
+    // ب وخ عنوانهما في الملف «التراث» و«الخليج»، والقائمة تذكر دولهما
+    if (!'بخ'.includes(t.ch)) expect(t.title, t.ch).toContain(t.name.replace(/ [12]$/, ''));
+    expect(t.square, t.ch).toBe(true);
+    expect(t.inside, t.ch).toBe(true);
+    expect(t.locked, t.ch).toBe(false);
+  }
+  await expect(page.locator('#lgridSpecial .ljourney, #lgridWrite .ljourney')).toHaveCount(0);
+
+  await page.evaluate(() => { localStorage.setItem('horofi_journeys', '0'); nav('home'); nav('letters'); });
+  await expect(page.locator('.ljourney')).toHaveCount(0);
+  await expect(page.locator('#journeysHint')).toBeHidden();
+});
 /* eslint-enable no-undef */
