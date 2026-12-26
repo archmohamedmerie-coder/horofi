@@ -338,6 +338,12 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
 .pr-weak{margin-top:12px;font-size:.82rem;color:var(--ink);text-align:right;line-height:1.7}
 .pr-weak strong{color:#E65100}
 .pr-empty{text-align:center;color:var(--muted);font-weight:700;padding:30px}
+.pr-stats.week{flex-wrap:nowrap;gap:4px}
+.pr-stats.week .pr-stat{min-width:0}
+.pr-sec{font-size:.95rem;font-weight:800;color:var(--ink);text-align:right;margin:0 0 8px}
+.pr-sec small{font-size:.75rem;font-weight:700;color:var(--muted)}
+.pr-sec.later{margin-top:16px;padding-top:14px;border-top:2px dashed var(--border)}
+.pr-note{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--muted);text-align:right;line-height:1.7}
 
 .level-wrap{width:100%;max-width:480px;padding:20px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .level-badge{font-family:'Amiri',serif;font-size:3rem;font-weight:700;color:var(--purple);background:#F5F0FF;border:3px solid #E8DCFF;border-radius:20px;width:90px;height:90px;display:flex;align-items:center;justify-content:center}
@@ -534,7 +540,7 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
   cursor: pointer; box-shadow: 0 6px 0 #92400e;
 }
 
-/* ─── شاشة الشارات الكاملة (في تقرير الوالدين) ─── */
+/* ─── شاشة الشارات الكاملة («شاراتي») ─── */
 .badges-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
@@ -639,7 +645,14 @@ body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ink);min-
   --tape:rgba(255,226,110,.92);--ok:#2F7D5B;--ok-bg:#E3F4EA;--bad:#C2571F;--bad-bg:#FDEBDD;--pd:#6D3DB5;
   --lt:#6D3DB5;--ldeep:#6D3DB5;--ltint:#EEE6F8;--lwash:#F3E6D2}
 body{background:var(--kraft)}
-#home,#login,#onboarding,#done,#subscription,#letters,#levelSelect,#children,#parent,#account{background:var(--kraft)}
+#home,#login,#onboarding,#done,#subscription,#letters,#levelSelect,#children,#parent,#badges,#account{background:var(--kraft)}
+.report-card{display:block;width:min(92%,300px);margin:0 auto 10px;padding:10px 14px;background:#FFF6D6;border:2px solid #E0A800;border-radius:8px;box-shadow:var(--psh2);font-family:'Tajawal',sans-serif;color:#5a3d00;text-align:center;cursor:pointer}
+.report-card b{display:block;font-size:.95rem;font-weight:800;line-height:1.5}
+.report-card small{display:block;font-size:.78rem;font-weight:700;color:#7a5a12;line-height:1.5}
+/* ست كلمات أقل وحشوة أقل ما دامت البطاقة ظاهرة، كي لا تدفع زر «نبدأ التعلم» إلى أسفل:
+   ترتيب الكلمات عشوائي فقد تُوفّر الست سطراً واحداً (64px)، والبطاقة بهامشها 76px */
+.report-card:not(:empty)+.word-swarm{padding-top:2px}
+.report-card:not(:empty)+.word-swarm .swarm-word:nth-child(n+17){display:none}
 .btn{background:var(--pd);border:4px solid #fff;border-radius:8px;box-shadow:var(--psh);transform:rotate(-1deg)}
 .btn:hover{transform:rotate(-1deg) translateY(-2px);box-shadow:3px 6px 0 rgba(26,16,53,.16)}
 .btn:active{transform:rotate(-1deg) translateY(2px);box-shadow:1px 2px 0 rgba(26,16,53,.14)}
@@ -683,8 +696,20 @@ body{background:var(--kraft)}
 .lgrid .ltile:active{transform:scale(.95)}
 .lchar,.lgrid.compact .lchar{font-family:'Noto Naskh Arabic','Amiri',serif;line-height:1.5;color:var(--tfg,#fff)}
 .lname,.lgrid.compact .lname{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--ldeep);font-size:.58rem;font-weight:800;padding:1px 6px;margin:0;box-shadow:1px 2px 0 rgba(26,16,53,.10)}
+/* اسم رحلة الحرف (للأهالي) شريط أعلى المربع. المربعات بمقاس مربعات القسمين الآخرين، والأسماء كلها بخط صغير واحد */
+.lgrid.compact.with-journeys{row-gap:16px}
+.lgrid.with-journeys .ltile{padding:1px 0 0}
+.lgrid.compact.with-journeys .lchar{line-height:1}
+/* أضيق الهواتف (320): حرف أصغر كي لا تغطي بطاقة الاسم ذيول ج ع ل ي */
+@media(max-width:345px){.lgrid.compact.with-journeys .lchar{font-size:1.2rem}}
+.ljourney{display:flex;align-items:center;justify-content:center;width:100%;height:18px;font-size:.44rem;font-weight:800;line-height:1.1;text-align:center;color:var(--tfg,#fff)}
+/* الباء (خمس دول) والصاد (ثلاث): ثلاثة أسطر */
+.ljourney.long{font-size:.37rem;line-height:1.02}
 .ldone{top:-9px;left:50%;width:34px;height:12px;margin-left:-17px;border-radius:0;background:var(--tape);transform:rotate(-6deg);font-size:0;box-shadow:none}
 .ltile-lock{top:3px;left:3px;width:auto;height:auto;background:none;box-shadow:none;font-size:.6rem;opacity:.7}
+/* شريط الإتمام في الزاوية كي لا يغطي الاسم */
+.lgrid.with-journeys .ldone{top:-6px;left:auto;right:-9px;width:20px;height:7px;margin:0;transform:rotate(38deg)}
+.lgrid.with-journeys .ltile-lock{top:-8px;left:-5px;font-size:.5rem;line-height:1;opacity:1}
 .ltile.locked{filter:none;opacity:1}
 .lgrid.write .ltile{border:3px dashed #fff}
 /* المستوى */
@@ -1005,9 +1030,9 @@ body{background:var(--kraft)}
   <div class="home-sub">قبل ما نبدأ، عرّفنا على نفسك</div>
   <div style="width:100%;max-width:320px;display:flex;flex-direction:column;gap:16px;margin-top:10px">
     <div style="width:100%;position:relative">
-      <input id="obName" type="text" placeholder="اكتب الاسم... مثال: مُحَمَّد أو محمد" style="width:100%;padding:14px 16px;border-radius:16px;border:2.5px solid var(--border);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;text-align:center;background:#fff;color:var(--ink);box-sizing:border-box">
+      <input id="obName" type="text" placeholder="الاسم الأول فقط، أو لقب" style="width:100%;padding:14px 16px;border-radius:16px;border:2.5px solid var(--border);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;text-align:center;background:#fff;color:var(--ink);box-sizing:border-box">
       <div style="font-size:.72rem;color:#888;text-align:center;margin-top:4px;padding:0 4px">
-        💡 يمكنك كتابة الاسم بالتشكيل لنطقٍ أدق — مثال: <b>مُحَمَّد</b> أو <b>فَاطِمَة</b>
+        🔒 لا تكتب اسم العائلة.<br>💡 يمكنك كتابة الاسم بالتشكيل لنطقٍ أدق — مثال: <b>مُحَمَّد</b> أو <b>فَاطِمَة</b>
       </div>
     </div>
     <div style="display:flex;gap:10px">
@@ -1101,6 +1126,9 @@ body{background:var(--kraft)}
   </div>
   <div class="home-title">صحّح حروفك</div>
   <div class="home-sub" id="homeGreeting">تعلَّم الحروف العربية بطريقة ممتعة!</div>
+  <!-- بطاقة «التقرير جاهز» — يملؤها renderReportCard بعد كل درس، وتختفي بفتح التقرير.
+       مكانها تحت الترحيب لتظهر بلا تمرير حتى على هاتف بارتفاع 568 -->
+  <button id="reportCard" class="report-card" style="display:none" onclick="openParentReport()"></button>
   <div class="word-swarm" id="wordSwarm"></div>
   <div class="progress-summary" id="progressSummary"></div>
   <div id="trialBanner" class="trial-banner" style="display:none"></div>
@@ -1108,6 +1136,7 @@ body{background:var(--kraft)}
   <button class="btn2" style="margin-top:14px;max-width:220px" onclick="stopAllAudio();openEditProfile()">✏️ تغيير الاسم</button>
   <button class="btn2" style="margin-top:10px;max-width:220px" onclick="openChildren()">👧👦 الأطفال</button>
   <button class="btn2" style="margin-top:10px;max-width:220px" onclick="stopAllAudio();openAccount()">👤 حسابي</button>
+  <button class="btn2" style="margin-top:10px;max-width:220px" onclick="openMyBadges()">🏅 شاراتي</button>
   <button class="btn2" style="margin-top:10px;max-width:220px" onclick="openParentReport()">📊 تقرير الأهل</button>
   <button class="btn2" style="margin-top:10px;max-width:220px;background:#fff0f0;color:#c73030;border:2px solid #ffcccc" onclick="logoutUser()">🚪 تسجيل الخروج</button>
   <div id="voiceStatus2" style="font-size:.78rem;color:var(--muted);text-align:center;font-weight:700;line-height:1.6;margin-top:8px;max-width:340px"></div>
@@ -1133,6 +1162,18 @@ body{background:var(--kraft)}
   <div class="parent-wrap">
     <h2 class="children-title">📊 تقرير الأهل</h2>
     <div id="parentReport" class="parent-report"></div>
+    <div id="reminderBox" class="parent-report"></div>
+  </div>
+</div>
+
+<!-- شاشة شارات الطفل النشط — بلا بوابة: التقرير وحده للأهل -->
+<div id="badges" class="screen">
+  <div class="topbar">
+    <button class="btn-back" onclick="stopAllAudio();nav('home')">← رجوع</button>
+  </div>
+  <div class="parent-wrap">
+    <h2 class="children-title">🏅 شاراتي</h2>
+    <div id="badgesBody" class="parent-report"></div>
   </div>
 </div>
 
@@ -1192,7 +1233,9 @@ body{background:var(--kraft)}
       <button class="btn-back" title="تسجيل الخروج" onclick="logoutUser()" style="background:rgba(255,107,107,.25)">خروج ←</button>
     </div>
   </div>
-  <div class="section-label">الحروف كاملة</div>
+  <div class="section-label">الحروف كاملة
+    <span class="sl-sub" id="journeysHint">فوق كل حرف اسم الرحلة التي يعيشها طفلك في درسه</span>
+  </div>
   <div class="lgrid compact" id="lgridConnecting"></div>
   <div class="section-label">⚠️ تمرين إضافي: حروف لا تتصل بما بعدها</div>
   <div class="lgrid special compact" id="lgridSpecial"></div>
@@ -2962,16 +3005,17 @@ function saveChildren(){
      أو الضيف التالي على نفس الجهاز عبر مسار الترحيل في loadChildren() — تسريب
      خصوصية. تبقى البيانات في الذاكرة فقط، وتُحفظ فور معرفة الـuid. */
   if (!CURRENT_UID) return;
-  try{ localStorage.setItem(_chKey('horofiChildren'), JSON.stringify(CHILDREN)); }catch(e){}
+  try{ localStorage.setItem(_chKey('horofiChildren'), JSON.stringify(CHILDREN)); }
+  catch(e){ console.warn('[children] local save failed', e); }
   try{ if (ACTIVE_CHILD_ID) localStorage.setItem(_chKey('horofiActiveChild'), ACTIVE_CHILD_ID); }catch(e){}
   try{ localStorage.setItem(_chKey('horofiDeletedChildren'), JSON.stringify(DELETED_CHILD_IDS)); }catch(e){}
   syncChildrenToCloud();
 }
 /* حقول المزامنة السحابية؛ deletedChildIds يُرسَل فقط حين يوجد محذوف، فمن لم يحذف طفلاً
-   لا يتغيّر ما يكتبه إطلاقاً */
+   لا يتغيّر ما يكتبه إطلاقاً. سجلّ التمارين (log) لا يُرفع أبداً: تقرير الأهل يُحسب على الجهاز وحده */
 function _childrenCloudFields(children){
   const f = {
-    childrenData: children,
+    childrenData: children.map(({ log, ...rest }) => rest),
     childrenUpdatedAt: firebase.firestore.FieldValue.serverTimestamp(),
     platform: _currentPlatform()
   };
@@ -2994,9 +3038,11 @@ function activeChild(){ return CHILDREN.find(ch=>ch.id===ACTIVE_CHILD_ID) || nul
    نفسه دون الحاجة لمكتبة Firebase Analytics على iOS (راجع HANDOFF.md). */
 function _currentPlatform(){ return (window.Capacitor && window.Capacitor.getPlatform) ? window.Capacitor.getPlatform() : 'web'; }
 
+/* بيانات أطفال الضيف تبقى على جهازه (لا اسم ولا تقدّم على خادمنا)، وتُرفع فقط بعد أن يسجّل بريداً */
+function _isGuest(){ return !!(auth.currentUser && auth.currentUser.isAnonymous); }
 let _childrenSyncTimer = null;
 function syncChildrenToCloud(){
-  if (!CURRENT_UID) return;
+  if (!CURRENT_UID || _isGuest()) return;
   clearTimeout(_childrenSyncTimer);
   _childrenSyncTimer = setTimeout(()=>{
     db.collection('users').doc(CURRENT_UID).set(_childrenCloudFields(CHILDREN), {merge:true})
@@ -3045,7 +3091,24 @@ function mergeChild(a, b){
   }
   if (a.writingBadges || b.writingBadges) out.writingBadges = _mergeBadgeMap(a.writingBadges, b.writingBadges);
   if (a.levelStats || b.levelStats) out.levelStats = _mergeCounters(a.levelStats, b.levelStats);
+  const log = _mergeLog(a.log, b.log);
+  if (log.length) out.log = log;
   return out;
+}
+/* سجلّ الجلسات: اتحاد جلسات الجهازين بالمعرّف؛ والجلسة الموجودة في الجهتين تؤخذ نسختها الأكمل */
+function _logSize(s){ return [...(s.r||[]), ...(s.a||[]), s.w||0].reduce((x, y) => x + y, 0) + (s.e ? 0.5 : 0); }
+/* القصّ بالعدد لا بالتاريخ: ساعة جهاز خاطئة كانت ستمحو السجلّ كله */
+function _trimLog(log){
+  return log.sort((x, y) => (x.t - y.t) || (x.id < y.id ? -1 : 1)).slice(-LOG_MAX);
+}
+function _mergeLog(a, b){
+  const byId = new Map();
+  [a, b].forEach(list => (Array.isArray(list) ? list : []).forEach(s => {
+    if (!s || !s.id) return;
+    const old = byId.get(s.id);
+    if (!old || _logSize(s) > _logSize(old)) byId.set(s.id, s);
+  }));
+  return _trimLog([...byId.values()]);
 }
 function mergeChildrenLists(local, cloud){
   const out = [];
@@ -3068,6 +3131,7 @@ function mergeChildrenLists(local, cloud){
      كان يمحو تقدّم الجهاز الأحدث — الاختبار 7.) */
 async function pullChildrenFromCloud(){
   if (!CURRENT_UID) return;
+  if (_isGuest()) return _moveGuestDataToDevice();
   _loadDeletedChildIds();
   let localChildren = [];
   try{ const raw = localStorage.getItem(_chKey('horofiChildren')); if (raw) localChildren = JSON.parse(raw) || []; }catch(e){ localChildren = []; }
@@ -3105,6 +3169,28 @@ async function pullChildrenFromCloud(){
   // الناتج ≥ النسخة السحابية (عدا المحذوف)، فرفعه فوراً (بلا انتظار) آمن ويوحّد المصدرين
   db.collection('users').doc(CURRENT_UID).set(_childrenCloudFields(merged), {merge:true})
     .catch(err=>console.warn('تعذّرت مزامنة بيانات الأطفال سحابياً:', err.message));
+}
+
+/* الإصدارات السابقة رفعت بيانات أطفال الضيف: تُدمج في الجهاز أولاً، ثم تُحذف من الخادم.
+   لا حذف إن فشل الحفظ المحلي، فلا تضيع البيانات. حقول الشراء في المستند لا تُمسّ. */
+async function _moveGuestDataToDevice(){
+  _loadDeletedChildIds();
+  const ref = db.collection('users').doc(CURRENT_UID), key = _chKey('horofiChildren'), delKey = _chKey('horofiDeletedChildren');
+  try{
+    const doc = await ref.get();
+    const d = doc.exists ? doc.data() : {};
+    const old = ['childrenData', 'childrenUpdatedAt', 'platform', 'deletedChildIds'].filter(k => k in d);
+    if (!old.length) return;
+    (Array.isArray(d.deletedChildIds) ? d.deletedChildIds : []).forEach(id => { if (!DELETED_CHILD_IDS.includes(id)) DELETED_CHILD_IDS.push(id); });
+    if (Array.isArray(d.childrenData) && d.childrenData.length){
+      const local = JSON.parse(localStorage.getItem(key) || '[]') || [];
+      localStorage.setItem(key, JSON.stringify(_withoutDeleted(mergeChildrenLists(local, d.childrenData))));
+    }
+    localStorage.setItem(delKey, JSON.stringify(DELETED_CHILD_IDS));
+    const wipe = {};
+    old.forEach(k => { wipe[k] = firebase.firestore.FieldValue.delete(); });
+    ref.update(wipe).catch(e => console.warn('[children] guest cloud cleanup failed', e));
+  }catch(e){ console.warn('[children] moving guest data to device failed', e); }
 }
 
 /* إنشاء طفل جديد من بيانات PROFILE الحالية وتنشيطه */
@@ -3342,6 +3428,7 @@ function doRegister(){
           var guestSec = document.getElementById('guestSection');
           if (guestSec) guestSec.style.display = '';
           var hasProfile = loadProfile();
+          syncChildrenToCloud(); // كانت على الجهاز فقط ما دام ضيفاً
           /* CHILDREN.length كما في onAuthStateChanged: من تخطّى التعريف لديه طفل
              محفوظ بلا اسم، فلا يُعاد إلى التهيئة بعد أن رقّى حسابه. */
           if ((hasProfile && PROFILE.name) || CHILDREN.length > 0){ loadProgress(); buildHome(); nav('home'); }
@@ -3433,6 +3520,7 @@ function clearSessionState(){
     resetGenderPicker();
     const _greet = document.getElementById('homeGreeting');
     if (_greet) _greet.textContent = 'تعلَّم الحروف العربية بطريقة ممتعة!';
+    renderReportCard(); // فيها اسم الطفل أيضاً
     document.getElementById('loginEmail').value = '';
     document.getElementById('loginPass').value  = '';
     document.getElementById('loginErr').textContent = '';
@@ -3474,7 +3562,7 @@ function buildAccountScreen(){
   body.innerHTML = `
     <div style="background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)">
       <div style="font-weight:800;margin-bottom:6px">${isGuest ? '👤 نوع الحساب' : '📧 البريد الإلكتروني'}</div>
-      <div style="color:var(--muted);font-weight:600">${isGuest ? 'ضيف — التقدّم محفوظ على هذا الجهاز فقط' : email}</div>
+      <div style="color:var(--muted);font-weight:600">${isGuest ? 'ضيف — لا يمكن استعادة التقدّم على جهاز آخر' : email}</div>
     </div>
     <div style="background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)">
       <div style="font-weight:800;margin-bottom:6px">👨‍👩‍👧‍👦 الأطفال</div>
@@ -3750,16 +3838,24 @@ async function deleteAccount(){
   stopAllAudio();
   clearTimeout(_childrenSyncTimer); // مزامنة مؤجّلة قد تعيد إنشاء المستند بعد حذفه
   var uid = CURRENT_UID;
-  try{ await db.collection('users').doc(uid).delete(); }catch(e){}
+  // إن فشل حذف البيانات لا نحذف الحساب، وإلا بقيت البيانات يتيمة بلا صاحب يستطيع حذفها.
+  // المهلة: بلا إنترنت ينتظر delete() في Firestore الاتصال إلى ما لا نهاية بلا أي رسالة
+  try{ await withTimeout(db.collection('users').doc(uid).delete(), 15000, 'انتهت مهلة الاتصال'); }
+  catch(e){
+    console.error('[account] deleting user data failed', e);
+    alert('تعذّر حذف بياناتك — تأكّد من الاتصال بالإنترنت وحاول مجدداً');
+    return;
+  }
   try{ localStorage.removeItem('horofiChildren_'+uid); }catch(e){}
   try{ localStorage.removeItem('horofiActiveChild_'+uid); }catch(e){}
   try{ localStorage.removeItem('horofiResume_'+uid); }catch(e){}
+  try{ localStorage.removeItem('horofiReportSeen_'+uid); }catch(e){}
   try{
     await user.delete();
   }catch(err){
     if (!user.isAnonymous){ alert('فشل الحذف: ' + err.message); return; }
     // حساب ضيف قديم الدخول: بياناته حُذفت ولا سبيل للعودة إليه، فيكفي الخروج منه
-    try{ await auth.signOut(); }catch(e){}
+    try{ await auth.signOut(); }catch(e){ console.warn('[account] sign-out after guest delete failed', e); }
   }
   clearSessionState();
 }
@@ -4223,7 +4319,7 @@ function nav(id){
   window.scrollTo(0,0);
   // إخفاء زر كتم الصوت العام في هذه الشاشات فقط (يبقى ظاهراً في بقية الشاشات)
   const gm = document.getElementById('globalMuteBtn');
-  const hideMuteBtnScreens = ['login', 'home', 'letters', 'levelSelect', 'subscription', 'parent', 'onboarding', 'game', 'done'];
+  const hideMuteBtnScreens = ['login', 'home', 'letters', 'levelSelect', 'subscription', 'parent', 'badges', 'onboarding', 'game', 'done'];
   if (gm) gm.style.display = hideMuteBtnScreens.includes(id) ? 'none' : '';
   // شاشة الدخول حين يكون المستخدم مسجَّلاً بالفعل (ضيف جاء ليُرقّي حسابه، أو رجع
   // من شاشة التهيئة): يجب إظهار زر رجوع وإخفاء زر الضيف — وإلا عَلِق على iOS
@@ -4337,6 +4433,7 @@ function buildWordSwarm(){
 function buildHome(){
   buildWordSwarm();
   renderTrialBanner();
+  renderReportCard();
   const total = CONNECTING_LETTERS.length + NONCONNECTING_LETTERS.length;
   document.getElementById('progressSummary').innerHTML =
     `${plantSVG(completedLetters.size)}<span>أتقنتَ <strong>${completedLetters.size}</strong> من <strong>${total}</strong> حرفاً</span>`;
@@ -4465,6 +4562,9 @@ function buildLetterGrid(){
   const gs=document.getElementById('lgridSpecial');
   const gw=document.getElementById('lgridWrite');
   gc.innerHTML=''; gs.innerHTML=''; if (gw) gw.innerHTML='';
+  const showJourneys = journeyOn();
+  gc.classList.toggle('with-journeys', showJourneys);
+  document.getElementById('journeysHint').style.display = showJourneys ? '' : 'none';
 
   const allByChar = {};
   CONNECTING_LETTERS.forEach(L=>{ allByChar[L.char] = {L, kind:'connecting'}; });
@@ -4480,7 +4580,8 @@ function buildLetterGrid(){
     paperTile(t, L, free);
     let badge = completedLetters.has(L.char) ? `<div class="ldone">✅</div>` : '';
     let lockEl = free ? '' : `<div class="ltile-lock">🔒</div>`;
-    t.innerHTML=`${badge}${lockEl}<div class="lchar">${L.char}</div><div class="lname">${L.name}</div>`;
+    const journeyEl = showJourneys && JOURNEY_NAMES[L.char] ? `<div class="ljourney${JOURNEY_NAMES[L.char].length > 20 ? ' long' : ''}">${JOURNEY_NAMES[L.char]}</div>` : '';
+    t.innerHTML=`${badge}${lockEl}${journeyEl}<div class="lchar">${L.char}</div><div class="lname">${L.name}</div>`;
     t.onclick = free
       ? (entry.kind==='connecting'
           ? (()=> (L.levels ? openLevelSelect(L) : startConnectingLetter(L)))
@@ -5211,6 +5312,7 @@ function _tryResume(mode, L, level){
   score = st.score; lives = st.lives; streak = st.streak; wrongStreak = st.wrongStreak;
   [_writeGlyphTotal, _writeGlyphCorrect, _writeWordTotal, _writeWordCorrect] = st.wc;
   answered = false;
+  _logOpen(false);
   // الحفظ يقع بعد الإجابة وقبل الرحلة، فإن أُغلق التطبيق عند جزء من الرحلة يُعاد ذلك الجزء
   if (st.stage === 'between'){ (journeyActive() ? playJourney(2) : Promise.resolve()).then(showRound1Result); return true; }
   if (st.stage === 'done'){ (journeyActive() && WROUNDS && WRI >= WROUNDS.length ? playJourney(3) : Promise.resolve()).then(showDone); return true; }
@@ -5259,6 +5361,7 @@ function restartExercise(){
 function startConnectingLetter(L, fresh){
   if (fresh) _resumeClear('connecting', L, CURRENT_LEVEL);
   else if (_tryResume('connecting', L, CURRENT_LEVEL)) return;
+  _logOpen(true);
   recordSession();
   CL=L; CL.kind='connecting'; RI=0; score=0; lives=3; streak=0; wrongStreak=0; specialIdentifyMode=false; WROUNDS=null; WRI=0;
   WRITING_ONLY = false;
@@ -5269,6 +5372,7 @@ function startConnectingLetter(L, fresh){
 function startNonConnectingLetter(L, fresh){
   if (fresh) _resumeClear('nonconnecting', L);
   else if (_tryResume('nonconnecting', L)) return;
+  _logOpen(true);
   CURRENT_LEVEL=null;
   CL=L; CL.kind='nonconnecting'; RI=0; score=0; lives=3; streak=0; wrongStreak=0; specialIdentifyMode=false; WROUNDS=null; WRI=0;
   WRITING_ONLY = false;
@@ -5279,6 +5383,7 @@ function startNonConnectingLetter(L, fresh){
 function startSpecialIdentifyLetter(L, fresh){
   if (fresh) _resumeClear('special', L);
   else if (_tryResume('special', L)) return;
+  _logOpen(true);
   CURRENT_LEVEL=null;
   CL=L; CL.kind='nonconnecting'; RI=0; score=0; lives=3; streak=0; wrongStreak=0; specialIdentifyMode=true; WROUNDS=null; WRI=0;
   WRITING_ONLY = false;
@@ -5293,6 +5398,7 @@ function startSpecialIdentifyLetter(L, fresh){
 function startWritingOnly(L, fresh){
   if (fresh) _resumeClear('writing', L);
   else if (_tryResume('writing', L)) return;
+  _logOpen(true);
   recordSession();
   CURRENT_LEVEL=null;
   const nonConnecting = !!(ARFORMS[L.char] && ARFORMS[L.char].c === false);
@@ -5510,74 +5616,225 @@ function addNewChild(){
   resetGenderPicker(); // طفل جديد فعلاً — يجب اختيار جنسه صراحةً، لا وراثة اختيار سابق
   nav('onboarding');
 }
+/* التقرير للأهل: خلف البوابة. الشارات في «شاراتي» (openMyBadges) كي لا تحجبها البوابة عن الطفل */
 function openParentReport(){
-  nav('parent'); // افتح الشاشة أولاً دائماً
-  try { loadChildren(); buildParentReport(); } catch(e){
-    const box = document.getElementById('parentReport');
-    if(box) box.innerHTML = '<div class="pr-empty">⚠️ خطأ في التحميل — ' + e.message + '</div>';
-  }
+  parentalGate(()=>{
+    nav('parent'); // افتح الشاشة أولاً دائماً
+    try { loadChildren(); buildParentReport(); _markReportSeen(); } catch(e){
+      console.error('[report] build failed', e);
+      const box = document.getElementById('parentReport');
+      if(box) box.innerHTML = '<div class="pr-empty">⚠️ خطأ في التحميل — ' + escHTML(e.message) + '</div>';
+    }
+    renderReminderBox();
+  });
 }
+function openMyBadges(){
+  const ch = activeChild();
+  document.getElementById('badgesBody').innerHTML = `<div class="pr-child">
+    ${ch && ch.name ? `<div class="pr-name">${ch.gender==='female' ? '👧' : '👦'} ${escHTML(ch.name)}</div>` : ''}
+    ${ch ? buildBadgesSection(ch) : buildBadgesSectionEmpty()}
+  </div>`;
+  nav('badges');
+}
+
+/* ── بطاقة «التقرير جاهز» في الرئيسية ──
+   تظهر حين تنتهي جلسة لم يرها الأهل. نحفظ معرّفات الجلسات المرئية لا وقت الفتح: ساعة جهاز خاطئة
+   كانت ستُبقي البطاقة أو تخفيها دائماً، والجلسة القادمة من جهاز آخر تُظهرها أيضاً. */
+function _finishedIds(ch){ return (Array.isArray(ch.log) ? ch.log : []).filter(s => s && s.e).map(s => s.id); }
+function _markReportSeen(){
+  if (!CURRENT_UID) return;
+  try{ localStorage.setItem(_chKey('horofiReportSeen'), JSON.stringify(CHILDREN.flatMap(_finishedIds))); }
+  catch(e){ console.warn('[report] seen state not saved', e); }
+}
+function renderReportCard(){
+  const el = document.getElementById('reportCard');
+  if (!el) return;
+  let seen = [];
+  try{ seen = JSON.parse(localStorage.getItem(_chKey('horofiReportSeen')) || '[]'); }
+  catch(e){ console.warn('[report] seen state unreadable', e); }
+  if (!Array.isArray(seen)) seen = [];
+  const fresh = CURRENT_UID ? CHILDREN.filter(ch => _finishedIds(ch).some(id => !seen.includes(id))) : [];
+  el.style.display = fresh.length ? '' : 'none';
+  if (!fresh.length){ el.innerHTML = ''; return; }
+  const who = fresh.length === 1 ? (fresh[0].name ? 'تقرير ' + escHTML(fresh[0].name) : 'تقرير طفلك') : 'تقرير أطفالك';
+  el.innerHTML = `<b>📊 ${who} جاهز</b><small>للأهل: ملخّص التمارين والكلمات الصعبة</small>`;
+}
+
+/* ── تذكير الأهل (25.12.2026) ──
+   إشعار يجدوله الجهاز نفسه بلا خادم: بعد 3 ثم 7 ثم 14 يوماً بلا لعب على هذا الجهاز، ثم يتوقف.
+   يُفعَّل من التقرير وحده، أي خلف البوابة، فلا يرى الطفل طلب الإذن. النص عام: بلا اسم طفل، ولا يقول إنه
+   لم يلعب فقد يكون لعب على جهاز آخر. المفتاح للجهاز لا للحساب، كالإشعارات نفسها. */
+const REMIND_DAYS = [3, 7, 14]; // وهي معرّفات الإشعارات أيضاً: الجدولة من جديد تستبدل المواعيد السابقة
+const REMIND_HOUR = 17; // أندرويد يؤخّره حتى ساعة ليوقظ الجهاز مرة واحدة لعدة تطبيقات، لذلك يقول النص «بين 5 و6»
+function _remindPlugin(){ return window.Capacitor?.isNativePlatform() ? window.Capacitor.Plugins?.LocalNotifications : null; }
+function _remindOn(){ try { return localStorage.getItem('horofiReminder') === '1'; } catch(e){ return false; } }
+async function _scheduleReminders(){
+  await _remindPlugin().schedule({ notifications: REMIND_DAYS.map(days => {
+    const at = new Date(); at.setDate(at.getDate() + days); at.setHours(REMIND_HOUR, 0, 0, 0);
+    return {
+      id: days, title: 'وقت مراجعة الحروف', body: 'بضع دقائق اليوم تُثبّت ما تعلّمه طفلك.',
+      /* at كائن Date لا نص: iOS يتجاهل النص فيُظهر الإشعار فوراً. وبلا allowWhileIdle يؤخّر أندرويد
+         إشعار جهاز متروك أياماً، فقد يرنّ ليلاً. */
+      schedule: { at, allowWhileIdle: true },
+    };
+  }) });
+}
+async function _cancelReminders(){
+  await _remindPlugin()?.cancel({ notifications: REMIND_DAYS.map(id => ({ id })) });
+  localStorage.removeItem('horofiReminder');
+}
+async function setReminder(on){
+  let msg = '';
+  try{
+    if (!on) await _cancelReminders();
+    else if ((await _remindPlugin().requestPermissions()).display !== 'granted') msg = 'الإشعارات غير مسموحة لهذا التطبيق. اسمح بها من إعدادات الجهاز، ثم فعّل التذكير هنا.';
+    else { await _scheduleReminders(); localStorage.setItem('horofiReminder', '1'); }
+  }catch(e){
+    console.error('[reminder] change failed', e);
+    msg = 'تعذّر تغيير التذكير. حاول مرة أخرى.';
+  }
+  await renderReminderBox(msg);
+}
+async function renderReminderBox(msg = ''){
+  const LN = _remindPlugin();
+  let on = false;
+  if (LN && _remindOn()){
+    // الإذن قد يُسحب من إعدادات الجهاز بعد التفعيل: لا نقول «مفعّل» لتذكير لن يصل
+    try{ on = (await LN.checkPermissions()).display === 'granted'; }
+    catch(e){ console.warn('[reminder] permission check failed', e); }
+  }
+  document.getElementById('reminderBox').innerHTML = !LN ? '' : `<div class="pr-child">
+    <div class="pr-sec">🔔 تذكير بالتعلّم ${on ? '<small>(مفعّل)</small>' : ''}</div>
+    <div class="pr-note">إشعار على هذا الجهاز بين 5 و6 مساءً إذا مرّت 3 أيام بلا لعب عليه، ثم بعد 7 أيام و14 يوماً، ثم يتوقف.</div>
+    ${msg ? `<div class="pr-note" role="alert" style="color:#c73030">${msg}</div>` : ''}
+    <button class="${on ? 'btn2' : 'btn'}" style="margin-top:12px;width:100%;padding:13px;font-size:1rem" onclick="setReminder(${!on})">${on ? 'أوقف التذكير' : 'فعّل التذكير'}</button>
+  </div>`;
+}
+
+/* ── ملخّص الأسبوع من ch.log: اليوم والأيام الستة قبله ── */
+const REPORT_MIN_ANSWERS = 10;  // أقل من ذلك لا تعني الدقة شيئاً
+const REPORT_MIN_ERRORS = 2;    // خطأ واحد ليس نمطاً
+const _errOf = s => s.r[1] + s.a[2];
+function _weekSummary(ch){
+  const from = new Date(); from.setHours(0,0,0,0); from.setDate(from.getDate() - 6);
+  const to = new Date(); to.setHours(24,0,0,0); // جلسة بتاريخ مستقبلي = ساعة خاطئة، لا تدخل
+  const log = (Array.isArray(ch.log) ? ch.log : []).filter(s => s && s.r && s.a && s.t >= from.getTime() && s.t < to.getTime())
+    .sort((a, b) => a.t - b.t);
+  const words = {}, forms = {}, joinLetters = {}, open = {}, byLetter = {};
+  let ms = 0, right = 0, wrong = 0, joins = 0;
+  const days = new Set();
+  log.forEach(s => {
+    days.add(new Date(s.t).toDateString());
+    ms += s.d || 0;
+    right += s.r[0] + s.a[0] + s.a[1]; wrong += _errOf(s); // التتبّع (w) خارج الدقة: صحيح دائماً
+    Object.entries(s.x || {}).forEach(([w, n]) => { words[w] = (words[w]||0) + n; });
+    Object.entries(s.f || {}).forEach(([k, n]) => {
+      const [need, picked] = k.split('>');
+      const f = forms[need] = forms[need] || { n: 0, picked: {} };
+      f.n += n; f.picked[picked] = (f.picked[picked]||0) + n;
+    });
+    if (s.j){ joins += s.j; joinLetters[s.c] = (joinLetters[s.c]||0) + s.j; }
+    // تمرين كامل بلا خطأ يمحو أخطاء التمرين نفسه بمستواه نفسه، لا أخطاء مستوى آخر
+    const k = [s.c, s.m, s.v || ''].join('|');
+    open[k] = s.e === 'done' && !_errOf(s) ? 0 : (open[k]||0) + _errOf(s);
+  });
+  Object.entries(open).forEach(([k, n]) => { const c = k.split('|')[0]; byLetter[c] = (byLetter[c]||0) + n; });
+  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
+  const answers = right + wrong;
+  return {
+    sessions: log.length, days: days.size, minutes: ms ? Math.max(1, Math.round(ms / 60000)) : 0,
+    accuracy: answers >= REPORT_MIN_ANSWERS ? Math.round(right / answers * 100) : null,
+    form: _topFormError(forms, joins, top(joinLetters).map(x => x[0])),
+    words: top(words).slice(0, 3),
+    letter: _suggestLetter(ch, top(byLetter)),
+  };
+}
+/* أسماء الأشكال كما يراها الطفل في التمرين (FORM_LABEL)، بلا تشكيل كبقية التقرير */
+const _formName = k => FORM_LABEL[k].replace(/[\u064B-\u0652]/g, '');
+/* أكثر شكل فيه أخطاء؛ والحروف غير المتصلة خطؤها في الوصل والفصل لا في الشكل */
+function _topFormError(forms, joins, joinLetters){
+  const best = Object.entries(forms).filter(([k]) => FORM_LABEL[k]).sort((a, b) => b[1].n - a[1].n)[0];
+  if (joins >= REPORT_MIN_ERRORS && (!best || joins > best[1].n)) return { join: true, n: joins, letters: joinLetters.slice(0, 3) };
+  if (!best || best[1].n < REPORT_MIN_ERRORS) return null;
+  const picked = Object.entries(best[1].picked).filter(([k]) => FORM_LABEL[k]).sort((a, b) => b[1] - a[1])[0];
+  return { need: best[0], n: best[1].n, picked: picked ? picked[0] : null };
+}
+/* حرف للمراجعة إن تكررت أخطاؤه، وإلا فأول حرف لم يُنجَز — غير مقفل في الحالتين */
+function _suggestLetter(ch, letterErrors){
+  const again = letterErrors.find(([c, n]) => n >= REPORT_MIN_ERRORS && isLetterFree(c));
+  if (again) return { c: again[0], n: again[1] };
+  const next = ALPHABET_ORDER.find(c => isLetterFree(c) && !(ch.progress||[]).includes(c));
+  return next ? { c: next, n: 0 } : null;
+}
+/* نشاط منزلي لكل حرف: يظهر في التقرير مع الحرف المقترح وحده. نصوص اعتمدها صاحب التطبيق (home_activities_ar.md) */
+const HOME_ACTIVITIES = {
+  'ا': ['الألف المستقيمة', 'ابحثوا عن أشياء مستقيمة كالألف: قلم، مسطرة، ملعقة. ثم اكتبوا «باب» و«كتاب»، ولاحظوا أن الألف لا تتصل بالحرف الذي بعدها.'],
+  'ب': ['أين الباء؟', 'قولوا «باب» و«خبز» و«حليب»، وبعد كل كلمة يجيب الطفل: أين سمعت الباء، في الأول أم الوسط أم الآخر؟ انتبهوا: في «باب» باءان.'],
+  'ت': ['تمرتان فوق الصحن', 'ارسموا صحناً مفتوحاً وضعوا فوقه تمرتين: هذه تاء. ارفعوا التمرتين وضعوا واحدة تحت الصحن: صارت باء. بدّلوا بينهما، والطفل يسمّي الحرف.'],
+  'ث': ['ثلاث نقاط من ثلج', 'ارسموا الثاء كبيرة بلا نقاط على صينية، وضعوا فوقها ثلاثة مكعبات ثلج مكان النقاط. وقبل أن تذوب، ابحثوا عن الثاءين في كلمة «ثلاثة».'],
+  'ج': ['الجيم في الثلاجة', 'افتحوا الثلاجة وابحثوا عما فيه جيم: جبن، جزر، دجاج، ثلج. أيها يبدأ بالجيم، وأيها ينتهي بها؟'],
+  'ح': ['حاء على المرآة', 'انفخوا نفساً دافئاً على المرآة مع صوت «ح»، ثم ارسموا الحاء بالإصبع على البخار. لا نقطة لها، فإذا وضعتم نقطة في وسطها صارت جيماً.'],
+  'خ': ['شطيرة الخاء', 'حضّروا شطيرة من خبز وخيار وخس. كلها تبدأ بالخاء، ويقول الطفل اسم كل واحد قبل أن يضعه.'],
+  'د': ['الأيدي والدال', 'تهجّوا «مدرسة» حرفاً حرفاً: تتشابك الأيدي مع الحرف الذي يتصل بما بعده، وتفترق عند الدال والراء.'],
+  'ذ': ['أذن الذال', 'قولوا كلمات ببطء، ويلمس الطفل أذنه كلما سمع الذال: ذرة، باب، حذاء، دفتر، نافذة. يخرج طرف اللسان قليلاً عند نطق الذال.'],
+  'ر': ['كرة الراء', 'دحرجوا كرة بينكم، ومع كل دحرجة يقول أحدكم كلمة فيها راء: كرة، كرسي، أرنب، ورقة. من كرّر كلمة يبدأ من جديد.'],
+  'ز': ['نحلة الزاي', 'قلّدوا طنين النحلة «ززز» وطوفوا في البيت، ثم قفوا عند شيء في اسمه زاي: زيت، خبز، موز، خزانة.'],
+  'س': ['أسنان السين', 'ارفعوا ثلاث أصابع: هذه أسنان السين. اكتبوا «سمك» و«خمس»، وعدّوا الأسنان في كل كلمة. أين ظهر للسين ذيل؟'],
+  'ش': ['ثلاث شموس', 'اكتبوا السين، وارسموا فوقها ثلاث شموس صغيرة: صارت شيناً. ثم ابحثوا عن أشياء فيها شين: شباك، شاي، فراش.'],
+  'ص': ['صندوق الصاد', 'خذوا صندوقاً فارغاً واجمعوا فيه أشياء فيها صاد: صابونة، صورة، قميص. وعند كل شيء قولوا اسمه بصاد واضحة.'],
+  'ض': ['الضاد بالضوء', 'أطفئوا ضوء الغرفة وارسموا الضاد على الحائط بمصباح صغير، والنقطة في النهاية. الضوء على الحائط لا على العيون. ثم سمّوا: ضوء، بيض، أخضر.'],
+  'ط': ['طرقات الطاء', 'اطرقوا على الطاولة طرقة لكل طاء تسمعونها: «طاولة» طرقة، و«بطاطا» طرقتان، و«تمر» بلا طرقة لأنها بالتاء.'],
+  'ظ': ['ظل اللعبة', 'ضعوا لعبة قرب مصباح أو في الشمس، وارسموا حدود ظلها على ورقة، ثم اكتبوا «ظل» في داخله. احذفوا نقطة الظاء: أي حرف صارت؟'],
+  'ع': ['أربعة أشكال في الجسم', 'المسوا: عين، كعب، إصبع، ذراع. ثم اكتبوا الكلمات الأربع، ففي كل واحدة شكل مختلف لحرف العين.'],
+  'غ': ['صوت الغرغرة', 'قلّدوا صوت الغرغرة بلا ماء: هذا قريب من صوت الغين. ثم اكتبوا «غرفة» و«مغسلة» و«صمغ»، وضعوا دائرة حول الغين في كل كلمة.'],
+  'ف': ['ورقة تطير بالفاء', 'ضعوا قصاصة ورق على الطاولة وحرّكوها بصوت «ففف». وكلما تحركت قولوا كلمة فيها فاء: فم، فيل، تفاح، أنف.'],
+  'ق': ['قفزتان للقاف', 'للقاف نقطتان وللفاء نقطة. قولوا كلمة، ويقفز الطفل قفزتين للقاف وقفزة واحدة للفاء: قمر، فيل، قطة، تفاح، ورق.'],
+  'ك': ['كافان في الكعك', 'اكتبوا «كعك» كبيرة ولوّنوا الكافين. ما الفرق بين الأولى والأخيرة؟ ثم ابحثوا في البيت عن كوب وكرسي وشباك.'],
+  'ل': ['كيس اللام', 'ضعوا في كيس قماش أشياء فيها لام: ليمونة، ملعقة، قلم. يلمس الطفل شيئاً من غير أن يراه، ويقول اسمه، ثم يخرجه.'],
+  'م': ['مائدة الميم', 'رتّبوا المائدة معاً، ويحمل الطفل ما يبدأ بالميم: ملعقة، منديل، ملح. ثم ابحثوا عن ميم في وسط كلمة، مثل «سمك».'],
+  'ن': ['نون قبل النوم', 'قبل النوم سمّوا خمسة أشياء فيها نون: نافذة، نور، عين، لسان، أسنان. أيها ينتهي بالنون؟'],
+  'ه': ['مروحة الهاء', 'اطووا ورقة على شكل مروحة، واكتبوا على طياتها: هدية، نهر، وجه، مياه. ففي كل كلمة شكل مختلف للهاء. ثم حرّكوا بها الهواء.'],
+  'و': ['وردة مقطّعة', 'اكتبوا «وردة» كبيرة على ورقة، وقطّعوها باليد بين الحروف: لا يتصل فيها حرف بآخر. اخلطوا القطع ثم أعيدوا ترتيبها.'],
+  'ي': ['يد الياء', 'ارسموا حدود اليد على ورقة، واكتبوا على كل إصبع كلمة فيها ياء: يمين، بيت، ليمون، كرسي، شاي. أين النقطتان في كل مرة؟'],
+};
+function _errCount(n){ return n === 1 ? 'خطأ واحد' : n === 2 ? 'خطآن' : n % 100 >= 3 && n % 100 <= 10 ? n + ' أخطاء' : n + (n % 100 > 10 ? ' خطأً' : ' خطأ'); }
+
 function buildParentReport(){
   const box = document.getElementById('parentReport');
   if (!box) return;
-
-  // إذا لا يوجد أطفال → اعرض شبكة الشارات كاملة رمادية مع رسالة تشجيعية
   if (!CHILDREN.length){
-    box.innerHTML = `
-      <div class="pr-child">
-        <div class="pr-name" style="color:var(--muted)">👤 لم تبدأ بعد</div>
-        <div class="pr-stats">
-          <div class="pr-stat"><div class="pr-num">0/28</div><div class="pr-lbl">حروف أُتقنت</div></div>
-          <div class="pr-stat"><div class="pr-num">0</div><div class="pr-lbl">إجابات صحيحة</div></div>
-          <div class="pr-stat"><div class="pr-num">—</div><div class="pr-lbl">الدقّة</div></div>
-        </div>
-        <div class="pr-bar-wrap"><div class="pr-bar" style="width:0%"></div></div>
-        <div class="pr-weak" style="color:var(--muted);text-align:center;padding:8px 0">
-          🎮 ابدأ اللعب لكسب الشارات وملء التقرير!
-        </div>
-        ${buildBadgesSectionEmpty()}
-      </div>`;
+    box.innerHTML = '<div class="pr-child"><div class="pr-empty">سيظهر التقرير هنا بعد أول تمرين.</div></div>';
     return;
   }
-
+  const stat = (num, lbl) => `<div class="pr-stat"><div class="pr-num">${num}</div><div class="pr-lbl">${lbl}</div></div>`;
   box.innerHTML = CHILDREN.map(ch=>{
-    const s = ch.stats||{};
+    const W = _weekSummary(ch);
+    const last = (ch.stats||{}).lastPlayed;
+    const lines = [];
+    if (W.form) lines.push(W.form.join
+      ? `🔤 أكثر خطأ: وصل الحرف وفصله مع <strong>${W.form.letters.map(escHTML).join('، ')}</strong> (${_errCount(W.form.n)})`
+      : `🔤 أكثر شكل فيه أخطاء: <strong>${_formName(W.form.need)}</strong> (${_errCount(W.form.n)})`
+        + (W.form.picked ? `، ويُختار بدلاً منه غالباً: ${_formName(W.form.picked)}` : ''));
+    if (W.words.length) lines.push('📝 أصعب الكلمات: ' + W.words.map(([w, n]) => `<strong>${escHTML(w)}</strong> (${_errCount(n)})`).join('، '));
+    if (W.letter) lines.push(`💡 الحرف المقترح: <strong>${escHTML(W.letter.c)}</strong> ` + (W.letter.n ? `للمراجعة (${_errCount(W.letter.n)} هذا الأسبوع)` : '(لم يُنجَز بعد)'));
+    const act = W.letter && HOME_ACTIVITIES[W.letter.c];
+    if (act) lines.push(`🏠 نشاط منزلي: <strong>${act[0]}</strong><br>${act[1]}`);
+
+    const week = W.sessions
+      ? `<div class="pr-stats week">${stat(W.days, 'أيام اللعب')}${stat(W.minutes, 'الدقائق')}${stat(W.sessions, 'التمارين')}${stat(W.accuracy === null ? '—' : W.accuracy + '%', 'الدقّة')}</div>`
+        + (W.accuracy === null ? `<div class="pr-note">تظهر الدقّة بعد ${REPORT_MIN_ANSWERS} إجابات في الأسبوع.</div>` : '')
+      : `<div class="pr-note">لا تمارين مسجّلة في آخر 7 أيام.${last ? ' آخر نشاط: ' + fmtDate(last) + '.' : ''}</div>`;
+
     const done = (ch.progress||[]).length;
-    const pct = Math.round((done/28)*100);
-    const correct = s.totalCorrect||0;
-    const wrong = s.totalWrong||0;
-    const total = correct+wrong;
-    const acc = total ? Math.round((correct/total)*100) : 0;
-    let weakHTML = '';
-    if (s.weakLetters){
-      const arr = Object.entries(s.weakLetters).sort((a,b)=>b[1]-a[1]).slice(0,5);
-      if (arr.length){
-        weakHTML = '<div class="pr-weak">🔤 حروف تحتاج إعادة: ' +
-          arr.map(([l,n])=>`<strong>${l}</strong> (${n} أخطاء)`).join('، ') + '</div>';
-      }
-    }
-    let weakWordsHTML = '';
-    if (s.weakWords){
-      const arr = Object.entries(s.weakWords).sort((a,b)=>b[1]-a[1]).slice(0,5);
-      if (arr.length){
-        weakWordsHTML = '<div class="pr-weak">📝 كلمات صعبة: ' +
-          arr.map(([w,n])=>`<strong>${w}</strong> (${n} أخطاء)`).join('، ') + '</div>';
-      }
-    }
-    const av = ch.gender==='female' ? '👧' : '👦';
-    const lastPlayed = s.lastPlayed ? `<div class="pr-weak" style="color:var(--muted)">🕐 آخر نشاط: ${fmtDate(s.lastPlayed)}</div>` : '';
+    const badges = ((ch.stats||{}).earnedBadges||[]).length;
     return `<div class="pr-child">
-      <div class="pr-name">${av} ${ch.name ? escHTML(ch.name) : 'طفل'}</div>
-      <div class="pr-stats">
-        <div class="pr-stat"><div class="pr-num">${done}/28</div><div class="pr-lbl">حروف أُتقنت</div></div>
-        <div class="pr-stat"><div class="pr-num">${correct}</div><div class="pr-lbl">إجابات صحيحة</div></div>
-        <div class="pr-stat"><div class="pr-num">${acc}%</div><div class="pr-lbl">الدقّة</div></div>
-      </div>
-      <div class="pr-bar-wrap"><div class="pr-bar" style="width:${pct}%"></div></div>
-      ${weakHTML}
-      ${weakWordsHTML}
-      ${buildBadgesSection(ch)}
-      ${lastPlayed}
+      <div class="pr-name">${ch.gender==='female' ? '👧' : '👦'} ${ch.name ? escHTML(ch.name) : 'طفل'}</div>
+      <div class="pr-sec">هذا الأسبوع <small>(آخر 7 أيام)</small></div>
+      ${week}
+      ${lines.map(l => `<div class="pr-weak">${l}</div>`).join('')}
+      <div class="pr-sec later">منذ البداية</div>
+      <div class="pr-stats">${stat(done + '/28', 'حروف أُنجزت')}${stat(badges + '/' + BADGES.length, 'الشارات العامة')}</div>
+      <div class="pr-bar-wrap"><div class="pr-bar" style="width:${Math.round(done / 28 * 100)}%"></div></div>
     </div>`;
   }).join('');
 }
@@ -5599,8 +5856,70 @@ function buildBadgesSectionEmpty(){
   </div>`;
 }
 
+/* ══════════════════════════════════════════════════════
+   سجلّ الجلسات (25.12.2026) — مصدر تقرير الأهل. جلسة لكل تمرين، تُحفظ بعد كل إجابة
+   في ch.log لا في ch.stats: النسخ المنشورة تدمج stats بـ_mergeCounters فتُفسد أي مصفوفة فيه.
+   العدّادات القديمة في stats تبقى كما هي لأن الشارات مبنية عليها.
+     id، t بداية، u آخر إجابة، d مدة اللعب (م.ث)، c الحرف، m نوع التمرين، v المستوى (للمتصل)
+     r [صحيح، خطأ] في التمييز
+     a [من أول محاولة، من الثانية، خطأ] في تركيب الكلمة
+     w عدد جولات التتبّع — منفصلة لأنها صحيحة دائماً فلا تدخل في الدقة
+     x {كلمة: أخطاء}، f {'الصحيح>المختار': أخطاء} لشكل الحرف المتصل، j أخطاء الاتصال لغير المتصل
+     e 'done' أو 'hearts'؛ غيابه = لم يُكمَل
+   لا قيمة undefined في السجلّ: Firestore يرفض المستند كله بسببها.
+   ══════════════════════════════════════════════════════ */
+const LOG_MAX = 120;                  // جلسات لكل طفل (نحو 27KB)
+const LOG_IDLE_MS = 30 * 60 * 1000;   // خمول أطول من هذا ⇒ جلسة جديدة
+const LOG_GAP_MS  = 3 * 60 * 1000;    // أقصى ما يُحسب من الوقت بين إجابتين
+let _logOpenedAt = 0;   // لحظة فتح التمرين — ليُحسب وقت التفكير في أول إجابة
+let _logFresh = false;  // التمرين بدأ من أوله ⇒ جلسة جديدة ولو لم يمضِ وقت الخمول
+function _logOpen(fresh){ _logOpenedAt = Date.now(); _logFresh = fresh; }
+/* آخر جلسة لم تنتهِ لنفس التمرين الحالي */
+function _logCurrent(ch){
+  const m = _resumeMode(), v = (m === 'connecting' && CURRENT_LEVEL) || '';
+  return (Array.isArray(ch.log) ? ch.log : []).filter(s => s && s.c === CL.char && s.m === m && (s.v||'') === v && !s.e).pop();
+}
+function _bump(o, k){ o[k] = (o[k]||0) + 1; }
+function _logAnswer(ch, correct, pickedForm){
+  if (!CL) return;
+  const now = Date.now();
+  let s = _logFresh ? null : _logCurrent(ch);
+  if (s && Math.abs(now - s.u) > LOG_IDLE_MS) s = null;
+  const gap = Math.min(LOG_GAP_MS, Math.max(0, now - Math.max(_logOpenedAt, s ? s.u : 0)));
+  if (!s){
+    s = { id: now.toString(36) + Math.random().toString(36).slice(2, 6), t: now - gap, u: now, d: 0,
+          c: CL.char, m: _resumeMode(), r: [0,0], a: [0,0,0], w: 0, x: {}, f: {}, j: 0 };
+    if (s.m === 'connecting' && CURRENT_LEVEL) s.v = CURRENT_LEVEL;
+    if (!Array.isArray(ch.log)) ch.log = [];
+    ch.log.push(s);
+    if (ch.log.length > LOG_MAX) ch.log = _trimLog(ch.log);
+    if (_remindOn()) _scheduleReminders().catch(e => console.warn('[reminder] reschedule failed', e)); // لُعب الآن: يبدأ العدّ من جديد
+  }
+  _logFresh = false;
+  s.u = now; s.d += gap;
+
+  const identify = WROUNDS === null;
+  const R = identify ? ROUNDS[RI] : WROUNDS[WRI];
+  if (identify) s.r[correct ? 0 : 1]++;
+  else if (R.kind === 'assemble') s.a[correct ? (WTRIES ? 1 : 0) : 2]++;
+  else s.w++;
+  if (correct) return;
+  if (R.letters) _bump(s.x, R.letters.join(''));
+  if (identify){
+    if (pickedForm) _bump(s.f, R.correctForm + '>' + pickedForm);
+    else s.j++;
+  }
+}
+/* عند شاشة النتيجة النهائية */
+function _logEnd(){
+  const ch = activeChild(); if (!ch || !CL || _logFresh) return; // _logFresh: انتهى بلا أي إجابة
+  const s = _logCurrent(ch); if (!s) return;
+  s.e = lives > 0 ? 'done' : 'hearts';
+  saveChildren();
+}
+
 /* تسجيل إحصائية إجابة (صح/خطأ) + الحرف المتعثَّر فيه للطفل النشط */
-function recordStat(correct, letterChar, wordText){
+function recordStat(correct, letterChar, wordText, pickedForm){
   let ch = activeChild();
   // إذا لم يوجد طفل نشط وعندنا profile → أنشئه تلقائياً
   if (!ch && PROFILE.name) { ch = createChildFromProfile(); }
@@ -5620,6 +5939,7 @@ function recordStat(correct, letterChar, wordText){
     }
   }
   s.lastPlayed = Date.now();
+  _logAnswer(ch, correct, pickedForm);
   saveChildren();
 }
 
@@ -5728,7 +6048,7 @@ function buildIdentify(R,body){
         highlightTreeForRound(R, null);
       } else {
         c.classList.add('wrong'); c.innerHTML+=`<div class="verdict">❌</div>`;
-        lives=Math.max(0,lives-1); setLives(); streak=0; wrongStreak++; recordStat(false, (CL&&CL.char)||'', shapeWord(R.letters, {}, R.diac)); updateRewardStats(false);
+        lives=Math.max(0,lives-1); setLives(); streak=0; wrongStreak++; recordStat(false, (CL&&CL.char)||'', shapeWord(R.letters, {}, R.diac), opt.form); updateRewardStats(false);
         grid.querySelectorAll('.icard').forEach((el,i)=>{ if(shuffled[i].correct) el.classList.add('reveal'); });
         highlightTreeForRound(R, opt.form);
         const msg=encourageText(); showFB(false,`${msg}<br>💡 ${R.tip}`); await playEncourageAudio(msg);
@@ -5848,6 +6168,16 @@ function renderTwoOptionGrid(correctWord, wrongWord, tip, body, hlLetters, hlTar
    مفعّلة افتراضياً؛ للتطوير والاختبار: ?journeys=0 يوقفها (يُحفظ) و?journeys=1 يعيدها — راجع docs/letter-journeys-plan.md */
 // الحروف الـ16 الأخيرة (08.12) تعيد أفلام الرحلات الـ12 بكلماتها هي (الفيلم في ملف JSON الحرف: "source")
 const JOURNEY_LETTERS = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+// اسم الرحلة في قائمة الحروف (طلب المستخدم 26.12): الدول وحدها بلا تفاصيل، والدولة المكررة تُرقَّم (الاختبار 49)
+const JOURNEY_NAMES = {
+  'ا':'الطبيعة', 'ب':'مصر والعراق والأردن ولبنان وسوريا', 'ت':'سوريا 1', 'ث':'فلسطين 1',
+  'ج':'الجزائر', 'ح':'السعودية 1', 'خ':'البحرين والإمارات', 'د':'سوريا 2',
+  'ذ':'السعودية 2', 'ر':'العراق 1', 'ز':'فلسطين 2', 'س':'السودان',
+  'ش':'موريتانيا', 'ص':'جيبوتي والصومال وجزر القمر', 'ض':'مصر 1', 'ط':'ليبيا',
+  'ظ':'عُمان 1', 'ع':'عُمان 2', 'غ':'المغرب', 'ف':'العراق 2',
+  'ق':'قطر', 'ك':'الكويت', 'ل':'لبنان', 'م':'مصر 2',
+  'ن':'تونس', 'ه':'الأردن', 'و':'المغرب والأندلس', 'ي':'اليمن',
+};
 /* الحروف غير المتصلة (الألف أولاً، 08.11): كلماتها 15 فقط، فكلمات الرحلة أرقام ثابتة من idWords تُستبعد من الدرس
    (يبقى 10 جولات)، والرحلة تأخذها ومعها كلمة واحدة من الدرس — المطابق في prototypes/assets/journeys/ا.json (keys) */
 const SPECIAL_JOURNEY_IDX = {'ا': [3, 4, 8, 9, 14], 'د': [3, 4, 8, 9, 14], 'ذ': [3, 4, 8, 9, 14], 'ر': [3, 4, 8, 9, 14], 'ز': [3, 4, 8, 9, 14], 'و': [3, 4, 8, 9, 14]};
@@ -5972,6 +6302,7 @@ function showRound1Result(){
 /* ── DONE ── */
 function showDone(){
   _resumeClearCurrent();
+  _logEnd();
   // إعادة الأزرار لوضعها الطبيعي (قد تكون استُبدلت بزر "ابدأ اختبار الكتابة" في showRound1Result)
   const btns = document.getElementById('doneBtns');
   if (btns){
@@ -6231,7 +6562,7 @@ buildLetterGrid();
 
 /* حركة افتتاح الشعار (8 ث): الإطار يُرسم باليد، ريشة سوداء تكتب، ريشة حمراء تكتب الحرفين الخاطئين
    وتضع ✗، ريشة خضراء ترسم الصاد الصحيحة والخط العمودي ثم تستقرّ مكانها، وينتقل الشعار إلى target.
-   الطبقات في splash/ مفصولة من Logo.jpeg نفسه (1024×1041) فتطابق logo.png (الشعار بخلفية شفافة) تماماً. */
+   الطبقات في splash/ يولّدها scripts/build-logo-assets.cjs من design/logo_redraw/logo.svg (1024×1041) فتطابق logo.png تماماً. */
 function playLogoIntro(target){
   if (document.getElementById('logoIntro')) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -6275,7 +6606,7 @@ function playLogoIntro(target){
   img('black', svg, { mask: `url(#${w1.id})` });
   const g2 = el('g', { mask: `url(#${w2.id})` }, svg);
   img('black', g2);
-  const faClip = el('clipPath', { id: 'faClip' }, defs); el('rect', { x: 300, y: 642, width: 150, height: 185 }, faClip);
+  const faClip = el('clipPath', { id: 'faClip' }, defs); el('rect', { x: 300, y: 648, width: 150, height: 179 }, faClip);
   img('red_black', g2, { 'clip-path': 'url(#faClip)' }); // الفاء فقط
   // الريشة الحمراء تعيد الحرفين بالأحمر فوق الأسود، ثم ✗ على الفاء و✗ على الصاد
   const sadRed = strokeMask(SAD, 70, true);
@@ -6293,7 +6624,7 @@ function playLogoIntro(target){
   // الريشة الخضراء: الصاد الصحيحة والخط العمودي معاً
   const sadGreen = strokeMask(HEAD, 70, true);
   // بعد الأخضر: القاع الأحمر الأصلي مكان النسخة الملوّنة، فلا تبقى حواف داكنة تحت الأخضر
-  const bowlClip = el('clipPath', { id: 'bowlClip' }, defs); el('rect', { x: 490, y: 440, width: 136, height: 152 }, bowlClip);
+  const bowlClip = el('clipPath', { id: 'bowlClip' }, defs); el('rect', { x: 490, y: 440, width: 152, height: 152 }, bowlClip);
   const bowlImg = img('red', svg, { 'clip-path': 'url(#bowlClip)' }); bowlImg.style.visibility = 'hidden';
   img('sad_green', svg, { mask: `url(#${sadGreen.id})` });
   const barM = strokeMask('M865 188 L865 505', 54);
@@ -6434,6 +6765,8 @@ auth.onAuthStateChanged(async function(user){
     var guestSec = document.getElementById('guestSection');
     if (guestSec) guestSec.style.display = '';
     renderTrialBanner();
+    // لا تذكير بلا حساب: يغطّي الخروج والحذف، والحساب الذي حُذف من جهاز آخر
+    _cancelReminders().catch(e => console.warn('[reminder] cancel failed', e));
     nav('login');
   }
 });
@@ -6858,7 +7191,7 @@ function recordSession() {
   saveChildren();
 }
 
-/* ── بناء قسم الشارات في تقرير الوالدين ── */
+/* ── بناء قسم الشارات في شاشة «شاراتي» ── */
 function buildBadgesSection(ch) {
   const s = ch.stats || {};
   const earned = s.earnedBadges || [];
@@ -7284,10 +7617,15 @@ async function doPurchaseIOSSubscription(plan){
   if (!Sub){ _storeMsg('تعذّر الوصول لمتجر آبل', true); return; }
   _storeBusy(true); _storeMsg('');
   try{
-    const res = await Sub.purchaseProduct(planStoreArgs(plan));
+    // في iOS ينتظر purchaseProduct إكمال الدفع (Face ID / كلمة السر) — قد يستغرق دقائق
+    const res = await withTimeout(Sub.purchaseProduct(planStoreArgs(plan)), 15 * 60 * 1000);
+    if (!res){ throw new Error('لم يصل ردّ من App Store — حاول مجدداً'); }
     if (res.responseCode === 3){ _storeMsg('تم إلغاء عملية الشراء'); return; }
     if (res.responseCode === 4){ _storeMsg('بانتظار موافقة ولي الأمر (Ask to Buy)'); return; }
-    if (res.responseCode !== 0){ throw new Error('فشل الشراء (كود ' + res.responseCode + ')'); }
+    if (res.responseCode !== 0){
+      console.warn('[iap] iOS purchase failed', res.responseCode, res.responseMessage);
+      throw new Error(_appleErrorText(res.responseCode));
+    }
     await confirmAppleTransactionWithServer(plan);
   }catch(err){
     _storeMsg('تعذّر إتمام الشراء: ' + (err.message||err), true);
@@ -7297,11 +7635,18 @@ async function doPurchaseIOSSubscription(plan){
 }
 /* لا نُفعّل الوصول محلياً أبداً — نرسل transactionId فقط، والخادم يتحقق منه
    حقيقةً عبر App Store Server API قبل كتابة subscribed:true. */
+/* رموز الإضافة في iOS (Subscriptions.swift): 1 المنتج غير موجود، 2 فشل التحقق، 5 خطأ غير معروف */
+function _appleErrorText(code){
+  if (code === 1) return 'هذا الخيار غير متاح حالياً في App Store — حاول لاحقاً';
+  if (code === 2) return 'تعذّر التحقق من عملية الشراء لدى App Store — جرّب «استعادة مشترياتي السابقة»';
+  return 'حدث خطأ في App Store — تأكّد من الاتصال بالإنترنت وحاول مجدداً';
+}
+const NO_STORE_PURCHASE = 'لم يُعثر على معاملة صالحة';
 async function confirmAppleTransactionWithServer(plan){
   const Sub = window.Capacitor?.Plugins?.Subscriptions;
-  const tx = await Sub.getLatestTransaction(planStoreArgs(plan));
-  if (tx.responseCode !== 0 || !tx.data || !tx.data.transactionId){
-    throw new Error('لم يُعثر على معاملة صالحة');
+  const tx = await withTimeout(Sub.getLatestTransaction(planStoreArgs(plan)), 20000);
+  if (!tx || tx.responseCode !== 0 || !tx.data || !tx.data.transactionId){
+    throw new Error(NO_STORE_PURCHASE);
   }
   _storeMsg('⏳ جارٍ التحقق من الخادم...');
   const call = functionsApi.httpsCallable('verifyAppleSubscription');
@@ -7356,7 +7701,7 @@ async function confirmGoogleWithServer(plan){
   const Sub = window.Capacitor?.Plugins?.Subscriptions;
   const tx = await withTimeout(Sub.getLatestTransaction(planStoreArgs(plan)), 20000);
   if (!tx || tx.responseCode !== 0 || !tx.data || !tx.data.purchaseToken){
-    throw new Error('لم يُعثر على شراء صالح');
+    throw new Error(NO_STORE_PURCHASE);
   }
   _storeMsg('⏳ جارٍ التحقق من الخادم...');
   const call = functionsApi.httpsCallable('verifyGoogleSubscription');
@@ -7368,13 +7713,20 @@ async function confirmGoogleWithServer(plan){
    (Apple تشترط زرّ استعادة للشراء الدائم Non-Consumable — Guideline 3.1.1.) */
 async function restoreStorePurchases(){
   _storeMsg('⏳ جارٍ التحقق من مشتريات سابقة...');
+  let realError = null; // خطأ اتصال أو خادم — لا يعني «لا مشتريات»
   for (const plan of PLAN_ORDER){
     try{
       if (storePlatform() === 'android') await confirmGoogleWithServer(plan);
       else await confirmAppleTransactionWithServer(plan);
       return;
-    }catch(err){ /* الخيار التالي */ }
+    }catch(err){
+      if ((err && err.message) !== NO_STORE_PURCHASE){
+        console.warn('[iap] restore failed for', plan, err);
+        realError = realError || err;
+      }
+    }
   }
+  if (realError){ _storeMsg('تعذّر التحقق من المشتريات: ' + (realError.message || realError), true); return; }
   _storeMsg('لم نجد مشتريات سابقة على هذا الحساب', true);
 }
 
@@ -7390,7 +7742,7 @@ async function silentSubscriptionCheck(){
       if (document.getElementById('subscription')?.classList.contains('active')) nav('letters');
       return;
     }
-  } catch(e){}
+  } catch(e){ console.warn('[iap] subscription check failed', e); }
   recoverStorePurchase();
 }
 /* المشتريات مسجّلة على حساب المتجر في الجهاز (Google Play / Apple ID)، لا على حساب
@@ -7429,7 +7781,10 @@ async function recoverStorePurchase(){
         if (document.getElementById('subscription')?.classList.contains('active')) nav('letters');
         return;
       }
-    }catch(e){ /* صامت: الخيار التالي، والمحاولة التالية عند العودة للتطبيق */ }
+    }catch(e){
+      // بلا رسالة للمستخدم (فحص في الخلفية): الخيار التالي، والمحاولة التالية عند العودة للتطبيق
+      console.warn('[iap] background recovery failed for', plan, e);
+    }
   }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) silentSubscriptionCheck(); });
@@ -7447,7 +7802,7 @@ if (window.Capacitor?.isNativePlatform() && window.Capacitor.Plugins?.App) {
 /* ── زر الرجوع الفعلي في الهاتف: يتصرف مثل أزرار "رجوع" داخل التطبيق ── */
 const BACK_TARGETS = {
   onboarding: 'login',
-  children: 'home', parent: 'home', account: 'home',
+  children: 'home', parent: 'home', badges: 'home', account: 'home',
   levelSelect: 'letters', letters: 'home',
   done: 'letters', subscription: 'letters'
 };

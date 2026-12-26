@@ -6562,7 +6562,7 @@ buildLetterGrid();
 
 /* حركة افتتاح الشعار (8 ث): الإطار يُرسم باليد، ريشة سوداء تكتب، ريشة حمراء تكتب الحرفين الخاطئين
    وتضع ✗، ريشة خضراء ترسم الصاد الصحيحة والخط العمودي ثم تستقرّ مكانها، وينتقل الشعار إلى target.
-   الطبقات في splash/ مفصولة من Logo.jpeg نفسه (1024×1041) فتطابق logo.png (الشعار بخلفية شفافة) تماماً. */
+   الطبقات في splash/ يولّدها scripts/build-logo-assets.cjs من design/logo_redraw/logo.svg (1024×1041) فتطابق logo.png تماماً. */
 function playLogoIntro(target){
   if (document.getElementById('logoIntro')) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -6606,7 +6606,7 @@ function playLogoIntro(target){
   img('black', svg, { mask: `url(#${w1.id})` });
   const g2 = el('g', { mask: `url(#${w2.id})` }, svg);
   img('black', g2);
-  const faClip = el('clipPath', { id: 'faClip' }, defs); el('rect', { x: 300, y: 642, width: 150, height: 185 }, faClip);
+  const faClip = el('clipPath', { id: 'faClip' }, defs); el('rect', { x: 300, y: 648, width: 150, height: 179 }, faClip);
   img('red_black', g2, { 'clip-path': 'url(#faClip)' }); // الفاء فقط
   // الريشة الحمراء تعيد الحرفين بالأحمر فوق الأسود، ثم ✗ على الفاء و✗ على الصاد
   const sadRed = strokeMask(SAD, 70, true);
@@ -6624,7 +6624,7 @@ function playLogoIntro(target){
   // الريشة الخضراء: الصاد الصحيحة والخط العمودي معاً
   const sadGreen = strokeMask(HEAD, 70, true);
   // بعد الأخضر: القاع الأحمر الأصلي مكان النسخة الملوّنة، فلا تبقى حواف داكنة تحت الأخضر
-  const bowlClip = el('clipPath', { id: 'bowlClip' }, defs); el('rect', { x: 490, y: 440, width: 136, height: 152 }, bowlClip);
+  const bowlClip = el('clipPath', { id: 'bowlClip' }, defs); el('rect', { x: 490, y: 440, width: 152, height: 152 }, bowlClip);
   const bowlImg = img('red', svg, { 'clip-path': 'url(#bowlClip)' }); bowlImg.style.visibility = 'hidden';
   img('sad_green', svg, { mask: `url(#${sadGreen.id})` });
   const barM = strokeMask('M865 188 L865 505', 54);
